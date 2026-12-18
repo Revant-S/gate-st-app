@@ -1,0 +1,21 @@
+/* print.css — lessons on paper: black ink, no navigation, no quiz controls. */
+:root, [data-theme="dark"], [data-theme="light"] {
+  --paper: #fff; --paper-2: #f4f4f4; --ink: #000; --ink-2: #333; --rule: #999;
+  --accent: #000; --right: #000; --wrong: #000; --plot-2: #444; --plot-grid: #777;
+}
+@page { margin: 18mm 16mm; }
+body { font-size: 11pt; line-height: 1.45; background: #fff; color: #000; }
+.masthead, .sidebar, .skip-link, .pager, .read-mark, .topic-quiz, .storage-banner, .topic-status,
+.controls, .control, .quiz-status, .q-actions, .onpage { display: none !important; }
+.layout { display: block; }
+main { padding: 0; }
+main > *, .lesson > *, .prose > * { max-width: none; }
+a { color: #000; text-decoration: none; }
+.sources a::after { content: " <" attr(href) ">"; font-size: 9pt; word-break: break-all; }
+h1, h2, h3 { page-break-after: avoid; break-after: avoid; }
+.env, figure, .katex-display { break-inside: avoid; page-break-inside: avoid; }
+.katex-display { overflow: visible; }
+details.deeper, details.solution { display: block; }
+details.deeper > *, details.solution > * { display: block; }
+.defn, .thm, .example, .mistake, .fig-body, details.deeper { background: none; box-shadow: none; }
+h2::before { background: #000; }

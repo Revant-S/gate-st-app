@@ -1,0 +1,306 @@
+/* Lesson 1.7 — Riemann integration and improper integrals (written as a working tool for the probability chapters). */
+GST.addTopic({
+  id: '1.7',
+  prereqs: [],
+  sources: [
+    { label: 'OpenStax, <em>Calculus Volume 2</em>, §1.2 The Definite Integral (definition by Riemann sums, Theorem 1.1 on continuous functions, the properties of the definite integral), §1.3 The Fundamental Theorem of Calculus (Theorems 1.3–1.5), §1.4 (Rule: Integrals of Even and Odd Functions), §1.5 Substitution, §3.1 Integration by Parts, §3.2 Trigonometric Integrals, §3.3 Trigonometric Substitution, §3.4 Partial Fractions, §3.7 Improper Integrals (the definitions and Theorem 3.7, the comparison theorem), with their exercises and the answer key',
+      url: 'https://openstax.org/books/calculus-volume-2/pages/1-2-the-definite-integral',
+      note: 'CC BY-NC-SA 4.0. Adapted: the definitions, theorems and examples named in the lesson, and most of the practice questions.' },
+    { label: 'OpenStax, <em>Calculus Volume 1</em>, §6.1 Areas between Curves, §6.2 Determining Volumes by Slicing, §6.3 Volumes of Revolution: Cylindrical Shells, with their exercises and the answer key',
+      url: 'https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves',
+      note: 'CC BY-NC-SA 4.0. Adapted: the area, disc and shell formulas and two examples.' },
+    { label: 'MIT OpenCourseWare 18.01 Single Variable Calculus (Fall 2006), lecture notes: Lecture 18 (definite integrals, Example 1), Lectures 19–20 (the two fundamental theorems), Lecture 26 (trigonometric integrals), Lecture 28 (trigonometric substitution), Lecture 30 (integration by parts and reduction formulas, Examples 3–4), Lecture 35 (improper integrals, Examples 1–10, comparison and limit comparison)',
+      url: 'https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/pages/lecture-notes/',
+      note: 'CC BY-NC-SA 4.0. Second source for the fundamental theorems, the techniques and the convergence tests; adapted examples.' },
+    { label: 'Krishna Jagannathan, EE5110 Probability Foundations for Electrical Engineers (IIT Madras; NPTEL course 108106083), Lecture 17 Integration and Expectation, §17.1 (lower and upper Riemann sums, Definition 17.1), §17.2.1 and Example 3 (the Dirichlet function)',
+      url: 'https://www.ee.iitm.ac.in/~krishnaj/ee5110notes.htm',
+      note: 'No licence stated; rewritten. Source for the definition by lower and upper sums and for the box on the Riemann and Lebesgue integrals.' },
+    { label: 'Past papers with official answer keys: GATE ST 2023–2026, GATE MA 2026 (IIT Madras archive for GATE 2027); IIT JAM Mathematical Statistics (MS) 2016, 2018 and 2026',
+      url: 'https://gate2027.iitm.ac.in/',
+      note: 'Questions quoted with their official keys in the practice set.' }
+  ],
+  body: String.raw`
+<motivation>
+<p>Almost every number in probability is an integral: $P(a < X \le b) = \int_a^b f(x)\,dx$, $E\,g(X) = \int g(x)f(x)\,dx$, the constant that makes a function a density, a CDF, a moment generating function. This topic is the single-variable part of that toolkit, written for use rather than for its own sake. It covers what the integral is and which functions have one, the theorems that turn integrals into numbers, the techniques for computing them, the shortcuts that replace a page of algebra with one line, and improper integrals. Improper integrals get the most space because densities usually live on infinite ranges.</p>
+<p>The practice set at the end is long, about forty questions grouped by technique, and comes from GATE ST, GATE MA and IIT JAM papers and from OpenStax and MIT exercises. Fluency comes from doing many of them. Before each one, ask which of the shortcuts applies.</p>
+</motivation>
+
+<h2>The Riemann integral</h2>
+
+<p>Cut $[a, b]$ into $n$ pieces $a = x_0 < x_1 < \dots < x_n = b$ of widths $\Delta x_i = x_i - x_{i-1}$. On each piece, the smallest and largest values of $f$ give rectangles below and above the graph.</p>
+
+<defn id="def-riemann" title="Riemann integral">
+<p>Let $f$ be bounded on $[a, b]$. For a partition as above, the <strong>lower</strong> and <strong>upper sums</strong> are
+$$L = \sum_{i=1}^n \Big(\inf_{[x_{i-1}, x_i]} f\Big)\Delta x_i, \qquad U = \sum_{i=1}^n \Big(\sup_{[x_{i-1}, x_i]} f\Big)\Delta x_i.$$
+Refining a partition (adding points to it) can only raise $L$ and lower $U$, and every lower sum is at most every upper sum. As the widest piece shrinks to 0, $L$ and $U$ tend to the lower and upper integrals. (Moving to a finer partition that is not a refinement, such as from 2 equal pieces to 3, can lower $L$: the figure below shows it.) If the two are equal, $f$ is <strong>Riemann integrable</strong> on $[a, b]$ and the common value is $\int_a^b f(x)\,dx$.</p>
+<p>When $f$ is integrable, any choice of sample points $x_i^* \in [x_{i-1}, x_i]$ gives a <strong>Riemann sum</strong> $\sum f(x_i^*)\Delta x_i$ squeezed between $L$ and $U$, so every Riemann sum tends to the integral.</p>
+</defn>
+
+<figure data-fig="riemann-sums"><figcaption>Lower, upper and midpoint sums for $f(x) = 1 + x\sin(2x) + x^2/4$ on $[0, 3]$. As $n$ grows, the lower and upper sums close in on the same number, which is what Riemann integrability means.</figcaption></figure>
+
+<thm id="thm-integrable" title="which functions are integrable">
+<ol>
+<li>A function continuous on $[a, b]$ is integrable on $[a, b]$.</li>
+<li>A bounded function on $[a, b]$ that is continuous except at finitely many jump discontinuities is integrable. Changing $f$ at finitely many points does not change the integral.</li>
+<li>An unbounded function is not Riemann integrable: some piece of every partition has $\sup |f| = \infty$ (that is, $\sup f = \infty$ or $\inf f = -\infty$), so an upper or a lower sum is infinite. Integrals of unbounded functions, like those over infinite intervals, are defined separately, as improper integrals (below).</li>
+</ol>
+</thm>
+
+<p>In practice, the definition is used in one direction only: to recognise a limit of sums as an integral. With equal widths $\Delta x = (b - a)/n$ and right endpoints $x_i = a + i\Delta x$,
+$$\lim_{n\to\infty}\sum_{i=1}^n f\big(a + i\tfrac{b - a}{n}\big)\frac{b - a}{n} = \int_a^b f(x)\,dx.$$
+The tell-tale pattern is a factor $\frac1n$ in front and $\frac in$ inside: that is $\int_0^1 f(x)\,dx$.</p>
+
+<example id="ex-1.7-riemann" level="easy" title="a limit of sums" check="1/3" origin="Adapted from MIT 18.01 (Fall 2006), Lecture 18, Example 1" origin-url="https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec18/">
+<p>Find $\displaystyle\lim_{n\to\infty}\frac{1^2 + 2^2 + \dots + n^2}{n^3}$.</p>
+<p><strong>Solution.</strong> Rewrite it as $\frac1n\sum_{i=1}^n \big(\frac in\big)^2$, a right-endpoint sum for $f(x) = x^2$ on $[0, 1]$. The limit is $\int_0^1 x^2\,dx = \frac13$. (The long way uses $\sum i^2 = \frac{n(n+1)(2n+1)}{6}$, which gives $\frac{(n+1)(2n+1)}{6n^2} \to \frac13$.)</p>
+</example>
+
+<beyond title="where the Riemann integral stops">
+<p>The Riemann integral cuts the <em>horizontal</em> axis into pieces. Jagannathan's Lecture 17 contrasts it with the Lebesgue integral, which cuts the <em>vertical</em> axis: it groups the points where $f$ takes nearly the same value, however scattered they are, and weighs each group by its measure. The Dirichlet function, 1 on the rationals in $[0, 1]$ and 0 on the irrationals, shows the difference. Every piece of every partition contains both kinds of point, so every lower sum is 0 and every upper sum is 1, and there is no Riemann integral. For the Lebesgue integral it is a simple function, $\1_{\Q \cap [0,1]}$, whose integral is $\lambda(\Q \cap [0, 1]) = 0$. Every Riemann integrable function on an interval is Lebesgue integrable with the same integral, so nothing computed in this topic changes. Topic <tref t="3.4"></tref> builds expectation on the Lebesgue integral and works through this example.</p>
+</beyond>
+
+<h2>Properties and the mean value theorem</h2>
+
+<thm id="thm-int-props" title="properties of the definite integral">
+<p>Let $f$ and $g$ be integrable on an interval containing $a$, $b$ and $c$.</p>
+<ol>
+<li>Linearity: $\int_a^b (\alpha f + \beta g) = \alpha\int_a^b f + \beta\int_a^b g$.</li>
+<li>Additivity: $\int_a^b f = \int_a^c f + \int_c^b f$, with the conventions $\int_a^a f = 0$ and $\int_b^a f = -\int_a^b f$.</li>
+<li>Comparison: if $f \le g$ on $[a, b]$ with $a < b$, then $\int_a^b f \le \int_a^b g$. In particular, if $m \le f \le M$ then $m(b - a) \le \int_a^b f \le M(b - a)$, and $\big|\int_a^b f\big| \le \int_a^b |f|$.</li>
+</ol>
+</thm>
+
+<thm id="thm-mvt-int" title="mean value theorem for integrals">
+<p>If $f$ is continuous on $[a, b]$, there is a $c \in [a, b]$ with
+$$f(c) = \frac{1}{b - a}\int_a^b f(x)\,dx.$$
+The right side is the <strong>average value</strong> of $f$ on $[a, b]$.</p>
+</thm>
+<proof>
+<p>Let $m$ and $M$ be the minimum and maximum of $f$ on $[a, b]$, which exist because $f$ is continuous. By comparison the average lies in $[m, M]$, and by the intermediate value theorem $f$ takes every value between $m$ and $M$.</p>
+</proof>
+
+<p>Two consequences are used constantly. First, the average of a continuous $f$ over a shrinking interval tends to the value at the point: $\frac1h\int_x^{x+h} f(t)\,dt = f(c_h) \to f(x)$ as $h \to 0$. Second, bounds: a continuous function on a closed interval is bounded, say $|f| \le M$, so $\big|\int_a^b f(x)\,dx\big| \le M(b - a)$.</p>
+
+<h2>The fundamental theorem and moving limits</h2>
+
+<thm id="thm-ftc" title="fundamental theorem of calculus">
+<p>Let $f$ be integrable on $[a, b]$ and $F(x) = \int_a^x f(t)\,dt$.</p>
+<ol>
+<li>$F$ is continuous on $[a, b]$, and $F'(x_0) = f(x_0)$ at every point $x_0$ where $f$ is continuous. In particular, if $f$ is continuous, $F$ is an antiderivative of $f$.</li>
+<li>If $f$ is continuous and $G' = f$ on $[a, b]$, then $\int_a^b f(x)\,dx = G(b) - G(a)$.</li>
+</ol>
+</thm>
+<proof>
+<p>(1) If $|f| \le K$, then $|F(x + h) - F(x)| = \big|\int_x^{x+h} f\big| \le K|h|$, so $F$ is continuous. If $f$ is continuous at $x_0$, then for small $h$ the values of $f$ on $[x_0, x_0 + h]$ lie within $\varepsilon$ of $f(x_0)$, so $\big|\frac{F(x_0 + h) - F(x_0)}{h} - f(x_0)\big| \le \varepsilon$. (2) $G - F$ has derivative 0, so it is constant, and $G(b) - G(a) = F(b) - F(a) = \int_a^b f$.</p>
+</proof>
+
+<p>Part 1 is the reason a CDF $F(x) = \int_{-\infty}^x f$ has derivative $f$ wherever the density is continuous (<tref t="3.4"></tref>). At a jump of $f$, $F$ is still continuous but has a corner.</p>
+
+<thm id="thm-leibniz" title="differentiating an integral with variable limits">
+<p>If $f$ is continuous and $u$, $v$ are differentiable, then
+$$\frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt = f\big(v(x)\big)\,v'(x) - f\big(u(x)\big)\,u'(x).$$</p>
+</thm>
+<proof>
+<p>With $F$ an antiderivative of $f$, the integral is $F(v(x)) - F(u(x))$; apply the chain rule.</p>
+</proof>
+
+<remark>
+<p>If the variable $x$ also appears inside the integrand, take it outside first. For example, $\int_0^x (x - t)e^t\,dt = x\int_0^x e^t\,dt - \int_0^x te^t\,dt$, and now each piece has $x$ only in a limit (JAM MS 2016 in the practice set uses exactly this).</p>
+</remark>
+
+<mistake title="the chain-rule factor and the hidden absolute value">
+<p>$\frac{d}{dx}\int_1^{x^2} f(t)\,dt$ is $f(x^2)\cdot 2x$, not $f(x^2)$ and not $f(x)$. And simplify with care: $\sqrt{t}$ at $t = x^2$ is $|x|$, and $\sqrt{1 - \cos^2 x} = |\sin x|$. OpenStax's answer to its Exercise 157, $\frac{2x|x|}{1 + x^2}$, keeps the absolute value; dropping it gives the wrong sign for $x < 0$.</p>
+</mistake>
+
+<example id="ex-1.7-hump" level="easy" title="area under one hump" check="2" origin="From MIT 18.01 (Fall 2006), Lecture 19, Example 2" origin-url="https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec19/">
+<p>Find the area under one hump of $y = \sin x$.</p>
+<p><strong>Solution.</strong> One hump runs from 0 to $\pi$, and $-\cos x$ is an antiderivative: $\int_0^\pi \sin x\,dx = -\cos\pi + \cos 0 = 2$.</p>
+</example>
+
+<example id="ex-1.7-avg" level="easy" title="the average of a derivative" check="-1/2" origin="From OpenStax, Calculus Volume 2, §1.3, Exercise 147" origin-url="https://openstax.org/books/calculus-volume-2/pages/1-3-the-fundamental-theorem-of-calculus">
+<p>Let $F(x) = \int_1^x (1 - t)\,dt$. Find $F'(2)$ and the average value of $F'$ over $[1, 2]$.</p>
+<p><strong>Solution.</strong> By the fundamental theorem $F'(x) = 1 - x$, so $F'(2) = -1$. The average of $F'$ over $[1, 2]$ is $\frac{F(2) - F(1)}{2 - 1} = F(2) = \int_1^2 (1 - t)\,dt = -\frac12$. Both are read off without finding $F$ in closed form.</p>
+</example>
+
+<h2>A toolkit for computing integrals</h2>
+
+<thm id="thm-subst" title="substitution">
+<p>If $u = g(x)$ has a continuous derivative on $[a, b]$ and $f$ is continuous on the range of $g$, then
+$$\int_a^b f\big(g(x)\big)\,g'(x)\,dx = \int_{g(a)}^{g(b)} f(u)\,du.$$</p>
+</thm>
+
+<thm id="thm-parts" title="integration by parts">
+<p>If $u$ and $v$ have continuous derivatives on $[a, b]$, then $\displaystyle\int_a^b u\,dv = \big[uv\big]_a^b - \int_a^b v\,du$.</p>
+</thm>
+
+<p>Substitution is the chain rule read backwards; parts is the product rule read backwards. Change the limits along with the variable, and the substitution is finished without returning to $x$. The table lists what to try first.</p>
+
+<table>
+<thead><tr><th>Integrand</th><th>First move</th></tr></thead>
+<tbody>
+<tr><td>a function of $g(x)$ times $g'(x)$</td><td>$u = g(x)$</td></tr>
+<tr><td>polynomial $\times$ $e^{ax}$, $\sin ax$ or $\cos ax$</td><td>parts with $u$ = the polynomial, repeated (or the gamma shortcut below)</td></tr>
+<tr><td>$\ln x$ or an inverse trigonometric function, times a polynomial</td><td>parts with $u = \ln x$ (or $u = \tan^{-1}x$)</td></tr>
+<tr><td>$e^{ax}\sin bx$</td><td>parts twice; the original integral reappears, solve for it</td></tr>
+<tr><td>$\sin^m x\cos^n x$ with $m$ or $n$ odd</td><td>peel off one factor of the odd power; $u$ = the other function</td></tr>
+<tr><td>$\sin^m x\cos^n x$, both even</td><td>$\sin^2 x = \frac{1 - \cos 2x}{2}$, $\cos^2 x = \frac{1 + \cos 2x}{2}$; on $[0, \frac\pi2]$ use the beta shortcut</td></tr>
+<tr><td>$\sin mx\cos nx$ and similar products</td><td>product-to-sum: $\sin A\cos B = \frac12[\sin(A + B) + \sin(A - B)]$</td></tr>
+<tr><td>$\sqrt{a^2 - x^2}$, $\sqrt{a^2 + x^2}$, $\sqrt{x^2 - a^2}$</td><td>$x = a\sin\theta$, $a\tan\theta$, $a\sec\theta$</td></tr>
+<tr><td>polynomial $\div$ polynomial</td><td>divide if improper, then partial fractions; cover-up for the linear factors</td></tr>
+</tbody>
+</table>
+
+<example id="ex-1.7-sub" level="easy" title="substitution with the limits changed" check="2*(sqrt(2)-1)/3" origin="From OpenStax, Calculus Volume 2, §1.5, Exercise 295" origin-url="https://openstax.org/books/calculus-volume-2/pages/1-5-substitution">
+<p>Evaluate $\displaystyle\int_0^1 \frac{t^2}{\sqrt{1 + t^3}}\,dt$.</p>
+<p><strong>Solution.</strong> Let $u = 1 + t^3$, $du = 3t^2\,dt$; $t = 0, 1$ give $u = 1, 2$. The integral is $\frac13\int_1^2 u^{-1/2}\,du = \frac23\big[\sqrt u\big]_1^2 = \frac23(\sqrt2 - 1) \approx 0.2761$.</p>
+</example>
+
+<example id="ex-1.7-redn" level="gate" title="a reduction formula" check="6-2*exp(1)" origin="Adapted from MIT 18.01 (Fall 2006), Lecture 30, Example 3" origin-url="https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec30/">
+<p>Let $I_n = \int_1^e (\ln x)^n\,dx$. Find a recursion for $I_n$ and evaluate $I_3$.</p>
+<p><strong>Solution.</strong> Parts with $u = (\ln x)^n$, $dv = dx$: $du = n(\ln x)^{n-1}\frac{dx}{x}$, $v = x$, so
+$$I_n = \big[x(\ln x)^n\big]_1^e - n\int_1^e (\ln x)^{n-1}\,dx = e - nI_{n-1}.$$
+Start from $I_0 = e - 1$: $I_1 = e - (e - 1) = 1$, $I_2 = e - 2$, $I_3 = e - 3(e - 2) = 6 - 2e \approx 0.5634$.</p>
+</example>
+
+<example id="ex-1.7-trig" level="easy" title="an odd power of sine" check="2/15" origin="Adapted from MIT 18.01 (Fall 2006), Lecture 26, Example 1" origin-url="https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec26/">
+<p>Evaluate $\displaystyle\int_0^{\pi/2}\sin^3 x\cos^2 x\,dx$.</p>
+<p><strong>Solution.</strong> The power of sine is odd. Keep one $\sin x$ for $du$ and write the rest as $\sin^2 x = 1 - \cos^2 x$. With $u = \cos x$, $du = -\sin x\,dx$, and limits $1 \to 0$:
+$$\int_0^1 (1 - u^2)u^2\,du = \frac13 - \frac15 = \frac{2}{15}.$$
+The beta shortcut below gives the same number in one line.</p>
+</example>
+
+<example id="ex-1.7-pf" level="easy" title="divide, then split" check="5/2+4*ln(4/3)" origin="Adapted from OpenStax, Calculus Volume 2, §3.4, Exercise 209" origin-url="https://openstax.org/books/calculus-volume-2/pages/3-4-partial-fractions">
+<p>Evaluate $\displaystyle\int_1^2 \frac{x^3 + 6x^2 + 3x + 6}{x^3 + 2x^2}\,dx$.</p>
+<p><strong>Solution.</strong> The degrees are equal, so divide first: the quotient is $1$ with remainder $4x^2 + 3x + 6$. Then
+$$\frac{4x^2 + 3x + 6}{x^2(x + 2)} = \frac{A}{x} + \frac{B}{x^2} + \frac{C}{x + 2}.$$
+Cover-up at $x = 0$ gives $B = 6/2 = 3$; at $x = -2$ gives $C = (16 - 6 + 6)/4 = 4$; comparing the $x^2$ terms, $A + C = 4$, so $A = 0$. The antiderivative is $x - \frac3x + 4\ln(x + 2)$, and
+$$\Big[x - \tfrac3x + 4\ln(x + 2)\Big]_1^2 = \big(2 - \tfrac32 + 4\ln 4\big) - \big(1 - 3 + 4\ln 3\big) = \tfrac52 + 4\ln\tfrac43 \approx 3.6507.$$</p>
+</example>
+
+<h2>Shortcuts that replace a long calculation</h2>
+
+<p>Most exam integrals are designed to collapse. Before computing, look for one of these.</p>
+
+<thm id="thm-even-odd" title="symmetric intervals">
+<p>If $f$ is continuous on $[-a, a]$: when $f$ is even, $\int_{-a}^a f = 2\int_0^a f$; when $f$ is odd, $\int_{-a}^a f = 0$. More generally, the substitution $x \mapsto a + b - x$ gives
+$$\int_a^b f(x)\,dx = \int_a^b f(a + b - x)\,dx.$$</p>
+</thm>
+<proof>
+<p>Substitute $x = -u$ in $\int_{-a}^0 f$, which becomes $\int_0^a f(-u)\,du$; add $\int_0^a f$. For the reflection, substitute $u = a + b - x$, which swaps the limits and flips the sign of $dx$.</p>
+</proof>
+
+<p>The reflection is useful when $f(x) + f(a + b - x)$ is simpler than $f$: adding the two forms gives $2I = \int_a^b [f(x) + f(a + b - x)]\,dx$. It also shows $\int_0^{\pi/2}\sin^n x\,dx = \int_0^{\pi/2}\cos^n x\,dx$.</p>
+
+<thm id="thm-recognise" title="integrals to recognise on sight">
+<p>For $\alpha, \lambda, a, b, \sigma > 0$ and real $\mu$ (gamma and beta functions as in <tref t="4.4"></tref>):</p>
+<ol>
+<li>Gamma: $\displaystyle\int_0^\infty x^{\alpha - 1}e^{-\lambda x}\,dx = \frac{\Gamma(\alpha)}{\lambda^\alpha}$; for a whole number $n$, $\displaystyle\int_0^\infty x^n e^{-\lambda x}\,dx = \frac{n!}{\lambda^{n+1}}$.</li>
+<li>Beta: $\displaystyle\int_0^1 x^{a - 1}(1 - x)^{b - 1}\,dx = B(a, b) = \frac{\Gamma(a)\Gamma(b)}{\Gamma(a + b)}$.</li>
+<li>Trigonometric beta: $\displaystyle\int_0^{\pi/2}\sin^{p}\theta\cos^{q}\theta\,d\theta = \frac12 B\Big(\frac{p + 1}{2}, \frac{q + 1}{2}\Big)$ for $p, q > -1$.</li>
+<li>Gaussian: $\displaystyle\int_{-\infty}^\infty e^{-(x - \mu)^2/(2\sigma^2)}\,dx = \sigma\sqrt{2\pi}$, and $\displaystyle\int_0^\infty e^{-x^2}\,dx = \frac{\sqrt\pi}{2}$.</li>
+</ol>
+</thm>
+<proof>
+<p>(1) Substitute $u = \lambda x$ in the definition of $\Gamma(\alpha)$. (2) is the beta function and its relation to gamma (<tref t="4.4"></tref>). (3) Substitute $x = \sin^2\theta$, $dx = 2\sin\theta\cos\theta\,d\theta$, in (2) with $a = \frac{p+1}{2}$, $b = \frac{q+1}{2}$. (4) is the normal density integrating to 1 (<tref t="4.5"></tref>; topic <tref t="1.10"></tref> proves it with polar coordinates); the second form is the case $\mu = 0$, $\sigma^2 = \frac12$, halved by symmetry.</p>
+</proof>
+
+<p>With these, $\int_0^{\pi/2}\sin^3 x\cos^2 x\,dx = \frac12 B(2, \frac32) = \frac12\cdot\frac{\Gamma(2)\Gamma(\frac32)}{\Gamma(\frac72)} = \frac12\cdot\frac{\frac{\sqrt\pi}{2}}{\frac{15\sqrt\pi}{8}} = \frac{2}{15}$, and $\int_0^1 x(1 - x)^{99}\,dx = B(2, 100) = \frac{1!\,99!}{101!} = \frac{1}{10100}$. A further shortcut: when the integrand is a known density up to a constant, the integral is that constant. For instance $x^3e^{-2x}$ is the gamma density with shape 4 and rate 2 (scale $\frac12$), $\frac{2^4}{\Gamma(4)}x^3e^{-2x}$, times $\Gamma(4)/2^4$, so $\int_0^\infty x^3e^{-2x}\,dx = \frac{6}{16} = \frac38$.</p>
+
+<example id="ex-1.7-gamma" level="gate" title="a gamma integral in disguise" check="1" origin="Adapted from MIT 18.01 (Fall 2006), Lecture 35, Examples 3 and 10" origin-url="https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec35/">
+<p>Evaluate $\displaystyle\int_0^\infty x^5e^{-x^2}\,dx$.</p>
+<p><strong>Solution.</strong> Let $u = x^2$, $du = 2x\,dx$, so $x^5\,dx = \frac12 u^2\,du$. The integral is $\frac12\int_0^\infty u^2e^{-u}\,du = \frac12\Gamma(3) = \frac12\cdot 2! = 1$. Integrating by parts twice reaches the same answer much more slowly.</p>
+</example>
+
+<h2>Improper integrals</h2>
+
+<p>The Riemann integral needs a bounded function on a closed, bounded interval. Densities break both rules: the exponential density lives on $[0, \infty)$, and the $\text{Gamma}(\frac12, 1)$ density is unbounded at 0. An improper integral is a limit of proper ones.</p>
+
+<defn id="def-improper" title="improper integrals">
+<ol>
+<li>Infinite interval: $\int_a^\infty f = \lim_{M\to\infty}\int_a^M f$, if the limit exists and is finite; similarly $\int_{-\infty}^b f$.</li>
+<li>Unbounded integrand: if $f$ is continuous on $(a, b]$ and unbounded near $a$, $\int_a^b f = \lim_{\varepsilon \downarrow 0}\int_{a+\varepsilon}^b f$; similarly at $b$.</li>
+<li>Several trouble points: split the interval so that each piece has one trouble point at one end. The integral <strong>converges</strong> only if <em>every</em> piece converges, and then it is the sum. Otherwise it <strong>diverges</strong>.</li>
+</ol>
+</defn>
+
+<mistake title="two tails, two separate limits">
+<p>$\int_{-\infty}^\infty x\,dx$ diverges, even though $\int_{-M}^M x\,dx = 0$ for every $M$: each tail must converge on its own. The symmetric limit is a different thing, called the principal value, and probability never uses it. This is why the Cauchy distribution has no mean (<tref t="4.5"></tref>). The other trap is a trouble point inside the interval. $\int_{-2}^2 \frac{dx}{(1 + x)^2}$ is <em>not</em> $\big[-\frac{1}{1 + x}\big]_{-2}^2 = -\frac43$, which is negative for a positive integrand; the integrand blows up at $x = -1$ and the integral diverges. Before using an antiderivative, check that the integrand is continuous on the whole closed interval.</p>
+</mistake>
+
+<example id="ex-1.7-cauchy" level="easy" title="both tails converge" check="pi" origin="Adapted from MIT 18.01 (Fall 2006), Lecture 35, Example 2" origin-url="https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec35/">
+<p>Evaluate $\displaystyle\int_{-\infty}^\infty \frac{dx}{1 + x^2}$.</p>
+<p><strong>Solution.</strong> Split at 0. $\int_0^M \frac{dx}{1 + x^2} = \tan^{-1}M \to \frac\pi2$, and by symmetry the left tail also gives $\frac\pi2$. Both converge, so the integral is $\pi$, which is why $\frac{1}{\pi(1 + x^2)}$ is a density.</p>
+</example>
+
+<p>Most of the time the question is only <em>whether</em> an improper integral converges, and the answer comes from comparing with powers.</p>
+
+<thm id="thm-p-test" title="the p-integrals">
+<ol>
+<li>$\displaystyle\int_1^\infty \frac{dx}{x^p}$ converges if and only if $p > 1$, and then equals $\frac{1}{p - 1}$.</li>
+<li>$\displaystyle\int_0^1 \frac{dx}{x^p}$ converges if and only if $p < 1$, and then equals $\frac{1}{1 - p}$.</li>
+</ol>
+<p>So $\int_0^\infty x^{-p}\,dx$ diverges for every $p$: the two ends need opposite conditions.</p>
+</thm>
+<proof>
+<p>For $p \ne 1$, $\int_1^M x^{-p}\,dx = \frac{M^{1-p} - 1}{1 - p}$, which tends to $\frac{1}{p-1}$ if $p > 1$ and to $\infty$ if $p < 1$; for $p = 1$ it is $\ln M \to \infty$. Part 2 is the same computation with $\varepsilon \downarrow 0$ in place of $M \to \infty$.</p>
+</proof>
+
+<figure data-fig="p-integrals"><figcaption>The curve $y = x^{-p}$. The shaded area over $[1, M]$ settles down as $M$ grows when $p > 1$; the area over $[\varepsilon, 1]$ settles down as $\varepsilon$ shrinks when $p < 1$. Move $p$ across 1 to see one area stop and the other start growing without bound.</figcaption></figure>
+
+<thm id="thm-comparison" title="comparison tests">
+<p>Let $f$ and $g$ be continuous on $[a, \infty)$.</p>
+<ol>
+<li>If $0 \le f \le g$ and $\int_a^\infty g$ converges, then $\int_a^\infty f$ converges. If $\int_a^\infty f$ diverges, so does $\int_a^\infty g$.</li>
+<li>If $f, g > 0$ and $f(x)/g(x) \to L$ with $0 < L < \infty$ as $x \to \infty$, then $\int_a^\infty f$ and $\int_a^\infty g$ both converge or both diverge.</li>
+<li>If $\int_a^\infty |f|$ converges, then $\int_a^\infty f$ converges (absolute convergence).</li>
+</ol>
+<p>The same statements hold at a finite trouble point.</p>
+</thm>
+<proof>
+<p>(1) $M \mapsto \int_a^M f$ is increasing and bounded by $\int_a^\infty g$, so it has a finite limit. (2) For large $x$, $\frac L2 g \le f \le 2Lg$; apply (1) both ways. (3) $0 \le f + |f| \le 2|f|$, so $\int (f + |f|)$ converges by (1), and $f = (f + |f|) - |f|$.</p>
+</proof>
+
+<p><strong>The working method.</strong> List the trouble points: $\pm\infty$ and any place where $f$ blows up. Near each, find the power that $f$ behaves like, and apply the p-test. At infinity you need decay at least as fast as $1/x^p$ for some $p > 1$; at a finite point $c$ you need growth no faster than $1/|x - c|^p$ for some $p < 1$. Merely beating $1/x$ is not enough: $\frac{1}{x\ln x}$ decays faster than $\frac1x$, yet $\int_2^\infty \frac{dx}{x\ln x} = \big[\ln\ln x\big]_2^\infty = \infty$. Exponential decay beats every power, and $\ln x$ is slower than every power: $\int_0^1 \ln x\,dx$ and $\int_0^1 \frac{\ln x}{\sqrt x}\,dx$ converge.</p>
+
+<example id="ex-1.7-compare" level="gate" title="split, then compare" check="2" origin="Adapted from MIT 18.01 (Fall 2006), Lecture 35, Example 7" origin-url="https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec35/">
+<p>Show that $\displaystyle\int_0^\infty \frac{dx}{\sqrt{x^3 + 1}}$ converges, and bound the part from 1 to $\infty$.</p>
+<p><strong>Solution.</strong> The integrand is continuous on $[0, \infty)$, so the only trouble is at $\infty$. Comparing with $x^{-3/2}$ on all of $(0, \infty)$ fails, because $x^{-3/2}$ is not integrable near 0. So split at 1: $\int_0^1$ is a proper integral of a continuous function, and on $[1, \infty)$,
+$$\frac{1}{\sqrt{x^3 + 1}} \le \frac{1}{x^{3/2}}, \qquad \int_1^\infty x^{-3/2}\,dx = \frac{1}{3/2 - 1} = 2.$$
+So the tail is at most 2 and the integral converges. (Numerically the tail is about 1.89, comfortably below the bound.)</p>
+</example>
+
+<h2>Areas and volumes</h2>
+
+<p>An integral adds up thin slices. The same idea gives areas and volumes, and in topic <tref t="1.10"></tref> it becomes the double integral.</p>
+<ul>
+<li>Area between $y = f(x)$ on top and $y = g(x)$ below, for $a \le x \le b$: $\int_a^b [f(x) - g(x)]\,dx$. If the region is bounded on the right and left by curves in $y$, slice horizontally: $\int_c^d [\text{right}(y) - \text{left}(y)]\,dy$. Find the crossing points first.</li>
+<li>Revolve the region under $y = f(x) \ge 0$, $a \le x \le b$, about the $x$-axis. Disc slices give the volume $\pi\int_a^b f(x)^2\,dx$; for a region between two curves, subtract the inner disc (washers).</li>
+<li>Revolve the same region about the $y$-axis ($0 \le a < b$). Cylindrical shells give $2\pi\int_a^b x\,f(x)\,dx$: radius $x$, height $f(x)$, thickness $dx$.</li>
+</ul>
+
+<example id="ex-1.7-area" level="easy" title="area between two parabolas" check="343/24" origin="From OpenStax, Calculus Volume 1, §6.1, Exercise 53" origin-url="https://openstax.org/books/calculus-volume-1/pages/6-1-areas-between-curves">
+<p>Find the area of the region between $y = x^2 + 2x + 1$ and $y = -x^2 - 3x + 4$.</p>
+<p><strong>Solution.</strong> The curves meet where $2x^2 + 5x - 3 = 0$, that is $x = -3$ and $x = \frac12$, and between them the second curve is on top. The area is
+$$\int_{-3}^{1/2}\big(-2x^2 - 5x + 3\big)\,dx = \frac{343}{24} \approx 14.29.$$
+Shortcut: for a quadratic $q(x) = c(x - r_1)(x - r_2)$, $\int_{r_1}^{r_2}|q| = \frac{|c|(r_2 - r_1)^3}{6}$; here $\frac{2\cdot(7/2)^3}{6} = \frac{343}{24}$.</p>
+</example>
+
+<example id="ex-1.7-shells" level="easy" title="shells about the y-axis" check="3*pi/10" origin="From OpenStax, Calculus Volume 1, §6.3, Exercise 145" origin-url="https://openstax.org/books/calculus-volume-1/pages/6-3-volumes-of-revolution-cylindrical-shells">
+<p>The region between $y = \sqrt x$ and $y = x^2$ is revolved about the $y$-axis. Find the volume.</p>
+<p><strong>Solution.</strong> The curves meet at $x = 0$ and $x = 1$, and $\sqrt x \ge x^2$ in between. Shells: $V = 2\pi\int_0^1 x(\sqrt x - x^2)\,dx = 2\pi\big(\frac25 - \frac14\big) = \frac{3\pi}{10}$.</p>
+</example>
+
+<h2>Common slips</h2>
+
+<mistake title="a short checklist before you start">
+<ul>
+<li>Is the integrand continuous on the whole closed interval? If not, the integral is improper, and an antiderivative evaluated at the ends may give nonsense.</li>
+<li>Did you change the limits along with the variable?</li>
+<li>Is $\sqrt{g^2}$ really $g$, or $|g|$?</li>
+<li>Is the interval symmetric, and is the integrand odd or even, or does $x \mapsto a + b - x$ simplify it?</li>
+<li>Is this a gamma, beta or Gaussian integral, or a density up to a constant?</li>
+<li>For an area, did you find where the curves cross, and which one is on top in each piece?</li>
+</ul>
+</mistake>
+`
+});
