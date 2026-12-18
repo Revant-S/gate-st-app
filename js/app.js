@@ -907,6 +907,10 @@
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) { var a = sidebar.querySelector('a'); if (a) a.focus(); }
   });
+  // a tap on the dimmed page beside the open menu closes it
+  document.addEventListener('click', function (e) {
+    if (document.body.classList.contains('menu-open') && !sidebar.contains(e.target) && !toggle.contains(e.target)) closeMenu();
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && document.body.classList.contains('menu-open')) { closeMenu(); toggle.focus(); }
   });
