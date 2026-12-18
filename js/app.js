@@ -634,6 +634,7 @@
   }
 
   function viewProgress() {
+    var version = document.querySelector('meta[name="app-version"]');   // hosted copy only
     setTitle('Your progress and sync');
     var rows = '';
     Object.keys(GST.quizzes).sort().forEach(function (qz) {
@@ -653,7 +654,8 @@
       '<p id="file-msg" role="status" aria-live="polite"></p>' +
       '<h2>Quiz scores</h2><div class="table-wrap"><table class="scores"><thead><tr><th scope="col">Quiz</th>' +
       '<th scope="col">Latest</th><th scope="col">Best</th><th scope="col">Completed attempts</th></tr></thead><tbody>' +
-      rows + '</tbody></table></div>';
+      rows + '</tbody></table></div>' +
+      (version ? '<p class="small">App version ' + U.esc(version.content) + '</p>' : '');
     paintSync();
     var msg = document.getElementById('file-msg');
     document.getElementById('exp').addEventListener('click', function () {
@@ -907,6 +909,10 @@
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open) { var a = sidebar.querySelector('a'); if (a) a.focus(); }
   });
+  // Some phone browsers still scroll the page behind an open menu: ignore swipes outside it.
+  document.addEventListener('touchmove', function (e) {
+    if (document.body.classList.contains('menu-open') && !sidebar.contains(e.target) && e.cancelable) e.preventDefault();
+  }, { passive: false });
   // a tap on the dimmed page beside the open menu closes it
   document.addEventListener('click', function (e) {
     if (document.body.classList.contains('menu-open') && !sidebar.contains(e.target) && !toggle.contains(e.target)) closeMenu();
