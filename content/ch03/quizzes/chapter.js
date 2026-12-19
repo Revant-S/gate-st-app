@@ -321,7 +321,7 @@ where $\Z$ denotes the set of all integers. If $\phi_X(t)$, $t \in \R$, denotes 
           { t: String.raw`If $F$ is continuous at every $x$, then $P(X = x) = 0$ for every $x$`, ok: true,
             why: String.raw`$P(X = x) = F(x) - F(x^-)$, which is 0 wherever $F$ is continuous.` },
           { t: String.raw`If $F$ is continuous at every $x$, then $X$ has a probability density function`,
-            why: String.raw`The Cantor distribution has a continuous distribution function but no density: it puts probability 1 on a set of length 0, which any density would give probability 0.` },
+            why: String.raw`The Cantor distribution has a continuous distribution function but no density: it puts probability 1 on a set of length 0, which any density would give probability 0. (This counterexample is not in the GATE ST syllabus. The fact itself, that a continuous distribution function need not have a density, is worth knowing.)` },
           { t: String.raw`If $T$ is exponential with rate 1, the distribution function of $\min(T, 2)$ jumps by $e^{-2}$ at 2`, ok: true,
             why: String.raw`$P(\min(T, 2) = 2) = P(T \ge 2) = e^{-2}$, and the jump at a point equals its probability.` },
           { t: String.raw`If $P(X = x_0) = 0$, then $F$ is differentiable at $x_0$`,
@@ -495,7 +495,7 @@ $E(M) = 103.85$, which is $105.5 - 103.85 = 1.65$ below a single day.</p>`
         originUrl: JAG,
         stem: String.raw`<p>Machines $M_1, M_2, M_3$ fail at independent exponential times with rates 2, 1 and 1 (means $\frac12$, 1 and 1). A workstation fails once $M_1$ has failed <em>and</em> at least one of $M_2, M_3$ has failed. What is the expected time until the workstation fails?</p>`,
         answer: { min: 0.75, max: 0.75 },
-        solution: String.raw`<p>The workstation fails at $W = \max(T_1, V)$ with $V = \min(T_2, T_3)$. The minimum of independent exponentials is exponential with the sum of the rates, so $V$ has rate 2 and $\min(T_1, V) = \min(T_1, T_2, T_3)$ has rate 4. Using $\max(a, b) = a + b - \min(a, b)$ and linearity,
+        solution: String.raw`<p>The workstation fails at $W = \max(T_1, V)$ with $V = \min(T_2, T_3)$. For independent times, $P(V > t) = P(T_2 > t)P(T_3 > t) = e^{-t}e^{-t} = e^{-2t}$, so $V$ is exponential with rate 2. In the same way $\min(T_1, V) = \min(T_1, T_2, T_3)$ has rate 4. Using $\max(a, b) = a + b - \min(a, b)$ and linearity,
 $$E(W) = E(T_1) + E(V) - E(\min(T_1, T_2, T_3)) = \frac12 + \frac12 - \frac14 = \frac34.$$</p>`
       },
       {
@@ -506,7 +506,7 @@ $$E(W) = E(T_1) + E(V) - E(\min(T_1, T_2, T_3)) = \frac12 + \frac12 - \frac14 = 
         answer: { min: 0.149, max: 0.151 },
         solution: String.raw`<p>For integer-valued $X \ge 0$, $M(s) = \sum_k P(X = k) e^{sk}$. As $s \to -\infty$, each term with $k \ge 1$ tends to 0, and each is at most $P(X = k)$, so the sum tends to its $k = 0$ term:
 $$P(X = 0) = \lim_{s \to -\infty} M(s) = \exp\!\big(3\,(e^{-1} - 1)\big) \approx 0.150.$$
-Equivalently, the probability generating function is $G(z) = M(\ln z) = \exp(3(e^{z-1} - 1))$, and $P(X = 0) = G(0)$ (<tref t="3.5"></tref>). A quick sanity check that $M$ is an MGF at all: $M(0) = \exp(3(e^0 - 1)) = 1$.</p>`
+Equivalently, the probability generating function is $G(z) = M(\ln z) = \exp(3(e^{z-1} - 1))$, and $P(X = 0) = G(0)$ (<tref t="3.5"></tref>). A quick check: $M(0) = \exp(3(e^0 - 1)) = 1$, as for every MGF. (This $M$ belongs to a sum of $N$ independent Poisson(1) variables, with $N \sim$ Poisson(3) independent of them.)</p>`
       },
       {
         id: 'ch3-q33', type: 'msq', topic: '3.1',

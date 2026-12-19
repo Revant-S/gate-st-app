@@ -32,7 +32,7 @@ GST.addTopic({
 <motivation>
 <p>A pond holds 1000 fish, of which 100 carry a tag. A biologist nets 20 fish. How many tagged fish should she expect, and how likely is she to catch at least two? Each catch changes what is left in the pond, so the 20 fish are not independent trials, and the binomial distribution of <tref t="4.1"></tref> is not exactly right.</p>
 <p>A web server receives on average 2 requests a minute, at unpredictable moments. How likely is a minute with no requests at all? Here there are no "trials" to count, only a rate.</p>
-<p>This topic covers the three distributions that answer such questions. The <em>hypergeometric</em> distribution counts successes when sampling without replacement. The <em>discrete uniform</em> distribution makes every value in a finite set equally likely. The <em>Poisson</em> distribution counts rare events in time or space. All three are linked to the binomial distribution by limits, and those links are the main theorems.</p>
+<p>This topic covers the three distributions that answer such questions. The <em>hypergeometric</em> distribution counts successes when sampling without replacement. The <em>discrete uniform</em> distribution makes every value in a finite set equally likely. The <em>Poisson</em> distribution counts rare events in time or space. The hypergeometric and the Poisson are both linked to the binomial distribution by limits, and those links are among the main theorems.</p>
 </motivation>
 
 <h2>The hypergeometric distribution: sampling without replacement</h2>
@@ -130,7 +130,14 @@ $$\Var(X) = \frac16 \cdot \frac{25 + 9 + 1 + 1 + 9 + 25}{4} = \frac{70}{24} = \f
 From the theorem with $n = 6$: $E(X) = \frac{7}{2}$ and $\Var(X) = \frac{36 - 1}{12} = \frac{35}{12}$. The standard deviation is $\sqrt{35/12} \approx 1.708$.</p>
 </example>
 
-<p>Part (3) of the theorem is used constantly: conditioning a uniform variable on an event just throws away the excluded values and keeps the rest equally likely. For example, if $X$ is uniform on $\{1, \dots, 10\}$, then given $X \le 4$, $X$ is uniform on $\{1, 2, 3, 4\}$.</p>
+<p>Part (3) of the theorem is used constantly: conditioning a uniform variable on an event just throws away the excluded values and keeps the rest equally likely. For example, if $X$ is uniform on $\{1, \dots, 12\}$, then given that $X$ is a multiple of 3, $X$ is uniform on $\{3, 6, 9, 12\}$.</p>
+
+<example id="ex-4.2-steps" level="easy" title="equally spaced values" check="132" origin="Standard calculation">
+<p>$X$ is uniform on $\{3, 7, 11, \dots, 39\}$. Find $E(X)$, $\Var(X)$ and $E(X \mid X > 20)$.</p>
+<p><strong>Solution.</strong> <em>Count the points first.</em> The step is $h = 4$, and from 3 to 39 there are $\frac{39 - 3}{4} = 9$ steps, so $n = 9 + 1 = 10$ points. Forgetting the $+1$ is the usual slip.</p>
+<p><em>Mean and variance.</em> The mean is the midpoint, $\frac{3 + 39}{2} = 21$. The variance is $h^2\frac{n^2 - 1}{12} = 16\cdot\frac{99}{12} = 132$. The starting point 3 plays no part in it.</p>
+<p><em>Conditioning.</em> The values above 20 are $23, 27, 31, 35, 39$. Given $X > 20$, $X$ is uniform on these five, so the conditional mean is their midpoint, $\frac{23 + 39}{2} = 31$.</p>
+</example>
 
 <h2>The Poisson distribution: counting rare events</h2>
 
@@ -166,6 +173,25 @@ With $k = 1$, $E(X) = \lambda$. With $k = 2$, $E(X^2) = E[X(X-1)] + E(X) = \lamb
 <p><strong>Solution.</strong> With $\lambda = 3$,
 $$P(X \ge 1) = 1 - P(X = 0) = 1 - e^{-3} \approx 0.9502,$$
 $$P(X \le 1) = e^{-3} + 3e^{-3} = 4e^{-3} \approx 0.1991.$$</p>
+</example>
+
+<example id="ex-4.2-factorial" level="gate" title="finding λ from a second moment" check="57" origin="Standard calculation">
+<p>$X$ is a Poisson variable with $E(X^2) = 12$. Find $\lambda$, $P(X = 0)$ and $E(X^3)$.</p>
+<p><strong>Solution.</strong> <em>Find $\lambda$.</em> By part (2), $E[X(X - 1)] = \lambda^2$, so $E(X^2) = \lambda^2 + \lambda$. Then $\lambda^2 + \lambda = 12$ gives $(\lambda - 3)(\lambda + 4) = 0$. Since $\lambda > 0$, $\lambda = 3$, and $P(X = 0) = e^{-3} \approx 0.050$.</p>
+<p><em>Third moment.</em> Write $X^3$ in factorial products: $X(X-1)(X-2) = X^3 - 3X^2 + 2X$, so $X^3 = X(X-1)(X-2) + 3X^2 - 2X$. By part (2) again,
+$$E(X^3) = \lambda^3 + 3E(X^2) - 2E(X) = 27 + 36 - 6 = 57.$$</p>
+<p>The slip to avoid is $\lambda^2 = 12$. The square $\lambda^2$ is $E[X(X-1)]$, not $E(X^2)$.</p>
+</example>
+
+<example id="ex-4.2-rate" level="easy" title="the web server, and the length of the period" check="exp(-2)" origin="Standard calculation; the opening problem of this topic">
+<p>Requests reach a server at an average rate of 2 per minute, following the Poisson model. Find the probability of (a) no requests in a minute; (b) no requests in 30 seconds; (c) exactly 3 requests in 2 minutes. (d) What is the most likely number in 2 minutes?</p>
+<p><strong>Solution.</strong> <em>Find $\lambda$ for the period in question first</em>: rate times length.</p>
+<ul>
+<li>(a) One minute: $\lambda = 2$, so $P(X = 0) = e^{-2} \approx 0.135$.</li>
+<li>(b) Half a minute: $\lambda = 2\cdot\frac12 = 1$, so $P(X = 0) = e^{-1} \approx 0.368$. It is not half of (a), nor twice (a).</li>
+<li>(c) Two minutes: $\lambda = 4$, so $P(X = 3) = e^{-4}\frac{4^3}{3!} = \frac{32}{3}e^{-4} \approx 0.195$.</li>
+<li>(d) $\lambda = 4$ is an integer, so 3 and 4 are both modes: $P(X = 4) = e^{-4}\frac{4^4}{4!} = \frac{32}{3}e^{-4}$, the same as $P(X = 3)$.</li>
+</ul>
 </example>
 
 <h3>The Poisson limit of the binomial</h3>
@@ -211,6 +237,13 @@ This sum over $k$ is the discrete <em>convolution</em> of the two PMFs; Chapter 
 
 <p>With the model of requests arriving at rate $r$ per minute, the counts in non-overlapping time periods are independent, and the count in a period of length $t$ is $\text{Poisson}(rt)$ (Siegrist, The Poisson Distribution, #pdf1). Part (1) is consistent with this: the counts in two adjacent periods add up to the count in the combined period. Part (2) says that, given the total, each event independently falls in the first period with probability equal to its share of the total length.</p>
 
+<example id="ex-4.2-lines" level="easy" title="two help lines" check="exp(-2.5)" origin="Standard calculation">
+<p>Calls come to line 1 at 2 per hour and to line 2 at 3 per hour, independently, each following the Poisson model. (a) Find the probability that neither line gets a call in the next half hour. (b) Exactly 4 calls came in one hour. What is the probability that just one of them was on line 1?</p>
+<p><strong>Solution.</strong> (a) In half an hour the two counts are $\text{Poisson}(1)$ and $\text{Poisson}(1.5)$, so by part (1) the total is $\text{Poisson}(2.5)$, and $P(\text{no calls}) = e^{-2.5} \approx 0.0821$. Multiplying $e^{-1}\cdot e^{-1.5}$ gives the same.</p>
+<p>(b) By part (2), given 4 calls in all, the number on line 1 is $\text{Bin}\big(4, \frac{2}{2 + 3}\big) = \text{Bin}(4, 0.4)$. So the probability is $4(0.4)(0.6)^3 = 0.3456$.</p>
+<p>Before the total is known the count on line 1 can be any number. Once it is known to be 4, each of the four calls is like a coin toss that says "line 1" with probability $0.4$.</p>
+</example>
+
 <example id="ex-4.2-server" level="gate" title="where did the requests fall?" check="1 - (0.4**10 + 10*0.6*0.4**9 + 45*0.6**2*0.4**8 + 120*0.6**3*0.4**7)" origin="Adapted from Siegrist, The Poisson Distribution, Examples and Exercises (#exe7)" origin-url="https://www.randomservices.org/random/poisson/Poisson.html#exe7">
 <p>Requests to a web server follow the Poisson model. In a 5-minute period, 10 requests arrive. Find the probability that at least 4 of them arrived during the first 3 minutes. Note that the rate is not given.</p>
 <p><strong>Solution.</strong> Let $X$ be the count in the first 3 minutes and $Y$ the count in the last 2. They are independent, $X \sim \text{Poisson}(3r)$ and $Y \sim \text{Poisson}(2r)$. By the theorem, given $X + Y = 10$, $X \sim \text{Bin}(10, p)$ with
@@ -231,6 +264,16 @@ using $e^{-\lambda} = e^{-\lambda p}e^{-\lambda q}$. The joint PMF is a product 
 </proof>
 
 <p>The independence is the surprising part. If $N$ were a fixed number $n$, then $X$ and $Y = n - X$ could hardly be more dependent. A Poisson total is random in just the right way to make the two counts unrelated. Read backwards, it agrees with part (2) of the previous theorem: given $X + Y = n$, the type-1 count is binomial with success probability $\frac{\lambda p}{\lambda p + \lambda q} = p$. The faulty counter of <tref t="3.5"></tref> is an example. If each particle is registered with probability $p$, the registered count is $\text{Poisson}(\lambda p)$ (the example there found this with generating functions). The theorem adds that the missed count is $\text{Poisson}(\lambda q)$ and independent of it. So if the counter shows $k$, the true number of emissions is $k$ plus an independent $\text{Poisson}(\lambda q)$ variable (Jagannathan, Lecture 11, Exercise 5(b)).</p>
+
+<example id="ex-4.2-buyers" level="gate" title="buyers and browsers" check="9" origin="Standard calculation">
+<p>The number $N$ of visitors to a shop in an hour is $\text{Poisson}(10)$, and each visitor buys something with probability $0.3$, independently. (a) Find the probability that nobody buys. (b) Find the probability of exactly 2 buyers and 7 non-buyers. (c) Two people bought something. What is the expected number of visitors?</p>
+<p><strong>Solution.</strong> Let $X$ be the number of buyers and $Y$ the number of non-buyers. By the theorem $X \sim \text{Poisson}(3)$ and $Y \sim \text{Poisson}(7)$, and they are independent.</p>
+<p>(a) $P(X = 0) = e^{-3} \approx 0.0498$.</p>
+<p>(b) Multiply, by independence:
+$$P(X = 2)\,P(Y = 7) = e^{-3}\frac{3^2}{2!}\cdot e^{-7}\frac{7^7}{7!} \approx 0.2240 \times 0.1490 = 0.0334.$$</p>
+<p>(c) $N = X + Y$. Knowing $X = 2$ says nothing about $Y$, so the expected number is $2 + E(Y) = 2 + 7 = 9$.</p>
+<p>Two tempting wrong answers to (c) are 10, which ignores the information, and $\frac{2}{0.3} \approx 6.7$, which treats the two buyers as exactly 30% of the visitors.</p>
+</example>
 
 <mistake title="equal mean and variance does not make a count Poisson">
 <p>Every Poisson variable has $E(X) = \Var(X)$, but the converse is false. Let $X$ take the values 0 and 2 with probability $\tfrac12$ each. Then $E(X) = 1$ and $\Var(X) = E(X^2) - 1 = 2 - 1 = 1$, yet $P(X = 1) = 0$, while a Poisson(1) variable has $P(X = 1) = e^{-1} \approx 0.37$. Equal mean and variance is a reason to <em>consider</em> a Poisson model, not proof of one. The same caution applies to every result of the form "this family has property P": to identify a distribution, match its PMF, PGF or MGF, not one or two moments.</p>

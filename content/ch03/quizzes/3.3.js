@@ -75,7 +75,7 @@ $$P(1 \le X \le 2) = F(2) - F(1^-) = \tfrac23 - \tfrac14 = \tfrac5{12} \approx 0
 <p><em>Check.</em> Mass at 1, plus the continuous part on $(1,2)$, plus the mass at 2: $\tfrac1{12} + \tfrac14 + \tfrac1{12} = \tfrac5{12}$. Using $F(2) - F(1) = \tfrac13$ would miss the point mass at 1.</p>`
     },
     {
-      id: '3.3-q6', type: 'msq',
+      id: '3.3-q6', type: 'msq', scope: 'beyond',
       origin: 'Adapted from MIT 6.436J (Fall 2018), Homework 3, Exercise 1, and Lecture 4, Theorem 1',
       originUrl: 'https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/resources/mit6_436jf18_hw3/',
       stem: String.raw`<p>$X_1, X_2, \dots$ are random variables on a probability space $(\Omega, \F, P)$: for every $n$ and every real $c$, the set $\{X_n \le c\}$ is in $\F$. Which of the following are also random variables on $(\Omega, \F, P)$?</p>`,

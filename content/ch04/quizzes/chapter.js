@@ -358,7 +358,7 @@ Summing over $m = 0, \dots, n$ removes the binomial factor, so $Y \sim \text{Poi
         stem: String.raw`<p>Let $X_1$ and $X_2$ be independent, $X_1 \sim \text{Exp}(1)$ and $X_2 \sim \text{Exp}(2)$ (rates 1 and 2). Find $P(X_1 + X_2 > 1)$, to three decimal places.</p>`,
         answer: { min: 0.599, max: 0.602 },
         solution: String.raw`<p>The rates differ, so the sum is not gamma (<tref t="4.4"></tref>). Condition on $X_1$. If $X_1 = x > 1$ the event holds; if $x \le 1$ it needs $X_2 > 1 - x$, which has probability $e^{-2(1 - x)}$. So
-$$P(X_1 + X_2 > 1) = e^{-1} + \int_0^1 e^{-x}e^{-2(1 - x)}\,dx = e^{-1} + e^{-2}\big(e - 1\big) = 2e^{-1} - e^{-2} \approx 0.601.$$
+$$P(X_1 + X_2 > 1) = e^{-1} + \int_0^1 e^{-x}e^{-2(1 - x)}\,dx = e^{-1} + e^{-2}\big(e - 1\big) = 2e^{-1} - e^{-2} \approx 0.600.$$
 The convolution density $\frac{\mu_1\mu_2}{\mu_2 - \mu_1}\big(e^{-\mu_1 z} - e^{-\mu_2 z}\big) = 2\big(e^{-z} - e^{-2z}\big)$ from Jagannathan's Example 15.3 gives the same: $\int_1^\infty 2(e^{-z} - e^{-2z})\,dz = 2e^{-1} - e^{-2}$.</p>`
       },
       {

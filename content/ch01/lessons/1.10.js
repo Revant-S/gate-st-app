@@ -31,14 +31,33 @@ GST.addTopic({
 $$\iint_R f\,dA = \int_a^b\!\!\int_c^d f(x, y)\,dy\,dx = \int_c^d\!\!\int_a^b f(x, y)\,dx\,dy.$$
 More generally, on a region of <strong>Type I</strong>, $D = \{a \le x \le b,\ g_1(x) \le y \le g_2(x)\}$, and on a region of <strong>Type II</strong>, $D = \{c \le y \le d,\ h_1(y) \le x \le h_2(y)\}$ (with $g_1 \le g_2$ continuous on $[a, b]$ and $h_1 \le h_2$ continuous on $[c, d]$),
 $$\iint_D f\,dA = \int_a^b\!\!\int_{g_1(x)}^{g_2(x)} f\,dy\,dx \qquad\text{and}\qquad \iint_D f\,dA = \int_c^d\!\!\int_{h_1(y)}^{h_2(y)} f\,dx\,dy.$$
-The result also holds for bounded $f$ continuous except on finitely many smooth curves.</p>
+The result also holds for bounded $f$ continuous except on finitely many smooth curves, provided the iterated integrals exist.</p>
 </thm>
 
 <p>Read $\int_a^b\int_{g_1(x)}^{g_2(x)} f\,dy\,dx$ from the inside out: hold $x$ fixed, add up $f$ along the vertical slice from $y = g_1(x)$ to $y = g_2(x)$, then add the slices from $x = a$ to $x = b$. The inner limits may depend on the outer variable; the outer limits are always constants.</p>
 
+<example id="ex-1.10-rect" level="easy" title="the same rectangle, both ways" check="4" origin="Standard calculation">
+<p>Evaluate $\iint_R (x + 2y)\,dA$ over $R = [0, 2] \times [0, 1]$, in both orders.</p>
+<p><strong>Solution.</strong> <em>$y$ inside.</em> Hold $x$ fixed, treating it as a constant, and integrate in $y$:
+$$\int_0^1 (x + 2y)\,dy = \big[xy + y^2\big]_{y=0}^{y=1} = x + 1,\ \ \text{then}\ \ \int_0^2 (x + 1)\,dx = 2 + 2 = 4.$$</p>
+<p><em>$x$ inside.</em> Now hold $y$ fixed:
+$$\int_0^2 (x + 2y)\,dx = \Big[\frac{x^2}{2} + 2xy\Big]_{x=0}^{x=2} = 2 + 4y,$$
+$$\text{then}\quad \int_0^1 (2 + 4y)\,dy = 2 + 2 = 4.$$</p>
+<p>The inner results, $x + 1$ and $2 + 4y$, are different functions: they are the areas of slices cut in different directions. The totals agree, as Fubini's theorem says. After the inner integral the inner variable must be gone; if it is still there, something went wrong.</p>
+</example>
+
 <remark>
 <p><strong>Factorisation.</strong> If $f(x, y) = g(x)h(y)$ and the region is a rectangle, the double integral is the product $\int_a^b g\,dx\cdot\int_c^d h\,dy$. This is why the joint density of independent variables, $f_X(x)f_Y(y)$, makes rectangle probabilities multiply. It fails on a non-rectangular region, because then the inner limits depend on the outer variable.</p>
 </remark>
+
+<example id="ex-1.10-factor" level="easy" title="factorisation, and where it fails" check="1/8" origin="Standard calculation">
+<p>Integrate $f(x, y) = xy$ over (a) the square $[0, 1]^2$; (b) the triangle $0 \le y \le x \le 1$.</p>
+<p><strong>Solution.</strong> (a) The region is a rectangle and $f$ is a function of $x$ times a function of $y$, so
+$$\iint xy\,dA = \int_0^1 x\,dx\cdot\int_0^1 y\,dy = \frac12\cdot\frac12 = \frac14.$$</p>
+<p>(b) In the triangle $y$ runs only up to $x$, so the inner integral depends on $x$ and the two cannot be separated:
+$$\int_0^1\!\!\int_0^x xy\,dy\,dx = \int_0^1 x\cdot\frac{x^2}{2}\,dx = \frac18.$$
+Multiplying $\int_0^1 x\,dx$ by $\int_0^1 y\,dy$ here would give $\frac14$, the answer for the whole square. Before factoring, check the region, not just the integrand.</p>
+</example>
 
 <example id="ex-1.10-split" level="easy" title="split, then factor" check="(exp(1)-1)*(1+sin(1)-cos(1))" origin="From OpenStax, Calculus Volume 3, §5.1, Exercise 23" origin-url="https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions">
 <p>Evaluate $\displaystyle\int_1^e\!\!\int_1^e\Big[\frac1x\sin(\ln x) + \frac1y\cos(\ln y)\Big]\,dx\,dy$.</p>
@@ -56,6 +75,16 @@ The result also holds for bounded $f$ continuous except on finitely many smooth 
 </ol>
 
 <figure data-fig="slices"><figcaption>A region and one slice through it. Choose the region and the slice direction, then move the slice. The readout gives the slice's limits and the iterated integral they lead to. Where the curve that bounds the slice changes, the region must be split for that direction, which is a sign that the other order is easier.</figcaption></figure>
+
+<example id="ex-1.10-limits" level="easy" title="the four steps, in both directions" check="4/3" origin="Standard calculation">
+<p>Let $D$ be the region between the parabola $y = x^2$ and the line $y = 2x$. Evaluate $\iint_D x\,dA$ with vertical slices, then with horizontal slices.</p>
+<p><strong>Solution.</strong> <em>Step 1, draw.</em> The curves meet where $x^2 = 2x$, at $x = 0$ and $x = 2$, that is at $(0, 0)$ and $(2, 4)$. Between them the line is on top: at $x = 1$ the line is at height 2 and the parabola at height 1.</p>
+<p><em>Vertical slices.</em> Step 2: every vertical line enters through the parabola and leaves through the line. Step 3: $y$ runs from $x^2$ to $2x$. Step 4: the first slice is at $x = 0$, the last at $x = 2$. So
+$$\int_0^2\!\!\int_{x^2}^{2x} x\,dy\,dx = \int_0^2 x(2x - x^2)\,dx = \frac{16}{3} - 4 = \frac43.$$</p>
+<p><em>Horizontal slices.</em> Solve each boundary for $x$: the line is $x = \frac y2$, the parabola is $x = \sqrt y$. At height $y = 1$ these are $\frac12$ and 1, so a slice enters through the <em>line</em> (left) and leaves through the <em>parabola</em> (right). The lowest slice is at $y = 0$, the highest at $y = 4$:
+$$\int_0^4\!\!\int_{y/2}^{\sqrt y} x\,dx\,dy = \int_0^4 \frac12\Big(y - \frac{y^2}{4}\Big)\,dy = \frac12\Big(8 - \frac{16}{3}\Big) = \frac43.$$</p>
+<p>Both the inner and the outer limits changed. The outer limits went from $[0, 2]$ to $[0, 4]$, because they now describe heights, not horizontal positions.</p>
+</example>
 
 <example id="ex-1.10-typeII" level="gate" title="one order needs two pieces, the other needs one" check="2/3" origin="From OpenStax, Calculus Volume 3, §5.2, Exercise 87" origin-url="https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions">
 <p>Let $D$ be the region bounded by $y = 1$, $y = x$, $y = \ln x$ and the $x$-axis. Evaluate $\iint_D y\,dA$.</p>
@@ -83,6 +112,18 @@ $$\int_0^1\!\!\int_{y^2}^{y}\frac{e^y}{y}\,dx\,dy = \int_0^1 \frac{e^y}{y}(y - y
 <proof>
 <p>The map $(x, y) \mapsto (-x, y)$ sends $D$ onto itself and preserves area, so $\iint_D f(x, y)\,dA = \iint_D f(-x, y)\,dA$; for odd $f$ this equals its own negative. The reflection $(x, y) \mapsto (y, x)$ also preserves area, which gives the last statement. (In Fubini terms: each horizontal slice is symmetric, and the single-variable rule of <tref t="1.7"></tref> applies to it.)</p>
 </proof>
+
+<example id="ex-1.10-sym" level="easy" title="most of the integrand disappears" check="13*pi/4" origin="Standard calculation">
+<p>Evaluate $\iint_D (3 + 5x - 2xy^2 + x^2)\,dA$ over the unit disc $D$.</p>
+<p><strong>Solution.</strong> Take the terms one at a time. The disc is symmetric about the $y$-axis, about the $x$-axis and about the line $y = x$.</p>
+<ul>
+<li>$3$: a constant times the area, $3\pi$.</li>
+<li>$5x$: changing $x$ to $-x$ changes the sign, so the integral is 0.</li>
+<li>$-2xy^2$: changing $x$ to $-x$ changes the sign again, so 0. (The factor $y^2$ does not matter. One odd variable is enough.)</li>
+<li>$x^2$: even, so nothing cancels. But swapping $x$ and $y$ gives $\iint_D x^2\,dA = \iint_D y^2\,dA$, so each is half of $\iint_D (x^2 + y^2)\,dA$. With $r^2$ for $x^2 + y^2$ and $r\,dr\,d\theta$ for $dA$ (polar coordinates, next section), that is $\int_0^{2\pi}\!\int_0^1 r^2\cdot r\,dr\,d\theta = \frac\pi2$. So $\iint_D x^2\,dA = \frac\pi4$.</li>
+</ul>
+<p>The total is $3\pi + \frac\pi4 = \frac{13\pi}{4}$. The symmetry has to belong to the <em>region</em> as well as the integrand: over the right half of the disc, $\iint 5x\,dA$ is not 0.</p>
+</example>
 
 <p>For probability this is the exchangeability shortcut: if the joint density satisfies $f(x, y) = f(y, x)$ and $P(X = Y) = 0$, then $P(X < Y) = P(Y < X) = \frac12$ without any integration. This holds, for instance, when $X$ and $Y$ are independent with the same continuous distribution.</p>
 
@@ -113,6 +154,17 @@ $$\iint_D f(x, y)\,dA = \int_\alpha^\beta\!\!\int_{h_1(\theta)}^{h_2(\theta)} f(
 <example id="ex-1.10-polar" level="easy" title="a paraboloid over the unit disc" check="pi/2" origin="From OpenStax, Calculus Volume 3, §5.3, Example 5.26" origin-url="https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates">
 <p>Evaluate $\iint_R (1 - x^2 - y^2)\,dA$ where $R$ is the unit disc.</p>
 <p><strong>Solution.</strong> $\displaystyle\int_0^{2\pi}\!\!\int_0^1 (1 - r^2)\,r\,dr\,d\theta = 2\pi\Big(\frac12 - \frac14\Big) = \frac\pi2$. In Cartesian coordinates the same integral needs a trigonometric substitution (MIT 18.02, Lecture 16, Example 2, starts that calculation for the quarter disc in the first quadrant and stops part-way to save time).</p>
+</example>
+
+<example id="ex-1.10-circle" level="gate" title="a circle through the origin" check="32/9" origin="Standard calculation">
+<p>Evaluate $\iint_D \sqrt{x^2 + y^2}\,dA$, where $D$ is the disc $x^2 + y^2 \le 2x$.</p>
+<p><strong>Solution.</strong> <em>The region.</em> Completing the square, $(x - 1)^2 + y^2 \le 1$: centre $(1, 0)$, radius 1, passing through the origin.</p>
+<p><em>The boundary in polar form.</em> Put $x^2 + y^2 = r^2$ and $x = r\cos\theta$: $r^2 = 2r\cos\theta$, so $r = 2\cos\theta$.</p>
+<p><em>The limits.</em> The origin is on the circle. A ray from it at angle $\theta$ passes through the disc and leaves it at $r = 2\cos\theta$, so $r$ runs from 0 to $2\cos\theta$. The disc lies to the right of the $y$-axis, so $\theta$ runs from $-\frac\pi2$ to $\frac\pi2$, where $\cos\theta \ge 0$.</p>
+<p><em>Integrate.</em> The integrand is $r$ and the area element brings a second $r$:
+$$\int_{-\pi/2}^{\pi/2}\!\int_0^{2\cos\theta} r\cdot r\,dr\,d\theta = \int_{-\pi/2}^{\pi/2}\frac{8\cos^3\theta}{3}\,d\theta = \frac83\cdot\frac43 = \frac{32}{9},$$
+using $\int_{-\pi/2}^{\pi/2}\cos^3\theta\,d\theta = \int_{-1}^1 (1 - u^2)\,du = \frac43$ with $u = \sin\theta$.</p>
+<p>Taking $r$ from 0 to 2 for every $\theta$ would describe a half-disc of radius 2, not $D$. When the origin is not the centre, the $r$-limit depends on $\theta$.</p>
 </example>
 
 <thm id="thm-gauss" title="the Gaussian integral">
@@ -148,6 +200,16 @@ The same holds in three variables with the $3 \times 3$ determinant $\frac{\part
 $$\frac{\partial(x, y)}{\partial(u, v)} = \frac{1}{\partial(u, v)/\partial(x, y)}, \qquad dx\,dy = \frac{du\,dv}{|\partial(u, v)/\partial(x, y)|}.$$
 For $u = 3x - 2y$, $v = x + y$ (MIT 18.02, Lecture 18), $\frac{\partial(u, v)}{\partial(x, y)} = 3 + 2 = 5$: a unit square in the $xy$-plane becomes a parallelogram of area 5, so $du\,dv = 5\,dx\,dy$ and $dx\,dy = \frac15du\,dv$.</p>
 
+<example id="ex-1.10-para" level="easy" title="the parallelogram, carried through" check="8*ln(3)/3" origin="Standard calculation">
+<p>Let $R$ be the parallelogram bounded by $x - y = 1$, $x - y = 3$, $x + 2y = 0$ and $x + 2y = 4$. Find its area and $\iint_R \frac{x + 2y}{x - y}\,dA$.</p>
+<p><strong>Solution.</strong> <em>New variables.</em> Put $u = x - y$ and $v = x + 2y$. The four sides become $u = 1$, $u = 3$, $v = 0$, $v = 4$, so $R$ turns into the rectangle $1 \le u \le 3$, $0 \le v \le 4$.</p>
+<p><em>The Jacobian.</em> $\frac{\partial(u, v)}{\partial(x, y)} = \det\begin{pmatrix}1 & -1\\ 1 & 2\end{pmatrix} = 2 + 1 = 3$, so $dx\,dy = \frac13\,du\,dv$.</p>
+<p><em>Check it the long way once.</em> Solving for $x$ and $y$ gives $x = \frac{2u + v}{3}$, $y = \frac{v - u}{3}$, and $\frac{\partial(x, y)}{\partial(u, v)} = \frac23\cdot\frac13 - \frac13\cdot\big(-\frac13\big) = \frac13$. It is the reciprocal of 3, as promised.</p>
+<p><em>Integrate.</em> The area is $\frac13\cdot 2\cdot 4 = \frac83$, and on a rectangle the integrand factors:
+$$\iint_R \frac{x + 2y}{x - y}\,dA = \frac13\int_1^3\frac{du}{u}\int_0^4 v\,dv = \frac13\cdot\ln 3\cdot 8 = \frac{8\ln 3}{3} \approx 2.930.$$
+In the original variables the region would need two pieces with vertical slices (split at $x = 2$) and three with horizontal ones.</p>
+</example>
+
 <figure data-fig="jacobian-grid"><figcaption>The linear map $x = au + bv$, $y = cu + dv$ sends the unit square of the $uv$-plane (outlined grid cell) to a parallelogram whose area is $|ad - bc|$. Change the entries to see the area track the determinant, and see the orientation flip when the determinant is negative.</figcaption></figure>
 
 <example id="ex-1.10-ellipse" level="easy" title="the area of an ellipse" check="6*pi" origin="Adapted from MIT 18.02 (Fall 2007), Lecture 18, Example 1" origin-url="https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/lec_week8/">
@@ -171,9 +233,40 @@ $$f_{R,\Theta}(r, \theta) = \frac{1}{2\pi}e^{-r^2/2}\cdot r, \qquad r > 0,\ 0 \l
 It factors as $re^{-r^2/2}$ times $\frac{1}{2\pi}$: $R$ and $\Theta$ are independent, $\Theta$ is uniform and $R$ has the Rayleigh density $re^{-r^2/2}$. Then $P(R \le 1) = \int_0^1 re^{-r^2/2}\,dr = 1 - e^{-1/2} \approx 0.3935$, which is the probability that $(X, Y)$ lands in the unit disc.</p>
 </example>
 
+<example id="ex-1.10-sumshare" level="gate" title="finding the new support" check="1-2*exp(-1)" origin="Standard calculation">
+<p>$X$ and $Y$ are independent, each with density $e^{-x}$ for $x > 0$. Find the joint density of (a) $U = X + Y$ and $V = \frac{X}{X + Y}$; (b) $U = X + Y$ and $W = X$. Then find $P(X + Y \le 1)$.</p>
+<p><strong>Solution.</strong> The joint density of $(X, Y)$ is $e^{-(x + y)}$ on the quadrant $x > 0$, $y > 0$. In each part: invert, find the Jacobian, then translate <em>each condition on $x$ and $y$</em> into the new variables.</p>
+<p>(a) <em>Invert.</em> $x = uv$ and $y = u - uv = u(1 - v)$. <em>Jacobian.</em> $\frac{\partial(x, y)}{\partial(u, v)} = \det\begin{pmatrix} v & u \\ 1 - v & -u\end{pmatrix} = -uv - u(1 - v) = -u$, with absolute value $u$. <em>Support.</em> $x > 0$ and $y > 0$ become $uv > 0$ and $u(1 - v) > 0$. Since $u = x + y > 0$, these say $0 < v < 1$. So
+$$f_{U,V}(u, v) = u\,e^{-u}, \qquad u > 0,\ 0 < v < 1.$$
+There are no $v$'s in the formula and the support is a rectangle, so $U$ and $V$ are independent, and $V$ is uniform on $(0, 1)$.</p>
+<p>(b) <em>Invert.</em> $x = w$, $y = u - w$. <em>Jacobian.</em> $\det\begin{pmatrix} 0 & 1 \\ 1 & -1\end{pmatrix} = -1$, with absolute value 1. <em>Support.</em> $x > 0$ becomes $w > 0$ and $y > 0$ becomes $w < u$:
+$$f_{U,W}(u, w) = e^{-u}, \qquad 0 < w < u.$$
+There are no $w$'s in this formula either, but the support is a wedge, not a rectangle. So $U$ and $W$ are <em>not</em> independent: $W$ can never exceed $U$. Writing the density without its support would hide this.</p>
+<p><em>The probability.</em> Integrating $w$ out of (b) from 0 to $u$, or $v$ out of (a), gives the same density $u\,e^{-u}$ for $U$. Hence
+$$P(X + Y \le 1) = \int_0^1 ue^{-u}\,du = \big[-(u + 1)e^{-u}\big]_0^1 = 1 - 2e^{-1} \approx 0.264.$$</p>
+</example>
+
 <h2>Improper double integrals</h2>
 
 <p>Densities on unbounded regions, and integrands that blow up at a point, give improper double integrals. For a <strong>non-negative</strong> integrand, the value is the limit over any increasing family of bounded regions that fills the domain (squares, discs, whatever is convenient), the order of integration does not matter, and the integral is either finite or $+\infty$. For integrands that change sign, first check that $\iint |f|\,dA < \infty$; otherwise different orders or different exhausting regions can give different answers. OpenStax states Fubini's theorem for improper integrals (Theorem 5.6) for non-negative functions only, for this reason.</p>
+
+<example id="ex-1.10-infinite" level="easy" title="a non-negative integrand on an unbounded region" check="1/3" origin="Standard calculation">
+<p>$X$ and $Y$ are independent with densities $e^{-x}$ ($x > 0$) and $2e^{-2y}$ ($y > 0$). Find $P(X < Y)$, in both orders.</p>
+<p><strong>Solution.</strong> The joint density is $2e^{-x - 2y}$ on the first quadrant, and the region is the infinite wedge $0 < x < y$ above the line $y = x$. The integrand is positive, so either order is safe.</p>
+<p><em>$y$ inside.</em> For fixed $x > 0$, $y$ runs from $x$ to $\infty$:
+$$\int_0^\infty e^{-x}\Big(\int_x^\infty 2e^{-2y}\,dy\Big)dx = \int_0^\infty e^{-x}e^{-2x}\,dx = \frac13.$$</p>
+<p><em>$x$ inside.</em> For fixed $y > 0$, $x$ runs from 0 to $y$:
+$$\int_0^\infty 2e^{-2y}\Big(\int_0^y e^{-x}\,dx\Big)dy = \int_0^\infty 2e^{-2y}(1 - e^{-y})\,dy = 1 - \frac23 = \frac13.$$</p>
+<p>The limits are read off the region exactly as before; an end at $\infty$ is an ordinary improper integral from <tref t="1.7"></tref>.</p>
+</example>
+
+<example id="ex-1.10-order" level="gate" title="when the order changes the answer" check="pi/4" origin="Standard calculation">
+<p>Let $f(x, y) = \dfrac{x^2 - y^2}{(x^2 + y^2)^2}$ on the unit square. Compute $\int_0^1\!\int_0^1 f\,dy\,dx$ and $\int_0^1\!\int_0^1 f\,dx\,dy$.</p>
+<p><strong>Solution.</strong> By the quotient rule $\frac{\partial}{\partial y}\Big(\frac{y}{x^2 + y^2}\Big) = \frac{x^2 - y^2}{(x^2 + y^2)^2}$. So for $x > 0$,
+$$\int_0^1 f\,dy = \Big[\frac{y}{x^2 + y^2}\Big]_{y=0}^{y=1} = \frac{1}{1 + x^2}, \qquad \int_0^1\frac{dx}{1 + x^2} = \frac\pi4.$$
+Swapping the names of $x$ and $y$ changes the sign of $f$, so the other order gives $-\frac\pi4$.</p>
+<p><em>Why Fubini's theorem does not apply.</em> $f$ is unbounded near $(0, 0)$ and changes sign. Test $|f|$ in polar coordinates: $|f| = \frac{|\cos 2\theta|}{r^2}$, and with the area element $r\,dr\,d\theta$ the $r$-integral near 0 is $\int_0 \frac{dr}{r} = \infty$. So $\iint |f|\,dA = \infty$. This is the situation the warning above is about: the positive and the negative part are both infinite, and the order decides how they cancel.</p>
+</example>
 
 <thm id="thm-p-plane" title="powers of the distance in the plane">
 <p>Let $\rho = \sqrt{x^2 + y^2}$. Then $\iint_{0 < \rho \le 1} \rho^{-p}\,dA < \infty$ if and only if $p < 2$, and $\iint_{\rho \ge 1}\rho^{-p}\,dA < \infty$ if and only if $p > 2$. In three dimensions, with $\rho = \sqrt{x^2 + y^2 + z^2}$, the borderline is $p = 3$.</p>
@@ -183,6 +276,15 @@ It factors as $re^{-r^2/2}$ times $\frac{1}{2\pi}$: $R$ and $\Theta$ are indepen
 </proof>
 
 <p>The extra factor $r$ makes the plane more forgiving at the origin than the line: $\frac{1}{\sqrt{x^2 + y^2}}$ is integrable near $(0, 0)$, while $\frac{1}{|x|}$ is not integrable near 0.</p>
+
+<example id="ex-1.10-pplane" level="gate" title="using the plane test" check="pi" origin="Standard calculation">
+<p>For which $p$ does $\displaystyle\iint_{\mathbb{R}^2}\frac{dA}{(1 + x^2 + y^2)^p}$ converge? Find the value, and the constant $c$ for which $\dfrac{c}{(1 + x^2 + y^2)^2}$ is a joint density.</p>
+<p><strong>Solution.</strong> <em>Trouble points.</em> The integrand is bounded near the origin, so only infinity matters. Far out, $1 + x^2 + y^2 \approx \rho^2$, so the integrand behaves like $\rho^{-2p}$. By the theorem this converges exactly when $2p > 2$, that is $p > 1$. (Comparing sizes is allowed here: in polar coordinates it is the comparison test of <tref t=1.7></tref> for the $r$-integral.)</p>
+<p><em>Value.</em> For $p > 1$, with $w = 1 + r^2$,
+$$\int_0^{2\pi}\!\!\int_0^\infty \frac{r\,dr\,d\theta}{(1 + r^2)^p} = 2\pi\cdot\frac12\int_1^\infty w^{-p}\,dw = \frac{\pi}{p - 1}.$$</p>
+<p><em>The density.</em> With $p = 2$ the integral is $\pi$, so $c = \frac1\pi$.</p>
+<p>Compare with one variable. $\int_{-\infty}^\infty \frac{dx}{1 + x^2} = \pi$ converges, but $\iint \frac{dA}{1 + x^2 + y^2}$, the case $p = 1$, diverges. There is more room far out in the plane than on the line, so the integrand has to decay faster.</p>
+</example>
 
 <h2>Triple integrals</h2>
 
@@ -226,6 +328,14 @@ $$V = \int_0^{2\pi}\!\!\int_0^{\sqrt2}\!\!\int_{r^2}^{4 - r^2} r\,dz\,dr\,d\thet
 <p><strong>Solution.</strong> $\displaystyle\int_0^{2\pi}\!\!\int_0^{\pi}\!\!\int_0^1 \rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = 2\pi\cdot 2\cdot\frac13 = \frac{4\pi}{3}$. The three factors separate because the limits are constants. (OpenStax's example takes $0 \le \varphi \le \frac\pi2$, the upper half, and gets $\frac{2\pi}{3}$.)</p>
 </example>
 
+<example id="ex-1.10-cone" level="gate" title="a cone with a spherical top" check="5*pi/4" origin="Standard calculation">
+<p>Find the volume of the solid above the cone $z = \sqrt{\frac{x^2 + y^2}{3}}$ and inside the sphere $x^2 + y^2 + (z - 1)^2 = 1$.</p>
+<p><strong>Solution.</strong> <em>The surfaces in spherical form.</em> On the cone, $\rho\cos\varphi = \frac{\rho\sin\varphi}{\sqrt3}$, so $\tan\varphi = \sqrt3$ and $\varphi = \frac\pi3$; "above the cone" means closer to the $z$-axis, $0 \le \varphi \le \frac\pi3$. Expanding the sphere gives $x^2 + y^2 + z^2 = 2z$, that is $\rho^2 = 2\rho\cos\varphi$, so $\rho = 2\cos\varphi$.</p>
+<p><em>The limits.</em> A ray from the origin leaves the solid at the sphere, so $\rho$ runs from 0 to $2\cos\varphi$, and $\theta$ goes all the way round:
+$$\begin{aligned} V &= \int_0^{2\pi}\!\!\int_0^{\pi/3}\!\!\int_0^{2\cos\varphi}\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta = 2\pi\int_0^{\pi/3}\frac{8\cos^3\varphi}{3}\sin\varphi\,d\varphi \\ &= \frac{16\pi}{3}\Big[-\frac{\cos^4\varphi}{4}\Big]_0^{\pi/3} = \frac{16\pi}{3}\cdot\frac{15}{64} = \frac{5\pi}{4}. \end{aligned}$$</p>
+<p><em>A quick sense check.</em> The whole ball has volume $\frac{4\pi}{3}$, a little more than $\frac{5\pi}{4}$. That is right: the cone is wide, so only a thin part of the ball, near the bottom, is cut away.</p>
+</example>
+
 <h2>Probability with double integrals</h2>
 
 <ul>
@@ -235,6 +345,24 @@ $$V = \int_0^{2\pi}\!\!\int_0^{\sqrt2}\!\!\int_{r^2}^{4 - r^2} r\,dz\,dr\,d\thet
 <li>$E\,g(X, Y) = \iint g(x, y)f(x, y)\,dA$, and a constant that makes $f$ a density is found from $\iint f = 1$.</li>
 <li>$P(X + Y \le t)$: the region below the line $x + y = t$.</li>
 </ul>
+
+<example id="ex-1.10-density" level="easy" title="constant, probability, mean" check="1/4" origin="Standard calculation">
+<p>$(X, Y)$ has joint density $f(x, y) = cx$ for $0 < x < y < 1$, and 0 elsewhere. Find $c$, $P(X + Y \le 1)$ and $E(Y)$.</p>
+<p><strong>Solution.</strong> <em>The support</em> is the triangle above the line $y = x$, with corners $(0, 0)$, $(0, 1)$, $(1, 1)$.</p>
+<p><em>The constant.</em> $1 = \int_0^1\!\int_0^y cx\,dx\,dy = c\int_0^1\frac{y^2}{2}\,dy = \frac c6$, so $c = 6$.</p>
+<p><em>The probability.</em> Intersect the support with $x + y \le 1$. For a given $x$, $y$ must be above $x$ and below $1 - x$, which is possible only for $x \le \frac12$:
+$$P(X + Y \le 1) = \int_0^{1/2}\!\!\int_x^{1-x} 6x\,dy\,dx = \int_0^{1/2} 6x(1 - 2x)\,dx = \frac34 - \frac12 = \frac14.$$</p>
+<p><em>The mean.</em> $E(Y) = \int_0^1\!\int_0^y y\cdot 6x\,dx\,dy = \int_0^1 3y^3\,dy = \frac34$.</p>
+<p>The same three moves, support, intersection, limits, answer almost every question about a joint density.</p>
+</example>
+
+<example id="ex-1.10-areas" level="easy" title="uniform on a square: areas" check="(1+ln(2))/2" origin="Standard calculation">
+<p>$(X, Y)$ is uniform on the unit square. Find $P(X + Y \le \frac12)$ and $P(XY \le \frac12)$.</p>
+<p><strong>Solution.</strong> The square has area 1, so each probability is the area of the event.</p>
+<p>The first event is a triangle with legs $\frac12$ and $\frac12$: area $\frac12\cdot\frac12\cdot\frac12 = \frac18$. No integral is needed.</p>
+<p>The second has a curved boundary, $y = \frac{1}{2x}$. For $x \le \frac12$ that curve is at or above the top of the square, so the whole vertical slice counts; for $x > \frac12$ the slice stops at $\frac{1}{2x}$. The boundary changes at $x = \frac12$, so split there:
+$$P\big(XY \le \tfrac12\big) = \frac12 + \int_{1/2}^1\frac{dx}{2x} = \frac12 + \frac{\ln 2}{2} \approx 0.847.$$</p>
+</example>
 
 <example id="ex-1.10-restaurant" level="gate" title="waiting and eating" check="1-(40*exp(-90/40)-15*exp(-6))/25" origin="From OpenStax, Calculus Volume 3, §5.2, Example 5.22" origin-url="https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions">
 <p>At a restaurant, the wait for a table is exponential with mean 15 minutes, and the meal then takes an exponential time with mean 40 minutes, independent of the wait. Find the probability that a customer spends less than 90 minutes in all.</p>

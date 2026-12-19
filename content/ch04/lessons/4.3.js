@@ -6,7 +6,7 @@ GST.addTopic({
     { label: 'Siegrist, <em>Random Services</em>, Special Distributions › The Uniform Distribution on an Interval: standard uniform moments and MGF (#mom, #mea, #mgf), location–scale family (#dfn, #pdf2), the general mean, variance and MGF',
       url: 'https://www.randomservices.org/random/special/UniformContinuous.html',
       note: 'CC BY 2.0. Adapted: the definition, moments and MGF of the uniform distribution on an interval.' },
-    { label: 'Siegrist, <em>Random Services</em>, The Poisson Process › The Exponential Distribution: memoryless property and its converse (#dst1, #dst2), quantiles (#dst5), constant failure rate (#frt1), moments and MGF (#mom1, #mom2, #mom3), scaling (#sca1), relation to the geometric (#geo1), minimums and orderings (#ord1, #ord3, #ord7, #ord8), exercises (#exe5, #exe7)',
+    { label: 'Siegrist, <em>Random Services</em>, The Poisson Process › The Exponential Distribution: memoryless property (#mem) and its converse (#dst1), density (#dst2), quantiles (#dst5), constant failure rate (#frt1), moments and MGF (#mom1, #mom2, #mom3), scaling (#sca1), relation to the geometric (#geo1), minimums and orderings (#ord1, #ord3, #ord7, #ord8), exercises (#exe5, #exe7)',
       url: 'https://www.randomservices.org/random/poisson/Exponential.html',
       note: 'CC BY 2.0. Adapted: the exponential distribution and its properties, the fuse example.' },
     { label: 'Siegrist, <em>Random Services</em>, Special Distributions › The Laplace Distribution: PDF and CDF (#pdf, #cdf, #pdf2, #cdf2), quantiles (#qnt, #qnt2), MGF and moments (#mgf, #mom, #mea), location–scale family (#dfn)',
@@ -61,6 +61,15 @@ Its CDF is $F(x) = \dfrac{x - a}{b - a}$ for $a \le x \le b$, with $F = 0$ to th
 $$E(X) = \frac{b^2 - a^2}{2(b - a)} = \frac{a + b}{2}, \qquad E(X^2) = \frac{b^3 - a^3}{3(b - a)} = \frac{a^2 + ab + b^2}{3},$$
 so $\Var(X) = \dfrac{4(a^2 + ab + b^2) - 3(a + b)^2}{12} = \dfrac{(b - a)^2}{12}$. For (3), take $h(x) = e^{tx}$. For (4), $P(c + dX \le y) = F\big(\frac{y - c}{d}\big)$ is linear in $y$ between $c + da$ and $c + db$.</p>
 </proof>
+
+<example id="ex-4.3-unif" level="easy" title="lengths, and a condition" check="124/3" origin="Standard calculation">
+<p>$X \sim U(2, 10)$. Find $E(X)$, $\Var(X)$, $E(X^2)$, $P(X > 7)$ and $P(X > 7 \mid X > 4)$.</p>
+<p><strong>Solution.</strong> $b - a = 8$. So $E(X) = \frac{2 + 10}{2} = 6$, $\Var(X) = \frac{8^2}{12} = \frac{16}{3}$, and $E(X^2) = \Var(X) + [E(X)]^2 = \frac{16}{3} + 36 = \frac{124}{3}$.</p>
+<p>Probabilities are ratios of lengths: $P(X > 7) = \frac{10 - 7}{8} = \frac38$. With the condition,
+$$P(X > 7 \mid X > 4) = \frac{P(X > 7)}{P(X > 4)} = \frac{3/8}{6/8} = \frac12.$$
+Given $X > 4$, $X$ is uniform on $(4, 10)$, and 7 is the middle of that interval.</p>
+<p>If $X$ were a waiting time, then having waited until 4 the chance of waiting at least 3 more is $\frac12$. At the start, at time 0, the chance of waiting at least 3 was $P(X > 3) = \frac78$. A uniform wait remembers how long it has run; the exponential wait below does not.</p>
+</example>
 
 <p>The uniform distribution is the raw material of simulation. By the probability integral transform (<tref t="3.6"></tref>), if $U \sim U(0, 1)$ and $F$ is any CDF with quantile function $F^{-1}$, then $F^{-1}(U)$ has CDF $F$. Every distribution in this topic has an explicit quantile function, so each can be simulated from a single uniform number.</p>
 
@@ -151,6 +160,28 @@ so that $h(t)\,\Delta t \approx P(t < T \le t + \Delta t \mid T > t)$: the chanc
 
 <p>In words: independent exponential clocks race, the first one rings at the total rate, and each clock wins with probability proportional to its rate.</p>
 
+<example id="ex-4.3-race" level="gate" title="two machines" check="3/5" origin="Standard calculation">
+<p>Machines $A$ and $B$ run independently. Their lifetimes are exponential with means 10 hours and 15 hours. Find (a) the probability that $A$ fails first; (b) the distribution and mean of the time to the first failure; (c) the probability that both are still running after 6 hours; (d) the mean time until both have failed.</p>
+<p><strong>Solution.</strong> <em>Change means into rates</em>, because the theorem adds rates: $\lambda_A = \frac1{10}$, $\lambda_B = \frac1{15}$, and $\lambda_A + \lambda_B = \frac{3 + 2}{30} = \frac16$.</p>
+<ul>
+<li>(a) $P(T_A < T_B) = \frac{1/10}{1/6} = \frac35$. The machine with the shorter mean life is the more likely to fail first.</li>
+<li>(b) $\min(T_A, T_B) \sim \text{Exp}(\frac16)$, with mean 6 hours. This is shorter than either mean, since either machine can be the one that fails.</li>
+<li>(c) $P(\min > 6) = e^{-6/6} = e^{-1} \approx 0.368$.</li>
+<li>(d) The smaller and the larger of two numbers add up to both of them, so $\max(T_A, T_B) = T_A + T_B - \min(T_A, T_B)$. By linearity the mean is $10 + 15 - 6 = 19$ hours.</li>
+</ul>
+<p>The maximum is <em>not</em> exponential. Its CDF is the product $(1 - e^{-t/10})(1 - e^{-t/15})$.</p>
+</example>
+
+<example id="ex-4.3-order" level="gate" title="the order in which three machines fail" check="1/15" origin="Standard calculation">
+<p>Machines 1, 2 and 3 have independent exponential lifetimes with rates 1, 2 and 3. Find the probability that they fail in the order 1, 2, 3, and the probability that machine 1 is the last to fail.</p>
+<p><strong>Solution.</strong> Use part (3): at each stage, divide the rate of the machine that must fail next by the total rate of the machines still running.
+$$P(T_1 < T_2 < T_3) = \frac{1}{1 + 2 + 3}\cdot\frac{2}{2 + 3} = \frac16\cdot\frac25 = \frac1{15}.$$
+When only one machine is left its factor is 1.</p>
+<p><em>Machine 1 last.</em> The first two failures are 2 then 3, or 3 then 2:
+$$P(T_2 < T_3 < T_1) + P(T_3 < T_2 < T_1) = \frac26\cdot\frac34 + \frac36\cdot\frac23 = \frac14 + \frac13 = \frac7{12}.$$</p>
+<p>With equal rates all six orders would have probability $\frac16$. Here machine 1 has the smallest rate, so it tends to last longest, and orders that start with it are unlikely.</p>
+</example>
+
 <example id="ex-4.3-bouncer" level="easy" title="waiting at the door" check="exp(-1.5)" origin="Adapted from Penn State STAT 414, Lesson 15, §15.3 Exponential Examples, Example 15.2" origin-url="https://online.stat.psu.edu/stat414/Lesson15.html">
 <p>Students arrive at a restaurant according to a Poisson process at a mean rate of 30 per hour. What is the probability that the doorman waits more than 3 minutes for the next student?</p>
 <p><strong>Solution.</strong> Work in minutes: the rate is $\lambda = \frac{30}{60} = \frac12$ per minute, so the waiting time $W$ is $\text{Exp}(\frac12)$, with mean $\theta = 2$ minutes. Then
@@ -195,6 +226,14 @@ With $a = 0$, $b = 1$ this is the standard Laplace density $\frac12 e^{-|x|}$, a
 <p>(4) $P(|U| > s) = 2\int_s^\infty \frac12 e^{-u}\,du = e^{-s}$. For the difference, the MGFs multiply: $M_{T_1 - T_2}(t) = M_{T_1}(t)M_{T_2}(-t) = \frac{1}{1-t}\cdot\frac{1}{1+t} = \frac{1}{1-t^2}$ for $|t| < 1$, and an MGF finite near 0 determines the distribution (<tref t="3.5"></tref>). Penn State (Lesson 23, Example 23.1) derives the same density by a change of variables.</p>
 </proof>
 
+<example id="ex-4.3-laplace-tail" level="easy" title="tail, variance and distance from the centre" check="exp(-2)/2" origin="Standard calculation">
+<p>$X$ has the Laplace density $\frac14e^{-|x - 1|/2}$. Find $E(X)$, $\Var(X)$, $P(X > 5)$ and $P(|X - 1| < 2)$.</p>
+<p><strong>Solution.</strong> <em>Match the density first</em>: $\frac{1}{2b} = \frac14$ and $\frac{|x - a|}{b} = \frac{|x - 1|}{2}$, so $a = 1$ and $b = 2$.</p>
+<p>Then $E(X) = 1$ and $\Var(X) = 2b^2 = 8$. The variance is neither $b^2 = 4$ nor $2b = 4$.</p>
+<p>With $U = \frac{X - 1}{2}$ standard Laplace, $P(X > 5) = P(U > 2) = \frac12e^{-2} \approx 0.0677$. The factor $\frac12$ is there because only half the mass lies to the right of the centre.</p>
+<p>For the distance from the centre both sides count, and $|U| \sim \text{Exp}(1)$ by part (4): $P(|X - 1| < 2) = P(|U| < 1) = 1 - e^{-1} \approx 0.632$.</p>
+</example>
+
 <example id="ex-4.3-laplace" level="easy" title="quartiles of a Laplace variable" check="2*ln(2)" origin="Adapted from Siegrist, The Laplace Distribution, quantile functions (#qnt, #qnt2)" origin-url="https://www.randomservices.org/random/special/Laplace.html#qnt2">
 <p>Find the quartiles and the interquartile range of the Laplace distribution with location $a$ and scale $b$. Compare the interquartile range with the standard deviation.</p>
 <p><strong>Solution.</strong> The quantile function of $X = a + bU$ is $a + b\,F_U^{-1}(p)$, so the quartiles are $a - b\ln 2$, $a$, $a + b\ln 2$, and the interquartile range is $2b\ln 2 \approx 1.386\,b$. The standard deviation is $\sqrt{2}\,b \approx 1.414\,b$. For $b = 1$ the interquartile range is $2\ln 2$.</p>
@@ -225,6 +264,18 @@ With $k = 1$ it is $\text{Exp}(1/b)$.</p>
 <p>(3) $h(t) = f(t)/[1 - F(t)]$, and the exponential factors cancel. The power $t^{k-1}$ decreases, stays constant or increases as $k - 1$ is negative, zero or positive.</p>
 <p>(4) Solve $F(x) = p$.</p>
 </proof>
+
+<example id="ex-4.3-rootexp" level="easy" title="the square root of an exponential time" check="3*sqrt(pi)/2" origin="Standard calculation">
+<p>$U \sim \text{Exp}(1)$ and $X = 3\sqrt U$. Name the distribution of $X$ and find $P(X > 3)$, the median, the mean and the failure rate.</p>
+<p><strong>Solution.</strong> $X = bU^{1/k}$ with $b = 3$ and $\frac1k = \frac12$, so by part (1) $X$ is Weibull with shape $k = 2$ and scale $b = 3$. Directly: $P(X > t) = P(U > t^2/9) = e^{-t^2/9}$.</p>
+<ul>
+<li>$P(X > 3) = e^{-1} \approx 0.368$. For every Weibull variable, whatever its shape, the chance of exceeding the scale $b$ is $e^{-1}$.</li>
+<li>The median solves $e^{-t^2/9} = \frac12$, so $t = 3\sqrt{\ln 2} \approx 2.498$.</li>
+<li>$E(X) = 3\,\Gamma\big(1 + \frac12\big) = 3\cdot\frac12\Gamma\big(\frac12\big) = \frac{3\sqrt\pi}{2} \approx 2.659$, using $\Gamma(s + 1) = s\,\Gamma(s)$ and $\Gamma(\frac12) = \sqrt\pi$ from <tref t="4.4"></tref>.</li>
+<li>$h(t) = \frac{2}{9}t$: the failure rate grows in proportion to age, so this part wears out.</li>
+</ul>
+<p>The scale 3 is not the mean. For a Weibull variable $E(X) = b\,\Gamma(1 + \frac1k)$ equals $b$ only when $k = 1$.</p>
+</example>
 
 <figure data-fig="weibull-shape"><figcaption>The Weibull density (solid) and failure rate (dashed) with scale $b = 1$. Move the shape $k$ through 1 and watch the failure rate change from falling to constant to rising.</figcaption></figure>
 

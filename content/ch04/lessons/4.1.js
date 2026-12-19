@@ -101,6 +101,15 @@ This exceeds 1 exactly when $(n - k + 1)p > kq = k - kp$, that is when $k < (n +
 
 <p>Part (3) needs the <em>same</em> $p$. The sum of a $\text{Bin}(10, 0.2)$ and an independent $\text{Bin}(10, 0.5)$ is not binomial: its PGF $(0.8 + 0.2s)^{10}(0.5 + 0.5s)^{10}$ is not of the form $(q' + p's)^{20}$.</p>
 
+<example id="ex-4.1-modes" level="easy" title="a sum with two modes" check="35/128" origin="Standard calculation">
+<p>$U \sim \text{Bin}(3, \frac12)$ and $V \sim \text{Bin}(4, \frac12)$ are independent. Find the distribution of $U + V$, its mode or modes, and $P(U + V = 3)$.</p>
+<p><strong>Solution.</strong> The success probability is the same, so by part (3) $U + V \sim \text{Bin}(7, \frac12)$: 3 tosses of a fair coin and then 4 more are 7 tosses.</p>
+<p><em>Mode.</em> $(n + 1)p = 8\cdot\frac12 = 4$ is an integer, so there are two modes, 3 and 4. Indeed
+$$P(U + V = 3) = \binom73\frac{1}{2^7} = \frac{35}{128} \approx 0.273,$$
+and $\binom74 = \binom73$, so $P(U + V = 4)$ is the same.</p>
+<p><em>Symmetry.</em> With $p = \frac12$, part (2) says that $7 - (U + V)$ has the same distribution as $U + V$, which is another way to see that 3 and 4 are equally likely.</p>
+</example>
+
 <example id="ex-4.1-guess" level="easy" title="guessing on a test" check="16/5" origin="Adapted from Siegrist, The Binomial Distribution, Simple Exercises (#sim1)" origin-url="https://www.randomservices.org/random/bernoulli/Binomial.html#sim1">
 <p>A test has 20 multiple-choice questions, each with 5 choices of which one is correct. A student guesses every answer at random. Let $X$ be the number of correct answers. Find the distribution of $X$, its mean and variance, and its most likely value.</p>
 <p><strong>Solution.</strong> Each guess is a Bernoulli trial with $p = \tfrac15$, and the guesses are independent, so $X \sim \text{Bin}(20, \tfrac15)$:
@@ -214,8 +223,30 @@ $$P(V_r = n) = p \cdot \binom{n-1}{r-1} p^{r-1} q^{n-r}.$$</p>
 <p><strong>Solution.</strong> <em>Waiting for the fourth win.</em> Imagine the games continue for ever. $A$ wins the series exactly when $A$'s fourth win comes no later than game 7, since then $B$ has at most 3 wins at that moment. So with $V_4$ negative binomial with $r = 4$, $p = 0.6$:
 $$P(A \text{ wins}) = \sum_{n=4}^{7} \binom{n-1}{3} (0.6)^4 (0.4)^{n-4} = (0.6)^4 \big[1 + 4(0.4) + 10(0.16) + 20(0.064)\big] = 0.1296 \times 5.48 = 0.710208.$$</p>
 <p><em>Counting wins in 7 games.</em> By part (4), $P(V_4 \le 7) = P(Y_7 \ge 4)$ with $Y_7 \sim \text{Bin}(7, 0.6)$:
-$$\sum_{k=4}^{7} \binom{7}{k} (0.6)^k (0.4)^{7-k} = 0.290304 + 0.261274 + 0.130637 + 0.027994 = 0.710208 \text{ (to six places)}.$$
+$$\sum_{k=4}^{7} \binom{7}{k} (0.6)^k (0.4)^{7-k} \approx 0.2903 + 0.2613 + 0.1306 + 0.0280 = 0.7102.$$
 A team that wins 60% of its games wins a best-of-seven series about 71% of the time: longer series favour the stronger team.</p>
+</example>
+
+<example id="ex-4.1-inspector" level="easy" title="the inspector's three questions" check="1-(0.95**50+50*0.05*0.95**49+1225*0.05**2*0.95**48)" origin="Standard calculation; the opening problem of this topic">
+<p>Each chip is defective with probability $p = 0.05$, independently. Answer the three questions that opened this topic, and find the probability that the third defective chip turns up within 50 tests.</p>
+<p><strong>Solution.</strong> The experiment is the same throughout. What changes is what is fixed and what is random.</p>
+<ul>
+<li><em>How many defective chips in a box of 20?</em> The number of trials is fixed and the successes are counted: $Y \sim \text{Bin}(20, 0.05)$, with mean $20(0.05) = 1$. For example, $P(Y \le 1) = 0.95^{20} + 20(0.05)(0.95)^{19} \approx 0.736$.</li>
+<li><em>How many tests until the first defective chip?</em> One success is wanted and the trials are counted: $N$ is geometric on $\{1, 2, \dots\}$, with mean $\frac{1}{0.05} = 20$. The first 20 are all good with probability $P(N > 20) = 0.95^{20} \approx 0.358$, which is also $P(Y = 0)$.</li>
+<li><em>How many until the third?</em> $V_3$ is negative binomial with $r = 3$: mean $\frac{3}{0.05} = 60$ and variance $\frac{3(0.95)}{0.05^2} = 1140$, so the standard deviation is about 34. On average $60 - 3 = 57$ good chips are tested on the way.</li>
+</ul>
+<p><em>The probability.</em> Turn the wait into a count with part (4): $P(V_3 \le 50) = P(Y_{50} \ge 3)$, where $Y_{50} \sim \text{Bin}(50, 0.05)$. Then
+$$\begin{aligned} P(Y_{50} \ge 3) &= 1 - \Big[0.95^{50} + 50(0.05)(0.95)^{49} + \binom{50}{2}(0.05)^2(0.95)^{48}\Big] \\ &\approx 1 - 0.5405 = 0.4595. \end{aligned}$$
+Three binomial terms replace a sum of 48 negative binomial ones.</p>
+</example>
+
+<example id="ex-4.1-misses" level="easy" title="counting failures instead of trials" check="0.09216" origin="Standard calculation">
+<p>A player hits a target with probability $0.6$ on each independent shot, and shoots until the second hit. Let $W$ be the number of misses. Find $P(W = 3)$, $P(W \le 1)$ and $E(W)$.</p>
+<p><strong>Solution.</strong> This is the failures version, with $r = 2$, $p = 0.6$, $q = 0.4$: $P(W = m) = \binom{m + 1}{m}p^2q^m = (m + 1)(0.36)(0.4)^m$.</p>
+<p>$P(W = 3) = 4(0.36)(0.064) = 0.09216$. The last shot is a hit, and the other hit can be any one of the first 4 shots, which explains the factor 4.</p>
+<p>$P(W \le 1) = 0.36 + 2(0.36)(0.4) = 0.648$.</p>
+<p><em>The same through trials.</em> With $V = W + 2$ shots in all, $P(V = 5) = \binom41(0.6)^2(0.4)^3$, the same number. The mean is $E(V) = \frac r p = \frac{2}{0.6} = \frac{10}{3}$ shots, so $E(W) = \frac{10}{3} - 2 = \frac43$ misses.</p>
+<p>The quickest way to see which version a question means is the smallest possible value: 0 for failures, $r$ for trials.</p>
 </example>
 
 <beyond title="where these distributions live">

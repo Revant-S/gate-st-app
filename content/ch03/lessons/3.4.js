@@ -73,6 +73,15 @@ The continuous case is proved in the section "Expectation as an integral" below.
 
 <p>This theorem saves a lot of work: to find $E(X^2)$ we do not need the distribution of $X^2$, only that of $X$.</p>
 
+<example id="ex-3.4-lotus" level="easy" title="three expectations from one density" check="2" origin="Standard calculation">
+<p>$X$ has density $f(x) = 2x$ on $(0, 1)$. Find $E(X)$, $E(X^2)$ and $E(1/X)$.</p>
+<p><strong>Solution.</strong> In each case multiply the function by the density of $X$ and integrate over $(0, 1)$, where the density is positive. No new distribution is needed.
+$$E(X) = \int_0^1 x\cdot 2x\,dx = \frac23, \qquad E(X^2) = \int_0^1 x^2\cdot 2x\,dx = \frac12,$$
+$$E\Big(\frac1X\Big) = \int_0^1\frac1x\cdot 2x\,dx = 2.$$</p>
+<p>Notice what is <em>not</em> true: $E(X^2) = \frac12$ is not $\big(\frac23\big)^2 = \frac49$, and $E(1/X) = 2$ is not $1\big/\frac23 = \frac32$. Apply $g$ inside the integral, never to the answer.</p>
+<p>The proviso in the theorem matters too. $E(1/X^2)$ would be $\int_0^1 \frac{2}{x}\,dx = \infty$, so $1/X^2$ has no finite mean, although $X$ is bounded.</p>
+</example>
+
 <thm id="thm-lin" title="linearity and order">
 <p>Suppose $E(X)$ and $E(Y)$ exist, $X$ and $Y$ being defined on the same sample space, and let $a, b$ be constants. Then</p>
 <ol>
@@ -83,10 +92,27 @@ The continuous case is proved in the section "Expectation as an integral" below.
 </ol>
 </thm>
 <proof sketch>
-<p>We prove this when $\Omega$ is countable, which covers every discrete example; the general case is sketched in the section "Expectation as an integral" below. Grouping outcomes by the value of $X$ shows that $E(X) = \sum_{\omega \in \Omega} X(\omega)\,P(\{\omega\})$. In this form, (1) and (2) follow by splitting the sum: $\sum_\omega [X(\omega) + Y(\omega)] P(\{\omega\}) = \sum_\omega X(\omega) P(\{\omega\}) + \sum_\omega Y(\omega) P(\{\omega\})$, which is legitimate because both series converge absolutely. For (3), every term $X(\omega) P(\{\omega\})$ is $\ge 0$; apply this to $Y - X$. For (4), $E(\1_A) = 1 \cdot P(A) + 0 \cdot P(A^c)$.</p>
+<p>We prove this for discrete $X$ and $Y$; the general case is sketched in the section "Expectation as an integral" below. We may take $\Omega$ to be countable. If it is not, use as outcomes the countably many pairs $(x, y)$ of values of $X$ and $Y$, each with probability $P(X = x, Y = y)$; the distributions of $X$, $Y$ and $X + Y$ stay the same. Grouping outcomes by the value of $X$ shows that $E(X) = \sum_{\omega \in \Omega} X(\omega)\,P(\{\omega\})$. In this form, (1) and (2) follow by splitting the sum: $\sum_\omega [X(\omega) + Y(\omega)] P(\{\omega\}) = \sum_\omega X(\omega) P(\{\omega\}) + \sum_\omega Y(\omega) P(\{\omega\})$, which is legitimate because both series converge absolutely. For (3), every term $X(\omega) P(\{\omega\})$ is $\ge 0$; apply this to $Y - X$. For (4), $E(\1_A) = 1 \cdot P(A) + 0 \cdot P(A^c)$.</p>
 </proof>
 
 <p>Linearity is the most useful fact about expectation. Combined with indicators, it computes means of complicated counts without finding their distributions: if $N$ counts how many of the events $A_1, \dots, A_n$ occur, then $N = \1_{A_1} + \dots + \1_{A_n}$ and $E(N) = P(A_1) + \dots + P(A_n)$.</p>
+
+<example id="ex-3.4-matches" level="easy" title="the average number of matches" check="1" origin="Standard calculation; the setting is the matching problem of topic 3.1">
+<p>In the matching problem of <tref t="3.1"></tref>, $n$ letters go into $n$ addressed envelopes at random. Find the expected number $N$ of letters in their correct envelopes.</p>
+<p><strong>Solution.</strong> <em>Write the count as a sum of indicators.</em> Let $A_i$ be "letter $i$ is in its own envelope". Then $N = \1_{A_1} + \cdots + \1_{A_n}$: each correct letter adds 1 and each wrong one adds 0.</p>
+<p><em>Find one probability.</em> Letter $i$ is equally likely to be in any of the $n$ envelopes, so $P(A_i) = \frac1n$.</p>
+<p><em>Add.</em> $E(N) = n\cdot\frac1n = 1$, for every $n$: one match on average, with 4 letters or with 4000.</p>
+<p>The events $A_i$ are not independent (if $n - 1$ letters are right, the last must be too). Linearity does not care. Finding $E(N)$ from the distribution of $N$ would need the probability of exactly $k$ matches for every $k$, a much longer calculation.</p>
+</example>
+
+<example id="ex-3.4-boxes" level="gate" title="the average number of empty boxes" check="5*(4/5)**10" origin="Standard calculation">
+<p>Ten balls are thrown independently into 5 boxes, each ball equally likely to land in any box. Find the expected number of empty boxes, and the expected number of boxes that get exactly one ball.</p>
+<p><strong>Solution.</strong> <em>Empty boxes.</em> Use one indicator per <em>box</em>, not per ball, because boxes are what we count. Box $i$ is empty when all ten balls miss it, which has probability $\big(\frac45\big)^{10}$. So
+$$E(\text{empty}) = 5\Big(\frac45\Big)^{10} \approx 0.537.$$</p>
+<p><em>Exactly one ball.</em> For box $i$, choose which of the ten balls lands in it (10 ways); that ball hits with probability $\frac15$ and the other nine miss. So
+$$E(\text{exactly one}) = 5\cdot 10\cdot\frac15\Big(\frac45\Big)^9 = 10\Big(\frac45\Big)^9 \approx 1.342.$$</p>
+<p>The recipe in both parts: decide what is being counted, find the probability for one of them, and multiply by how many there are.</p>
+</example>
 
 <p>For variables that cannot be negative, there is a second formula that is often quicker.</p>
 
@@ -123,6 +149,9 @@ $$E(X) = \sum_{x=1}^\infty x \cdot \frac{1}{x(x+1)} = \sum_{x=1}^\infty \frac{1}
 the harmonic series (<tref t="1.3"></tref>). Every play of the game ends, yet the average length of play over many games grows without bound. For a variable taking both signs things can be worse: the Cauchy distribution of <tref t="4.5"></tref> has $\int |x| f(x)\,dx = \infty$ and no mean at all, not even an infinite one. A discrete example does the same: if $P(X = k) = \frac{3}{\pi^2 k^2}$ for $k = \pm 1, \pm 2, \dots$ (the probabilities add to 1 because $\sum_{k \ge 1} 1/k^2 = \pi^2/6$), then the positive values alone contribute $\sum_{k \ge 1} k \cdot \frac{3}{\pi^2 k^2} = \infty$, and the negative values contribute $-\infty$. The sum $\infty - \infty$ has no meaning, so $E(X)$ does not exist, although the distribution is symmetric about 0.</p>
 
 <h2>Expectation as an integral</h2>
+<beyond title="expectation through measure theory">
+<p>The definitions, theorems and proofs of this section. The last two examples, on mixed distributions, are at exam level and need only the method "a sum over the jumps plus an integral over the rest".</p>
+</beyond>
 <p>So far, expectation has two definitions, a sum for discrete variables and an integral for continuous ones, and nothing for the rest. Measure theory gives a single definition. It works directly on the probability space $(\Omega, \F, P)$ and does not need a PMF or a PDF.</p>
 <p>The idea is to slice the <em>values</em> of $X$, not the sample space. The Riemann integral from calculus cuts the $x$-axis into small intervals and adds up "height × width". That needs the domain to be a line. A sample space has no order and no lengths, only probabilities of events. So we cut the range of $X$ into levels instead and ask, for each level, how much probability sits there: "value × probability of that value". For a variable taking finitely many values this is just the familiar weighted average. Everything else is approximated by such variables.</p>
 
@@ -161,6 +190,14 @@ $$X^+ = \max(X, 0), \qquad X^- = \max(-X, 0),$$
 <defn id="def-E-general" title="expectation of a general random variable">
 <p>$E(X) = E(X^+) - E(X^-)$, provided at least one of the two is finite. If both are $+\infty$, $E(X)$ is undefined. $X$ is <strong>integrable</strong> if both are finite, that is, if $E|X| < \infty$. The usual notation is $E(X) = \int_\Omega X\, dP$, read "the integral of $X$ with respect to $P$".</p>
 </defn>
+
+<example id="ex-3.4-parts" level="easy" title="positive and negative parts" check="1/4" origin="Standard calculation">
+<p>$X$ takes the values $-3$, $1$, $2$ with probabilities $\frac14$, $\frac12$, $\frac14$. Find $E(X^+)$, $E(X^-)$, $E(X)$ and $E|X|$.</p>
+<p><strong>Solution.</strong> $X^+$ keeps the positive values and turns the rest into 0: it takes the values 0, 1, 2. $X^-$ is 3 when $X = -3$ and 0 otherwise. So
+$$E(X^+) = 1\cdot\tfrac12 + 2\cdot\tfrac14 = 1, \qquad E(X^-) = 3\cdot\tfrac14 = \tfrac34,$$
+$$E(X) = 1 - \tfrac34 = \tfrac14, \qquad E|X| = E(X^+) + E(X^-) = \tfrac74.$$
+The ordinary formula agrees: $-3\cdot\frac14 + 1\cdot\frac12 + 2\cdot\frac14 = \frac14$. Both parts are finite, so $X$ is integrable.</p>
+</example>
 
 <p>This is the general rule behind every "does not exist" above: the Cauchy and the $\frac{3}{\pi^2 k^2}$ examples have $E(X^+) = E(X^-) = \infty$.</p>
 
@@ -234,16 +271,33 @@ $$\int_0^2 t\, e^{-t}\,dt = \Big[-t e^{-t} - e^{-t}\Big]_0^2 = 1 - 3e^{-2}.$$
 <p>Adding $2e^{-2}$ gives $1 - e^{-2}$ again. Note that $E(X) = 1 - e^{-2} < E(T) = 1$, as it must be, since $X \le T$.</p>
 </example>
 
+<example id="ex-3.4-cdfmean" level="gate" title="the mean from a CDF with jumps" check="7/8" origin="Standard calculation">
+<p>$X$ has the CDF used in <tref t="3.3"></tref>:
+$$F(x) = \begin{cases} 0, & x < 0, \\ \frac{1 + x}{4}, & 0 \le x < 1, \\ \frac34, & 1 \le x < 2, \\ 1, & x \ge 2. \end{cases}$$
+Find $E(X)$ and $E(X^2)$.</p>
+<p><strong>Solution.</strong> <em>The jumps.</em> The size of each jump is $P(X = x) = F(x) - F(x^-)$:
+$$P(X = 0) = \tfrac14, \qquad P(X = 1) = \tfrac34 - \tfrac12 = \tfrac14, \qquad P(X = 2) = 1 - \tfrac34 = \tfrac14.$$</p>
+<p><em>Between the jumps.</em> Differentiate: $F'(x) = \frac14$ on $(0, 1)$, and $F'(x) = 0$ everywhere else except at the jump points, which are already counted. The total is $3\cdot\frac14 + \int_0^1\frac14\,dx = 1$, so nothing has been missed.</p>
+<p><em>Add a sum over the jumps and an integral over the rest.</em>
+$$E(X) = 0\cdot\tfrac14 + 1\cdot\tfrac14 + 2\cdot\tfrac14 + \int_0^1 x\cdot\tfrac14\,dx = \tfrac34 + \tfrac18 = \tfrac78,$$
+$$E(X^2) = 0 + 1\cdot\tfrac14 + 4\cdot\tfrac14 + \int_0^1 x^2\cdot\tfrac14\,dx = \tfrac54 + \tfrac1{12} = \tfrac43.$$</p>
+<p><em>Check with the tail formula.</em> Since $X \ge 0$, $E(X) = \int_0^\infty \big(1 - F(x)\big)\,dx = \int_0^1\frac{3 - x}{4}\,dx + \int_1^2\frac14\,dx = \frac58 + \frac14 = \frac78$.</p>
+<p>Two common slips: integrating $xF'(x)$ alone gives $\frac18$ and loses the jumps, while adding up the jumps alone gives $\frac34$ and loses the density.</p>
+</example>
+
 <h2>Limits and expectations</h2>
+<beyond title="limits inside an expectation">
+<p>This whole section: Fatou's lemma, dominated convergence and their examples.</p>
+</beyond>
 <p>Many arguments need "the expectation of a limit is the limit of the expectations": differentiating a generating function inside the expectation (<tref t="3.5"></tref>), or summing a series term by term. The monotone convergence theorem gives this for increasing non-negative sequences. Without some such condition it can fail.</p>
-<p>Let $U$ be uniform on $(0, 1)$ and $X_n = n\,\1_{\{U < 1/n\}}$. For each outcome, $U > 0$, so as soon as $n > 1/U$ we have $X_n = 0$: thus $X_n \to 0$ for every outcome. But $E(X_n) = n \cdot \frac1n = 1$ for every $n$. The limit of the expectations is 1, while the expectation of the limit is 0. The variable concentrates its whole mean on a smaller and smaller event, and in the limit the mass "escapes". In general expectations can only lose mass in the limit, never gain it, as the next result shows.</p>
+<p>Let $U$ be uniform on $(0, 1)$ and $X_n = n\,\1_{\{U < 1/n\}}$. For each outcome, $U > 0$, so as soon as $n > 1/U$ we have $X_n = 0$: thus $X_n \to 0$ for every outcome. But $E(X_n) = n \cdot \frac1n = 1$ for every $n$. The limit of the expectations is 1, while the expectation of the limit is 0. The variable concentrates its whole mean on a smaller and smaller event, and in the limit the mass "escapes". For non-negative variables, expectations can only lose mass in the limit, never gain it, as the next result shows.</p>
 
 <thm id="thm-fatou" title="Fatou's lemma">
 <p>If $X_n \ge 0$ for all $n$, then</p>
 $$E\big(\liminf_{n\to\infty} X_n\big) \le \liminf_{n\to\infty} E(X_n).$$
 </thm>
 <proof>
-<p>Recall that $\liminf_n a_n = \lim_n \inf_{k \ge n} a_k$, the level that the sequence eventually never goes below. Let $Y_n = \inf_{k \ge n} X_k$. Then $0 \le Y_1 \le Y_2 \le \cdots$ and $Y_n \to \liminf X_n$. Since $Y_n \le X_k$ for each $k \ge n$, monotonicity gives $E(Y_n) \le \inf_{k \ge n} E(X_k)$. Let $n \to \infty$ and use the monotone convergence theorem on the left.</p>
+<p>Recall that $\liminf_n a_n = \lim_n \inf_{k \ge n} a_k$, the smallest limit that any subsequence has ($+\infty$ is allowed). Let $Y_n = \inf_{k \ge n} X_k$. Then $0 \le Y_1 \le Y_2 \le \cdots$ and $Y_n \to \liminf X_n$. Since $Y_n \le X_k$ for each $k \ge n$, monotonicity gives $E(Y_n) \le \inf_{k \ge n} E(X_k)$. Let $n \to \infty$ and use the monotone convergence theorem on the left.</p>
 </proof>
 
 <p>In the example, $\liminf X_n = 0$ and $\liminf E(X_n) = 1$: the inequality is strict. What would prevent the escape is a single integrable variable sitting above all the $X_n$.</p>
@@ -297,6 +351,15 @@ without computing any $E(X_n)$.</p>
 
 <p>Adding a constant shifts a distribution without changing its spread; multiplying by $a$ stretches the spread by $|a|$. Variance is <em>not</em> linear: $\Var(2X) = 4\Var(X)$, not $2\Var(X)$.</p>
 
+<example id="ex-3.4-scale" level="easy" title="changing units" check="81" origin="Standard calculation">
+<p>The temperature $X$ at noon, in °C, has mean 20 and standard deviation 5. Find the mean, standard deviation and variance of the temperature in °F, $Y = 1.8X + 32$. Also find $E(X^2)$.</p>
+<p><strong>Solution.</strong> <em>Mean.</em> Both the factor and the shift act: $E(Y) = 1.8(20) + 32 = 68$.</p>
+<p><em>Spread.</em> The shift 32 drops out, and the factor enters the standard deviation once and the variance squared:
+$$\sd(Y) = 1.8(5) = 9, \qquad \Var(Y) = 1.8^2(25) = 81.$$</p>
+<p><em>The second moment.</em> Turn part (1) round: $E(X^2) = \Var(X) + [E(X)]^2 = 25 + 400 = 425$. Questions often give a mean and a variance and ask for a second moment, so this direction is worth practising.</p>
+<p>With a negative factor, such as $W = 10 - 2X$, the standard deviation is $|-2|\cdot 5 = 10$ and $\Var(W) = 4\cdot 25 = 100$. The minus sign disappears when it is squared: a variance is never negative.</p>
+</example>
+
 <example id="ex-3.4-exp" level="gate" title="mean and variance of an exponential lifetime" check="1/4" origin="Adapted from Siegrist, Expected Value, The Exponential Distribution (#exp1), with the tail formula of Additional Properties (#rdf2)" origin-url="https://www.randomservices.org/random/expect/Properties.html#exp1">
 <p>A lifetime $T$ has density $f(t) = \lambda e^{-\lambda t}$ for $t > 0$, with $\lambda > 0$. Find $E(T)$ and $\Var(T)$, and evaluate $\Var(T)$ when $\lambda = 2$.</p>
 <p><strong>Solution.</strong> $P(T > t) = \int_t^\infty \lambda e^{-\lambda s}\,ds = e^{-\lambda t}$ for $t \ge 0$. By the tail formula,
@@ -320,9 +383,24 @@ With $\lambda = 2$: $\Var(T) = \tfrac14$.</p>
 <p>For every real $x$, $|x|^s \le 1 + |x|^r$: if $|x| \le 1$ then $|x|^s \le 1$, and if $|x| > 1$ then $|x|^s \le |x|^r$. Take expectations and use monotonicity: $E|X|^s \le 1 + E|X|^r < \infty$.</p>
 </proof>
 
+<example id="ex-3.4-which" level="easy" title="which moments exist?" check="3/4" origin="Standard calculation">
+<p>$X$ has density $f(x) = \frac{3}{x^4}$ for $x \ge 1$. For which $r > 0$ is $E(X^r)$ finite? Find $E(X)$ and $\Var(X)$.</p>
+<p><strong>Solution.</strong> $E(X^r) = \int_1^\infty x^r\cdot\frac{3}{x^4}\,dx = 3\int_1^\infty\frac{dx}{x^{4-r}}$. By the p-test (<tref t="1.7"></tref>) this is finite exactly when $4 - r > 1$, that is $r < 3$, and then it equals $\frac{3}{3 - r}$.</p>
+<p>So $E(X) = \frac32$ and $E(X^2) = 3$, giving $\Var(X) = 3 - \frac94 = \frac34$. The third moment is infinite, and so is every higher one. This is the pattern the theorem describes: the finite moments are the ones below some cut-off.</p>
+</example>
+
 <p>Central moments are polynomials in the raw moments; expand $(X - \mu)^r$ with the binomial theorem and use linearity. For example,
 $$\mu_3 = E(X^3) - 3\mu E(X^2) + 2\mu^3.$$
 In <tref t="3.5"></tref> we meet a function that produces all the moments at once.</p>
+
+<example id="ex-3.4-skew" level="gate" title="skewness and kurtosis of an exponential variable" check="9" origin="Standard calculation">
+<p>$T$ has density $e^{-t}$ for $t > 0$. Find its skewness and kurtosis.</p>
+<p><strong>Solution.</strong> <em>Raw moments.</em> $E(T^n) = \int_0^\infty t^ne^{-t}\,dt = n!$ (a gamma integral, <tref t="1.7"></tref>), so the first four are $1, 2, 6, 24$. Hence $\mu = 1$ and $\sigma^2 = 2 - 1 = 1$.</p>
+<p><em>Central moments.</em> From the formula above, $\mu_3 = 6 - 3(1)(2) + 2(1)^3 = 2$. For the fourth, expand $(T - 1)^4 = T^4 - 4T^3 + 6T^2 - 4T + 1$ and take expectations:
+$$\mu_4 = 24 - 4(6) + 6(2) - 4(1) + 1 = 9.$$</p>
+<p><em>Standardise.</em> With $\sigma = 1$, the skewness is $2$ and the kurtosis is $9$.</p>
+<p>The skewness is positive because the long tail is on the right; a symmetric distribution with a finite third moment has skewness 0. Both numbers are unchanged by a change of units, so every exponential distribution, whatever its rate, has skewness 2 and kurtosis 9.</p>
+</example>
 
 <mistake title="taking the expectation inside a function">
 <p>"$E(X^2) = [E(X)]^2$" and "$E(1/X) = 1/E(X)$" are false in general. For the fair die, $E(X^2) = \tfrac{91}{6}$ but $[E(X)]^2 = \tfrac{49}{4}$; the gap is exactly $\Var(X) = \tfrac{35}{12} > 0$. And $E(1/X) = \tfrac16(1 + \tfrac12 + \cdots + \tfrac16) = \tfrac{49}{120} \approx 0.408$, while $1/E(X) = \tfrac27 \approx 0.286$. Only for linear functions does $E[g(X)] = g(E X)$ hold in general. Jensen's inequality (<tref t="3.7"></tref>) tells you which way the inequality goes for convex functions.</p>

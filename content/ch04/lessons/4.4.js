@@ -63,6 +63,17 @@ $$\Gamma\big(n + \tfrac12\big) = \frac{1 \cdot 3 \cdots (2n - 1)}{2^n}\sqrt{\pi}
 
 <p>For example, $\Gamma\big(\tfrac52\big) = \tfrac32 \cdot \tfrac12\sqrt\pi = \tfrac34\sqrt\pi \approx 1.329$. For large arguments, Stirling's formula $\Gamma(x + 1) \approx (x/e)^x\sqrt{2\pi x}$ gives the size of $\Gamma$ (Siegrist, #stir).</p>
 
+<example id="ex-4.4-gints" level="easy" title="integrals by recognition" check="3/8" origin="Standard calculation">
+<p>Evaluate $\displaystyle\int_0^\infty x^3e^{-2x}\,dx$ and $\displaystyle\int_0^\infty \sqrt x\,e^{-3x}\,dx$.</p>
+<p><strong>Solution.</strong> Substituting $y = cx$ in $\int_0^\infty x^{\alpha-1}e^{-cx}\,dx$ gives the pattern
+$$\int_0^\infty x^{\alpha - 1}e^{-cx}\,dx = \frac{\Gamma(\alpha)}{c^\alpha}, \qquad \alpha, c > 0.$$
+Read $\alpha$ as <em>one more</em> than the power of $x$.</p>
+<p>First integral: the power is 3, so $\alpha = 4$, and $c = 2$: $\frac{\Gamma(4)}{2^4} = \frac{3!}{16} = \frac38$.</p>
+<p>Second integral: the power is $\frac12$, so $\alpha = \frac32$, and $c = 3$. With $\Gamma(\frac32) = \frac12\Gamma(\frac12) = \frac{\sqrt\pi}{2}$,
+$$\frac{\Gamma(3/2)}{3^{3/2}} = \frac{\sqrt\pi}{2\cdot 3\sqrt3} = \frac{\sqrt\pi}{6\sqrt3} \approx 0.1706.$$
+Integrating the first by parts three times gives the same; for the second, integration by parts never ends.</p>
+</example>
+
 <h2>The gamma distribution</h2>
 
 <p>Dividing the integrand in the definition of $\Gamma(\alpha)$ by $\Gamma(\alpha)$ gives a density on $(0, \infty)$. Stretching it by a scale factor gives the whole family.</p>
@@ -93,9 +104,27 @@ which is finite exactly when $\alpha + s > 0$. With $s = 1, 2$ and $\Gamma(\alph
 <p>(4) By (3), $X$ has the distribution of the time $T_n$ of the $n$-th event in a Poisson process with rate $\lambda$, a sum of $n$ independent exponential gaps. $T_n > t$ exactly when fewer than $n$ events occur in $[0, t]$, and that count is $\text{Poisson}(\lambda t)$. Penn State (Lesson 15, §15.4) runs this argument the other way: it starts from the Poisson count, finds the CDF of $T_n$, and differentiates to get the gamma density.</p>
 </proof>
 
+<example id="ex-4.4-moments" level="gate" title="from two moments to everything else" check="480" origin="Standard calculation">
+<p>$X$ has a gamma distribution with mean 6 and variance 12. Find its shape and scale, its density, $E(X^3)$, $E(1/X)$ and the distribution of $X + Y$, where $Y$ is exponential with mean 2, independent of $X$.</p>
+<p><strong>Solution.</strong> <em>Parameters.</em> $\alpha\theta = 6$ and $\alpha\theta^2 = 12$. Divide: $\theta = \frac{12}{6} = 2$, and then $\alpha = 3$. The density is $\frac{1}{\Gamma(3)\,2^3}x^2e^{-x/2} = \frac{x^2e^{-x/2}}{16}$ for $x > 0$.</p>
+<p><em>Third moment.</em> Part (1) with $s = 3$: $\frac{\Gamma(6)}{\Gamma(3)} = 5\cdot 4\cdot 3 = 60$, so $E(X^3) = 2^3\cdot 60 = 480$.</p>
+<p><em>A negative moment.</em> The formula holds for $s > -\alpha = -3$, so $s = -1$ is allowed: $E(1/X) = 2^{-1}\frac{\Gamma(2)}{\Gamma(3)} = \frac12\cdot\frac12 = \frac14$. Compare $1/E(X) = \frac16$.</p>
+<p><em>The sum.</em> $Y$ is $\text{Gamma}(1, 2)$, which has the same scale 2, so part (3) applies: the shapes add and $X + Y \sim \text{Gamma}(4, 2)$. If $Y$ had any other mean the sum would not be gamma.</p>
+</example>
+
 <p><strong>Same rate, or different rates?</strong> Part (3) needs a common scale. Jagannathan (Lecture 15, Example 15.3) adds two independent exponentials directly, using the convolution formula $f_Z(z) = \int f_{X_1}(x)\,f_{X_2}(z - x)\,dx$ for the density of a sum of independent variables, which <tref t="5.4"></tref> proves. For $X_1 \sim \text{Exp}(\mu_1)$ and $X_2 \sim \text{Exp}(\mu_2)$, the integrand vanishes unless $0 < x < z$, so
 $$f_{X_1 + X_2}(z) = \int_0^z \mu_1 e^{-\mu_1 x}\,\mu_2 e^{-\mu_2(z - x)}\,dx = \begin{cases} \dfrac{\mu_1\mu_2}{\mu_2 - \mu_1}\big(e^{-\mu_1 z} - e^{-\mu_2 z}\big), & \mu_1 \ne \mu_2, \\[2mm] \mu^2 z\,e^{-\mu z}, & \mu_1 = \mu_2 = \mu. \end{cases}$$
 With equal rates this is $\text{Gamma}(2, 1/\mu)$, as part (3) says, and repeating the convolution gives the density $\frac{\mu^n z^{n-1}e^{-\mu z}}{(n-1)!}$ of a sum of $n$ independent $\text{Exp}(\mu)$ variables, which Jagannathan calls the <strong>Erlang</strong>$(n, \mu)$ density. It is the gamma density with integer shape. With unequal rates the sum is not gamma at all.</p>
+
+<example id="ex-4.4-unequal" level="easy" title="two stages with different rates" check="(3*exp(-1)-exp(-3))/2" origin="Standard calculation">
+<p>A repair has two independent stages, with exponential times of rates 1 and 3 per hour. Find the density of the total time $Z$ and $P(Z > 1)$.</p>
+<p><strong>Solution.</strong> The rates differ, so use the first line of the formula with $\mu_1 = 1$, $\mu_2 = 3$:
+$$f_Z(z) = \frac{1\cdot 3}{3 - 1}\big(e^{-z} - e^{-3z}\big) = \frac32\big(e^{-z} - e^{-3z}\big), \qquad z > 0.$$
+Check: $\int_0^\infty f_Z = \frac32\big(1 - \frac13\big) = 1$. Integrating from 1 to $\infty$,
+$$P(Z > 1) = \frac32\Big(e^{-1} - \frac{e^{-3}}{3}\Big) = \frac{3e^{-1} - e^{-3}}{2} \approx 0.527.$$
+The mean is $1 + \frac13 = \frac43$ hours, by linearity.</p>
+<p>At $z = 0$ the density is 0, although each stage on its own has its largest density there: a short total needs <em>both</em> stages to be short.</p>
+</example>
 
 <figure data-fig="gamma-shape"><figcaption>The $\text{Gamma}(\alpha, 1)$ density. For $\alpha < 1$ it is unbounded at 0, for $\alpha = 1$ it is exponential, for $\alpha > 1$ it rises to a peak at $\alpha - 1$ and becomes more symmetric as $\alpha$ grows. The vertical line marks the mean $\alpha$.</figcaption></figure>
 
@@ -161,6 +190,15 @@ $$\Gamma(a)\Gamma(b) = \int_0^\infty s^{a+b-1}e^{-s}\,ds\int_0^1 u^{a-1}(1-u)^{b
 The rule for changing variables in a double integral, with the Jacobian, is in <tref t="1.10"></tref>; Siegrist (The Beta Distribution, #gam) gives the details.</p>
 </proof>
 
+<example id="ex-4.4-bints" level="easy" title="beta integrals" check="1/280" origin="Standard calculation">
+<p>Evaluate $\displaystyle\int_0^1 x^4(1 - x)^3\,dx$ and $\displaystyle\int_0^1\sqrt{\frac{x}{1 - x}}\,dx$.</p>
+<p><strong>Solution.</strong> Each parameter is one more than the power. First: $a = 5$, $b = 4$, so
+$$B(5, 4) = \frac{4!\,3!}{8!} = \frac{24\cdot 6}{40320} = \frac{1}{280}.$$
+Expanding $(1 - x)^3$ and integrating four terms gives the same, with more room for mistakes.</p>
+<p>Second: $x^{1/2}(1 - x)^{-1/2}$ has $a = \frac32$ and $b = \frac12$. The integrand is unbounded at 1, but $b > 0$, so the integral converges:
+$$B\big(\tfrac32, \tfrac12\big) = \frac{\Gamma(\frac32)\,\Gamma(\frac12)}{\Gamma(2)} = \frac{\frac{\sqrt\pi}{2}\cdot\sqrt\pi}{1} = \frac\pi2.$$</p>
+</example>
+
 <defn id="def-beta" title="beta distribution of the first kind">
 <p>Let $a, b > 0$. A random variable $X$ has the <strong>beta distribution</strong> (of the first kind), written $X \sim \text{Beta}(a, b)$, if it has density
 $$f(x) = \frac{1}{B(a, b)}\,x^{a-1}(1 - x)^{b-1}, \qquad 0 < x < 1.$$
@@ -187,6 +225,15 @@ $$\Var(X) = \frac{a(a+1)(a+b) - a^2(a+b+1)}{(a+b)^2(a+b+1)} = \frac{ab}{(a+b)^2(
 <p>(5) For $b = 1$: $B(a, 1) = 1/a$ and $\int_0^x a u^{a-1}\,du = x^a$. The case $a = 1$ follows from (3).</p>
 </proof>
 
+<example id="ex-4.4-beta42" level="easy" title="one beta density, start to finish" check="13/16" origin="Standard calculation">
+<p>The fraction $X$ of a day's calls that come before noon has density $c\,x^3(1 - x)$ on $(0, 1)$. Find $c$, the mean, variance and mode, and $P(X > \frac12)$.</p>
+<p><strong>Solution.</strong> The powers are 3 and 1, so $X \sim \text{Beta}(4, 2)$ and $c = \frac{1}{B(4, 2)} = \frac{5!}{3!\,1!} = 20$.</p>
+<p>From the theorem,
+$$E(X) = \frac46 = \frac23, \qquad \Var(X) = \frac{4\cdot 2}{6^2\cdot 7} = \frac{2}{63}, \qquad \text{mode} = \frac{4 - 1}{4 + 2 - 2} = \frac34.$$</p>
+<p>With integer parameters the CDF is a polynomial: $F(x) = \int_0^x 20(u^3 - u^4)\,du = 5x^4 - 4x^5$. So
+$$P(X > \tfrac12) = 1 - \Big(\frac5{16} - \frac18\Big) = \frac{13}{16} = 0.8125.$$</p>
+</example>
+
 <figure data-fig="beta-shape"><figcaption>The $\text{Beta}(a, b)$ density. Equal parameters give a density symmetric about $\tfrac12$; $a < b$ pushes mass towards 0. Parameters below 1 make the density unbounded at an endpoint. The vertical line marks the mean $a/(a + b)$.</figcaption></figure>
 
 <example id="ex-4.4-quartiles" level="easy" title="quartiles of a beta distribution" check="1 - 2**(-1/3)" origin="Adapted from Siegrist, The Beta Distribution, the quantile exercise after #cdf (case a = 1, b = 3)" origin-url="https://www.randomservices.org/random/special/Beta.html#cdf">
@@ -205,7 +252,15 @@ and $X/(X + Y)$ is independent of $X + Y$.</p>
 <p>This is the change of variables in the proof sketch of the beta-function identity, applied to the joint density of $(X, Y)$: the joint density of $(S, U) = (X + Y, X/(X + Y))$ factorises into a $\text{Gamma}(a + b, \theta)$ density in $s$ times a $\text{Beta}(a, b)$ density in $u$. Factorisation gives both the distribution of $U$ and independence (MIT 9.07, Lecture 5, Example 5.6; Penn State, Lesson 23, §23.2). Then $X/Y = U/(1 - U)$. Chapter 5 gives the full argument.</p>
 </proof>
 
-<p>For example, if $T_1$ and $T_2$ are the times to the first and second events of a Poisson process, the fraction $T_1/T_2$ of the waiting time spent before the first event is $\text{Beta}(1, 1)$, that is, uniform on $(0, 1)$: the first event is equally likely to fall anywhere before the second.</p>
+<example id="ex-4.4-share" level="gate" title="a share of the total time" check="3/4" origin="Standard calculation">
+<p>A job has three independent stages, each exponential with the same mean. Find the probability that the first two stages together take more than half of the total time.</p>
+<p><strong>Solution.</strong> Let $\theta$ be the common mean, $X$ the time of the first two stages and $Y$ that of the third. Then $X \sim \text{Gamma}(2, \theta)$ and $Y \sim \text{Gamma}(1, \theta)$ are independent with the same scale.</p>
+<p>By the theorem the share $U = \frac{X}{X + Y}$ is $\text{Beta}(2, 1)$, with CDF $u^2$. So
+$$P\big(U > \tfrac12\big) = 1 - \frac14 = \frac34.$$</p>
+<p>The unknown mean $\theta$ has disappeared: a ratio of times does not depend on the unit. The expected share is $\frac{2}{2 + 1} = \frac23$, as symmetry among the three stages suggests.</p>
+</example>
+
+<p>Another use of the theorem: if $T_1$ and $T_2$ are the times to the first and second events of a Poisson process, the fraction $T_1/T_2$ of the waiting time spent before the first event is $\text{Beta}(1, 1)$, that is, uniform on $(0, 1)$: the first event is equally likely to fall anywhere before the second.</p>
 
 <h2>The beta distribution of the second kind</h2>
 
@@ -232,6 +287,17 @@ $$\frac{1}{B(a,b)}\Big(\frac{x}{1+x}\Big)^{a-1}\Big(\frac{1}{1+x}\Big)^{b-1}\fra
 <p>(3) $1/X = (1 - U)/U$ and $1 - U \sim \text{Beta}(b, a)$.</p>
 <p>(4) This is a scale change of the density in (1) compared with the $F$ density; see Siegrist, The Beta Prime Distribution, Related Distributions.</p>
 </proof>
+
+<example id="ex-4.4-odds" level="gate" title="moments from the first kind" check="5/9" origin="Standard calculation">
+<p>$X$ has density $\dfrac{20x}{(1 + x)^6}$ for $x > 0$. Name its distribution and find $E(X)$, $\Var(X)$ and $P(X \le 1)$.</p>
+<p><strong>Solution.</strong> <em>Match.</em> The power of $x$ is $a - 1 = 1$, so $a = 2$; the power in the denominator is $a + b = 6$, so $b = 4$. The constant agrees: $\frac{1}{B(2, 4)} = \frac{5!}{1!\,3!} = 20$. So $X \sim \text{Beta}_2(2, 4)$.</p>
+<p><em>Moments.</em> $b = 4 > 2$, so both formulas apply:
+$$E(X) = \frac{2}{4 - 1} = \frac23, \qquad \Var(X) = \frac{2(2 + 4 - 1)}{(4 - 1)^2(4 - 2)} = \frac{10}{18} = \frac59.$$
+Moments exist only below order $b = 4$; the fourth is infinite.</p>
+<p><em>Probability.</em> Go back to the first kind: $X \le 1$ exactly when $U = \frac{X}{1 + X} \le \frac12$, with $U \sim \text{Beta}(2, 4)$, so
+$$P(X \le 1) = \int_0^{1/2} 20u(1 - u)^3\,du = \frac{13}{16} \approx 0.813.$$
+(With $v = 1 - u$ this is $20\int_{1/2}^1(v^3 - v^4)\,dv = 20\big(\frac{15}{64} - \frac{31}{160}\big)$.)</p>
+</example>
 
 <example id="ex-4.4-ratio" level="gate" title="the ratio of two exponential times" check="1" origin="Adapted from Siegrist, The Beta Prime Distribution (#dfn, #cdf, #mom: the standard case a = b = 1, and the ratio of independent standard gamma variables)" origin-url="https://www.randomservices.org/random/special/BetaPrime.html#dfn">
 <p>Let $Y$ and $Z$ be independent $\text{Exp}(1)$ variables and $X = Y/Z$. Find the distribution of $X$, its CDF and its median, and decide whether $E(X)$ is finite.</p>

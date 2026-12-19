@@ -12,7 +12,7 @@ GST.addPage({
 <tr><td>Geometric distribution</td><td>Number of <strong>trials</strong> up to and including the first success, $X \in \{1, 2, \dots\}$</td><td>$P(X = k) = (1-p)^{k-1} p$, $E(X) = 1/p$</td></tr>
 <tr><td>Negative binomial</td><td>Number of <strong>trials</strong> up to and including the $r$-th success, $X \in \{r, r+1, \dots\}$</td><td>$P(X = k) = \binom{k-1}{r-1} p^r (1-p)^{k-r}$</td></tr>
 <tr><td>Exponential</td><td>By <strong>rate</strong> $\lambda > 0$</td><td>$f(x) = \lambda e^{-\lambda x}$, $x > 0$; $E(X) = 1/\lambda$</td></tr>
-<tr><td>Gamma</td><td>Shape $\alpha > 0$ and <strong>rate</strong> $\lambda > 0$, written $\text{Gamma}(\alpha, \lambda)$</td><td>$f(x) = \dfrac{\lambda^\alpha}{\Gamma(\alpha)} x^{\alpha - 1} e^{-\lambda x}$, $x > 0$; $E(X) = \alpha/\lambda$</td></tr>
+<tr><td>Gamma</td><td>Shape $\alpha > 0$ and <strong>scale</strong> $\theta > 0$, written $\text{Gamma}(\alpha, \theta)$; the rate is $\lambda = 1/\theta$</td><td>$f(x) = \dfrac{1}{\Gamma(\alpha)\,\theta^\alpha} x^{\alpha - 1} e^{-x/\theta}$, $x > 0$; $E(X) = \alpha\theta$</td></tr>
 <tr><td>Normal</td><td>Second parameter is the <strong>variance</strong>: $N(\mu, \sigma^2)$</td><td>$f(x) = \dfrac{1}{\sigma\sqrt{2\pi}} e^{-(x-\mu)^2/(2\sigma^2)}$</td></tr>
 <tr><td>Quantile of a distribution</td><td>The $p$-th quantile $\xi_p$ is a <strong>lower</strong> quantile: the smallest $x$ with $F(x) \ge p$</td><td>$\xi_p = \min\{x : F(x) \ge p\}$; the median is $\xi_{1/2}$</td></tr>
 <tr><td>Critical values</td><td><strong>Upper</strong>-tail points, with the tail probability as subscript</td><td>$P(Z > z_\alpha) = \alpha$; likewise $\chi^2_{n,\alpha}$, $t_{n,\alpha}$, $F_{m,n,\alpha}$</td></tr>

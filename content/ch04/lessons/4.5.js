@@ -92,6 +92,16 @@ $$P(92 < X < 114) = \Phi(0.875) - \Phi(-0.5) \approx 0.8092 - 0.3085 = 0.5007.$$
 Penn State rounds the $z$-values to two decimals ($-0.63$ and $0.88$) before using a table, and gets $0.2643$ and $0.5021$; the differences come from that rounding.</p>
 </example>
 
+<example id="ex-4.5-inverse" level="easy" title="from probabilities back to values" check="50" origin="Standard calculation">
+<p>(a) Marks are $N(60, 12^2)$ and the top 10% get a prize. What mark is needed? Use $\Phi^{-1}(0.9) \approx 1.2816$. (b) For another normal variable $W$, $P(W < 40) = \Phi(-1) \approx 0.1587$ and $P(W < 70) = \Phi(2) \approx 0.9772$. Find its mean and standard deviation.</p>
+<p><strong>Solution.</strong> (a) "Top 10%" means $P(X > c) = 0.1$, so $c$ is the $0.9$-quantile:
+$$c = \mu + \sigma\Phi^{-1}(0.9) = 60 + 12(1.2816) \approx 75.4.$$</p>
+<p>(b) Standardise each statement. $\Phi$ is strictly increasing, so equal values of $\Phi$ mean equal arguments:
+$$\frac{40 - \mu}{\sigma} = -1, \qquad \frac{70 - \mu}{\sigma} = 2.$$
+Subtract the first from the second: $\frac{30}{\sigma} = 3$, so $\sigma = 10$, and then $\mu = 40 + 10 = 50$.</p>
+<p>A probability below $\frac12$ must give a negative $z$. Taking $+1$ in the first equation is the usual slip; it would make $\sigma = 30$ and $\mu = 10$, and then $P(W < 40)$ would be $0.84$.</p>
+</example>
+
 <example id="ex-4.5-rod" level="gate" title="a rod and a hole" check="Phi(-0.01/sqrt(0.000013))" origin="Adapted from Siegrist, The Normal Distribution, Computational Exercises (the rod and hole)" origin-url="https://www.randomservices.org/random/special/Normal.html">
 <p>The radius $X$ of a rod is $N(1, 0.002^2)$ cm and the radius $Y$ of the hole it must fit into is $N(1.01, 0.003^2)$ cm, independently. Find the probability that the rod is too big for the hole.</p>
 <p><strong>Solution.</strong> The rod is too big when $D = Y - X < 0$. By part (4) with $c = (1, -1)$,
@@ -99,6 +109,50 @@ $$D \sim N\big(1.01 - 1,\ 0.003^2 + 0.002^2\big) = N(0.01,\ 0.000013),$$
 so $\text{sd}(D) = \sqrt{0.000013} \approx 0.003606$ and
 $$P(D < 0) = \Phi\Big(\frac{0 - 0.01}{0.003606}\Big) = \Phi(-2.774) \approx 0.0028.$$
 Subtracting the variances instead would give $\text{sd}(D) = \sqrt{0.000005} \approx 0.00224$ and $P(D < 0) = \Phi(-4.47) \approx 0.000004$, about 700 times too small.</p>
+</example>
+
+<example id="ex-4.5-mean9" level="easy" title="one observation against an average of nine" check="1-Phi(1.5)" origin="Standard calculation">
+<p>$X_1, \dots, X_9$ are independent $N(50, 36)$. Find $P(X_1 > 53)$, $P(\bar X > 53)$ for their average $\bar X$, and the distribution of $2X_1 - X_2$.</p>
+<p><strong>Solution.</strong> The second parameter is the variance, so $\sigma = 6$.</p>
+<p><em>One observation.</em> $P(X_1 > 53) = 1 - \Phi\big(\frac{3}{6}\big) = 1 - \Phi(0.5) \approx 0.3085$.</p>
+<p><em>The average.</em> Use part (4) with every $c_i = \frac19$: the mean is $9\cdot\frac19\cdot 50 = 50$ and the variance is $9\cdot\frac{1}{81}\cdot 36 = 4$. So $\bar X \sim N(50, 4)$, with standard deviation 2, and $P(\bar X > 53) = 1 - \Phi\big(\frac32\big) \approx 0.0668$.</p>
+<p><em>A combination.</em> $2X_1 - X_2$ has mean $2(50) - 50 = 50$ and variance $2^2(36) + (-1)^2(36) = 180$, so it is $N(50, 180)$.</p>
+<p>Two different quantities are easily confused here. $X_1 + X_2$ adds two independent variables and has variance $72$; $2X_1$ doubles one variable and has variance $4(36) = 144$.</p>
+</example>
+
+<example id="ex-4.5-moments" level="gate" title="moments of a normal variable" check="475" origin="Standard calculation">
+<p>$X \sim N(2, 9)$. Find $E(X^2)$, $E(X^4)$ and $E(e^X)$.</p>
+<p><strong>Solution.</strong> $X = 2 + 3Z$ with $Z \sim N(0, 1)$.</p>
+<p><em>Second moment.</em> $E(X^2) = \Var(X) + [E(X)]^2 = 9 + 4 = 13$.</p>
+<p><em>Fourth moment.</em> Expand in powers of $Z$, and use $E(Z) = E(Z^3) = 0$, $E(Z^2) = 1$, $E(Z^4) = 3$. Only the even powers survive:
+$$\begin{aligned} E\big[(2 + 3Z)^4\big] &= 2^4 + 6\cdot 2^2\cdot 3^2E(Z^2) + 3^4E(Z^4) \\ &= 16 + 216 + 243 = 475. \end{aligned}$$
+The formula $E[(X - \mu)^4] = 3\sigma^4 = 243$ gives the moment about the <em>mean</em>, which is a different number.</p>
+<p><em>The exponential.</em> $E(e^X)$ is the MGF at $t = 1$: $e^{\mu + \sigma^2/2} = e^{2 + 4.5} = e^{6.5} \approx 665$. It is much larger than $e^{E(X)} = e^2 \approx 7.4$, in the direction Jensen's inequality predicts (<tref t="3.7"></tref>).</p>
+</example>
+
+<example id="ex-4.5-zsq" level="gate" title="squares of normal variables" check="2*Phi(1)-1" origin="Standard calculation">
+<p>$Z$, $Z_1$, $Z_2$ are standard normal, with $Z_1$ and $Z_2$ independent. Find (a) $E(Z^2)$ and $\Var(Z^2)$; (b) $P(Z^2 \le 1)$; (c) $P\big((X - 10)^2 > 4\big)$ for $X \sim N(10, 4)$; (d) $P(Z_1^2 + Z_2^2 > 2)$.</p>
+<p><strong>Solution.</strong> By part (5), $Z^2 \sim \text{Gamma}(\frac12, 2)$.</p>
+<ul>
+<li>(a) The gamma formulas give $E(Z^2) = \alpha\theta = \frac12\cdot 2 = 1$ and $\Var(Z^2) = \alpha\theta^2 = \frac12\cdot 4 = 2$. The normal moments agree: $E(Z^4) - [E(Z^2)]^2 = 3 - 1 = 2$.</li>
+<li>(b) Go back to $Z$: $P(Z^2 \le 1) = P(-1 \le Z \le 1) = 2\Phi(1) - 1 \approx 0.683$. Both signs count.</li>
+<li>(c) Standardise first. Here $\sigma = 2$, so $\big(\frac{X - 10}{2}\big)^2$ has the distribution of $Z^2$, and the probability is $P(Z^2 > 1) \approx 1 - 0.683 = 0.317$.</li>
+<li>(d) Independent gamma variables with the same scale add their shapes (<tref t="4.4"></tref>): $Z_1^2 + Z_2^2 \sim \text{Gamma}(1, 2)$, which is exponential with mean 2. So the probability is $e^{-2/2} = e^{-1} \approx 0.368$.</li>
+</ul>
+</example>
+
+<example id="ex-4.5-family" level="gate" title="name the family from its MGF" check="12" origin="Standard calculation">
+<p>Each function is the MGF of a distribution in this chapter. Name the distribution and give its mean.
+(a) $e^{2(e^t - 1)}$; (b) $\Big(\dfrac{e^t}{5 - 4e^t}\Big)^3$, $t < \ln\frac54$; (c) $\dfrac{1}{(1 - 2t)^3}$, $t < \frac12$; (d) $e^{3t + 8t^2}$; (e) $\Big(\dfrac{3 + e^t}{4}\Big)^5$. Find the variance in (c).</p>
+<p><strong>Solution.</strong> Rewrite each function until it matches a formula exactly, then read off the parameters.</p>
+<ul>
+<li>(a) $e^{\lambda(e^t - 1)}$ with $\lambda = 2$: $\text{Poisson}(2)$, mean 2. An exponential inside an exponential points to the Poisson.</li>
+<li>(b) Divide top and bottom by 5: $\Big(\dfrac{0.2e^t}{1 - 0.8e^t}\Big)^3$. The bracket is the geometric MGF $\dfrac{pe^t}{1 - qe^t}$ with $p = 0.2$ (<tref t="4.1"></tref>). Its cube belongs to a sum of 3 independent such waits. So this is the negative binomial distribution, counting trials, with $r = 3$ and $p = 0.2$; its mean is $\frac{3}{0.2} = 15$.</li>
+<li>(c) $(1 - \theta t)^{-\alpha}$ with $\theta = 2$, $\alpha = 3$: $\text{Gamma}(3, 2)$, mean $\alpha\theta = 6$ and variance $\alpha\theta^2 = 12$.</li>
+<li>(d) $e^{\mu t + \sigma^2t^2/2}$ with $\mu = 3$ and $\frac{\sigma^2}{2} = 8$: $N(3, 16)$, mean 3. Forgetting the $\frac12$ would give variance 8.</li>
+<li>(e) $(q + pe^t)^n$ with $q = \frac34$, $p = \frac14$, $n = 5$: $\text{Bin}(5, \frac14)$, mean $\frac54$.</li>
+</ul>
+<p>A quick check in every case is $M(0) = 1$. The conclusion rests on uniqueness (<tref t="3.5"></tref>): two variables whose MGFs agree and are finite near 0 have the same distribution.</p>
 </example>
 
 <h2>The Cauchy distribution</h2>
@@ -158,6 +212,14 @@ and $\varphi_X(t) = \int_{-\infty}^\infty h(x)\,dx = e^{-t}$. For $t < 0$, close
 <p><strong>Solution.</strong> From the CDF,
 $$P(X > 3) = \frac12 - \frac{1}{\pi}\arctan 3 \approx 0.5 - 0.3976 = 0.1024,$$
 while $P(Z > 3) = 1 - \Phi(3) \approx 0.00135$: the Cauchy variable exceeds 3 about 76 times as often. Yet the Cauchy interquartile range is $1 - (-1) = 2$, only a little wider than the normal one, $2\Phi^{-1}(0.75) \approx 1.349$. The difference between the two distributions lies almost entirely in the tails.</p>
+</example>
+
+<example id="ex-4.5-cauchy-scale" level="easy" title="a Cauchy variable with location and scale" check="1/4" origin="Standard calculation">
+<p>$X$ has density $\dfrac{3}{\pi\big(9 + (x - 2)^2\big)}$. Find its quartiles, $P(X > 5)$, and the distributions of $\frac{X - 2}{3}$ and of $\frac{X_1 + X_2}{2}$, where $X_1, X_2$ are independent copies of $X$.</p>
+<p><strong>Solution.</strong> <em>Match.</em> $b^2 = 9$ and $x - a = x - 2$, so the location is 2 and the scale is 3; the 3 on top confirms $b$.</p>
+<p>The quartiles are $a - b = -1$, $a = 2$ and $a + b = 5$. So $P(X > 5) = \frac14$ with no integral.</p>
+<p>Standardising works as for the normal distribution: $\frac{X - 2}{3}$ is standard Cauchy. But 2 and 3 are only a location and a scale. They are <em>not</em> a mean and a standard deviation, because $X$ has neither.</p>
+<p>By part (4), $\frac{X_1 + X_2}{2}$ has the same distribution as $X$, with location 2 and scale 3. For a normal variable the average of two would have a standard deviation smaller by the factor $\sqrt2$; here nothing shrinks.</p>
 </example>
 
 <example id="ex-4.5-average" level="gate" title="averaging does not help" check="1/2" origin="Adapted from Siegrist, The Cauchy Distribution, stability (#stb); Grinstead and Snell, §10.3 Cauchy Density (pp. 400–401)" origin-url="https://www.randomservices.org/random/special/Cauchy.html#stb">

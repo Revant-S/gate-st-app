@@ -94,11 +94,30 @@ Median: $\xi_{1/2} = \frac{\ln 2}{\lambda}$. Quartiles: $\xi_{1/4} = \frac{1}{\l
 <p>For $\lambda = \tfrac12$ the median is $2 \ln 2 \approx 1.386$ years. Half of all bulbs fail before 1.39 years, although the mean lifetime is 2 years. The long right tail pulls the mean above the median.</p>
 </example>
 
+<example id="ex-3.6-mixed" level="gate" title="quantiles when the CDF has jumps and a flat part" check="0.6" origin="Standard calculation">
+<p>$X$ has the CDF
+$$F(x) = \begin{cases} 0, & x < 0, \\ \frac{1 + x}{4}, & 0 \le x < 1, \\ \frac34, & 1 \le x < 2, \\ 1, & x \ge 2. \end{cases}$$
+Find $\xi_p = F^{-1}(p)$ for $p = 0.1,\ 0.4,\ 0.6,\ 0.75$ and $0.9$.</p>
+<p><strong>Solution.</strong> <em>List the two sides of each jump:</em> $F$ jumps from 0 to $0.25$ at 0, from $0.5$ to $0.75$ at 1, and from $0.75$ to 1 at 2. Then ask for each $p$ where $F$ first reaches the level $p$.</p>
+<ul>
+<li>$p = 0.1$ lies inside the jump at 0, so $\xi_{0.1} = 0$.</li>
+<li>$p = 0.4$ lies between $0.25$ and $0.5$, where $F$ is continuous. Solve $\frac{1 + x}{4} = 0.4$: $\xi_{0.4} = 0.6$.</li>
+<li>$p = 0.6$ lies inside the jump at 1, so $\xi_{0.6} = 1$. The equation $F(x) = 0.6$ has no solution here. Solving $\frac{1 + x}{4} = 0.6$ anyway gives $x = 1.4$, which is outside $[0, 1)$, where that formula holds.</li>
+<li>$p = 0.75$ is the level of the flat part. Every point of $[1, 2]$ is a quantile of order $0.75$; the quantile function takes the smallest, $\xi_{0.75} = 1$.</li>
+<li>$p = 0.9$ lies inside the jump at 2, so $\xi_{0.9} = 2$.</li>
+</ul>
+<p>So solve $F(x) = p$ only after checking that the level $p$ is not inside a jump.</p>
+</example>
+
 <figure data-fig="quantile-mixed" data-caption="Top: the CDF $F$ of a mixed distribution, with jumps at 1, 2 and 3. Bottom: its quantile function $\xi_p = \min\{x : F(x) \ge p\}$, found by bisection on $F$. Move $p$: where the level $p$ falls inside a jump of $F$, $\xi_p$ is the jump point, so each jump of $F$ becomes a flat stretch of $\xi$. Both curves are non-decreasing; $F$ is continuous from the right and $\xi$ from the left."></figure>
 
 <h2>Functions of a random variable</h2>
 
 <p>Let $Y = g(X)$ for a function $g : \R \to \R$. Since $X$ is a function on $\Omega$, so is $Y$: $Y(\omega) = g(X(\omega))$, first apply $X$, then $g$. Before asking for the distribution of $Y$, we should check that $Y$ is a random variable at all, that is, that $\{Y \le y\}$ is an event for every $y$ (<tref t="3.3"></tref>). This depends on $g$.</p>
+
+<beyond title="Borel functions">
+<p>The definition, the theorem and its proof that follow. In exam questions every function $g$ that you meet is allowed.</p>
+</beyond>
 
 <defn id="def-borel-fn" title="Borel function">
 <p>A function $g : \R \to \R$ is <strong>Borel</strong> (or Borel measurable) if the preimage $g^{-1}(B) = \{x : g(x) \in B\}$ is a Borel set for every Borel set $B$.</p>
@@ -113,7 +132,7 @@ $$P_Y(B) = P\big(X \in g^{-1}(B)\big) = P_X\big(g^{-1}(B)\big) \qquad \text{for 
 </thm>
 <proof>
 <p>(2) For a Borel set $B$, $\{Y \in B\} = \{\omega : g(X(\omega)) \in B\} = \{\omega : X(\omega) \in g^{-1}(B)\}$. The set $g^{-1}(B)$ is Borel, so this is an event (<tref t="3.3"></tref>, the theorem that every Borel question about $X$ is an event). The formula for $P_Y$ is the same equality of events.</p>
-<p>(1) By the good-sets argument of <tref t="3.3"></tref>, it is enough to check that $\{x : g(x) \le y\}$ is Borel for every $y$. If $g$ is continuous, its complement $\{x : g(x) > y\}$ is open, hence a countable union of open intervals, hence Borel. If $g$ is increasing, $\{g \le y\}$ is an interval that extends to $-\infty$ (or is empty or all of $\R$), and similarly for decreasing $g$. For the indicator of a Borel set $A$, $\{\1_A \le y\}$ is $\emptyset$, $A^c$ or $\R$. The statement about sums, products and limits is stated without proof in MIT 6.436J, Lecture 4, Theorems 1 and 2.</p>
+<p>(1) By the good-sets argument of <tref t="3.3"></tref>, it is enough to check that $\{x : g(x) \le y\}$ is Borel for every $y$. If $g$ is continuous, its complement $\{x : g(x) > y\}$ is open, hence a countable union of open intervals, hence Borel. If $g$ is non-decreasing, $\{g \le y\}$ is an interval that extends to $-\infty$ (or is empty or all of $\R$), and similarly for non-increasing $g$. For the indicator of a Borel set $A$, $\{\1_A \le y\}$ is $\emptyset$, $A^c$ or $\R$. The statement about sums, products and limits is stated without proof in MIT 6.436J, Lecture 4, Theorems 1 and 2.</p>
 </proof>
 
 <p>In practice, every function you will meet is Borel: polynomials, exponentials, logarithms, $|x|$, $\max$, $\min$, the integer part, and anything built from them piece by piece. Non-Borel functions exist, but they have to be constructed with the same tools as the non-measurable sets of <tref t="3.1"></tref>. So the measurability check is quick, and the real content of part (2) is the formula. It says that $g$ carries the probability on the $x$-axis over to the $y$-axis: a set $B$ of $y$-values receives the probability of all the $x$-values that $g$ sends into $B$. The law $P_Y$ is called the <strong>pushforward</strong> of $P_X$ under $g$ (MIT 6.436J, Lecture 12, Definition 1). It depends only on $g$ and the law of $X$, not on the sample space. If only $E(Y)$ is needed, the change-of-space theorem in <tref t="3.4"></tref> gives it from the law of $X$ directly. To find the distribution of $Y$ itself, compute $P(Y \in B) = P_X(g^{-1}(B))$ for suitable sets $B$.</p>
@@ -124,7 +143,7 @@ $$P_Y(B) = P\big(X \in g^{-1}(B)\big) = P_X\big(g^{-1}(B)\big) \qquad \text{for 
 
 <example id="ex-3.6-ceil" level="gate" title="rounding up an exponential time" check="exp(-1)*(1-exp(-1))" origin="Adapted from Siegrist, Transformations of Random Variables, the exercise on the floor and ceiling of an exponential variable (here with rate 1, and the mean added); Exercise 2 of Jagannathan, EE5110 Lecture 21 asks for the mean of the integer part" origin-url="https://www.randomservices.org/random/dist/Transformations.html#exp2">
 <p>A call lasts $X$ minutes, where $X$ is exponential with rate 1, and is billed per started minute: the charge is $N = \lceil X \rceil$ units, the smallest integer $\ge X$. Find the distribution of $N$, $P(N = 2)$ and $E(N)$.</p>
-<p><strong>Solution.</strong> <em>Is $N$ a random variable?</em> $\lceil x \rceil$ is increasing, hence Borel, so yes.</p>
+<p><strong>Solution.</strong> <em>Is $N$ a random variable?</em> $\lceil x \rceil$ is non-decreasing, hence Borel, so yes.</p>
 <p><em>Pushforward.</em> $N = n$ exactly when $n - 1 < X \le n$, for $n = 1, 2, \dots$ ($X > 0$, so $N \ge 1$). Thus
 $$P(N = n) = F_X(n) - F_X(n - 1) = e^{-(n-1)} - e^{-n} = \big(1 - e^{-1}\big)\big(e^{-1}\big)^{n-1}.$$
 This is the geometric distribution (number of trials to the first success) with success probability $p = 1 - e^{-1} \approx 0.632$. In particular
@@ -133,6 +152,20 @@ $$P(N = 2) = e^{-1}\big(1 - e^{-1}\big) \approx 0.2325.$$</p>
 </example>
 
 <p><strong>Continuous $X$: the CDF method.</strong> Write the event $\{Y \le y\}$ in terms of $X$, compute $F_Y(y)$ from $f_X$, then differentiate. When $g$ is strictly monotone this gives a general formula.</p>
+
+<example id="ex-3.6-abs" level="easy" title="the CDF method, step by step" check="5/6" origin="Standard calculation">
+<p>$X$ is uniform on $(-1, 2)$, with density $\frac13$. Find the density of $Y = |X|$, and $P(Y \le \frac32)$.</p>
+<p><strong>Solution.</strong> <em>Step 1, the range of $Y$.</em> $|x|$ runs over $[0, 2)$ as $x$ runs over $(-1, 2)$. So $F_Y(y) = 0$ for $y < 0$ and $F_Y(y) = 1$ for $y \ge 2$.</p>
+<p><em>Step 2, turn the event into one about $X$.</em> For $0 \le y < 2$, $\{|X| \le y\} = \{-y \le X \le y\}$.</p>
+<p><em>Step 3, compute, watching the support.</em> The part of $[-y, y]$ inside $(-1, 2)$ depends on $y$:</p>
+<ul>
+<li>for $0 \le y < 1$ the whole interval is inside, with length $2y$, so $F_Y(y) = \frac{2y}{3}$;</li>
+<li>for $1 \le y < 2$ only $(-1, y]$ is inside, with length $y + 1$, so $F_Y(y) = \frac{y + 1}{3}$.</li>
+</ul>
+<p>The two formulas agree at $y = 1$, where both give $\frac23$.</p>
+<p><em>Step 4, differentiate.</em> $f_Y(y) = \frac23$ on $(0, 1)$ and $f_Y(y) = \frac13$ on $(1, 2)$. The area is $\frac23 + \frac13 = 1$. Values in $(0, 1)$ are reached from two points, $\pm y$, and values in $(1, 2)$ from one, so the density there is half as large.</p>
+<p><em>Probability.</em> $P(Y \le \frac32) = F_Y(\frac32) = \frac{5/2}{3} = \frac56$.</p>
+</example>
 
 <thm id="thm-cov" title="change of variables for a monotone function">
 <p>Suppose $X$ has density $f_X$ with $P(X \in S) = 1$ for an open interval $S$. Let $g$ be continuously differentiable on $S$ with either $g' > 0$ throughout $S$ or $g' < 0$ throughout $S$. Let $T = g(S)$, an open interval, and let $h = g^{-1} : T \to S$ be the inverse function. Then $Y = g(X)$ has density
@@ -150,6 +183,15 @@ because as $u$ runs from $y$ down to $c$, $x = h(u)$ runs from $h(y)$ up to $b$.
 
 <p>A way to remember it: probability is conserved, so $f_Y(y)\,|dy| = f_X(x)\,|dx|$, and the factor $|dx/dy|$ measures how much $g$ stretches or squeezes a small interval. In the language of pushforwards, the theorem says that $g$ carries the measure with density $f_X$ to the measure with density $f_X(h(y))\,|h'(y)|$ (MIT 6.436J, Lecture 12, §1.3). For a linear map $Y = a + bX$ with $b \ne 0$ the theorem gives
 $$f_Y(y) = \frac{1}{|b|}\, f_X\!\left(\frac{y - a}{b}\right).$$</p>
+
+<example id="ex-3.6-linear" level="easy" title="a linear map that reverses direction" check="1-exp(-2)" origin="Standard calculation">
+<p>$X$ has density $e^{-x}$ for $x > 0$. Find the density of $Y = 5 - 2X$, and $P(Y > 1)$.</p>
+<p><strong>Solution.</strong> <em>The range.</em> $X > 0$ gives $Y < 5$, so the support is $(-\infty, 5)$.</p>
+<p><em>The inverse and its derivative.</em> $x = h(y) = \frac{5 - y}{2}$, $h'(y) = -\frac12$, so $|h'(y)| = \frac12$. (In the formula for $a + bX$: $a = 5$, $b = -2$.) Hence
+$$f_Y(y) = \tfrac12e^{-(5 - y)/2} \quad (y < 5), \qquad f_Y(y) = 0 \quad (y \ge 5).$$
+Without the absolute value the density would come out negative, a sign that something was forgotten. Check: $\int_{-\infty}^5\frac12e^{-(5-y)/2}\,dy = \big[e^{-(5-y)/2}\big]_{-\infty}^5 = 1$.</p>
+<p><em>The probability.</em> From the density, $P(Y > 1) = \big[e^{-(5-y)/2}\big]_1^5 = 1 - e^{-2} \approx 0.865$. Directly, $5 - 2X > 1$ means $X < 2$ (dividing by $-2$ turns the inequality round), and $P(X < 2) = 1 - e^{-2}$.</p>
+</example>
 
 <example id="ex-3.6-beam" level="gate" title="a beam of light on a wall" check="1/2" origin="Adapted from Siegrist, Transformations of Random Variables, The Cauchy Distribution (light-beam exercise)" origin-url="https://www.randomservices.org/random/dist/Transformations.html#cau3">
 <p>A lamp stands 1 unit from a long straight wall. It is pointed at the wall at an angle $\Theta$ to the perpendicular, where $\Theta$ is uniform on $(-\tfrac{\pi}{2}, \tfrac{\pi}{2})$. The beam hits the wall at position $X = \tan \Theta$. Find the density of $X$ and $P(|X| \le 1)$.</p>
@@ -206,8 +248,26 @@ $$P(F(X) \ge u) = P(X \ge y) = 1 - F(y) = 1 - u.$$
 Hence $P(F(X) < u) = u$ for every $u \in (0, 1)$. Letting $u$ decrease to a given $v \in [0, 1)$ gives $P(F(X) \le v) = v$, by continuity of probability (<tref t="3.1"></tref>); and $P(F(X) \le 1) = 1$. So $F(X)$ is uniform on $(0, 1)$.</p>
 </proof>
 
-<p>Part (1) is the <strong>random quantile method</strong> that most software uses to simulate a distribution: draw $U$, return $F^{-1}(U)$. It works for discrete and mixed distributions too, because it uses only the generalised inverse. Part (2) fails for discrete $X$: $F(X)$ can then take only the values $F(x)$ at the atoms.</p>
-<p>Part (1) also proves the converse promised in <tref t="3.3"></tref>: every function $F$ that is increasing, right-continuous, and tends to 0 and 1 at $\mp\infty$ is the CDF of some random variable. Take the sample space $\Omega = (0, 1)$ with the Borel sets and length as the probability (Lebesgue measure, <tref t="3.1"></tref>), and let $U(\omega) = \omega$, which is uniform. The quantile function $F^{-1}$ is increasing, hence Borel, so $X = F^{-1}(U)$ is a random variable on this space, and by part (1) its CDF is $F$. So the unit interval with length is rich enough to carry every distribution on the real line (Jagannathan, Lecture 11, Theorem 11.12; MIT 6.436J, Lecture 4, Theorem 4).</p>
+<p>Part (1) is the <strong>random quantile method</strong>, a standard way to simulate a distribution: draw $U$, return $F^{-1}(U)$. It works for discrete and mixed distributions too, because it uses only the generalised inverse. Part (2) fails for discrete $X$: $F(X)$ can then take only the values $F(x)$ at the atoms.</p>
+<example id="ex-3.6-discrete-sim" level="easy" title="both transforms on a discrete distribution" check="2" origin="Standard calculation">
+<p>$X$ takes the values 1, 2, 3 with probabilities $0.2$, $0.5$, $0.3$. (a) Turn the uniform number $u = 0.64$ into a value of $X$. (b) Is $F(X)$ uniform on $(0, 1)$?</p>
+<p><strong>Solution.</strong> The CDF steps up to $F(1) = 0.2$, $F(2) = 0.7$, $F(3) = 1$.</p>
+<p>(a) $F^{-1}(u)$ is the smallest $x$ with $F(x) \ge u$. For $u = 0.64$: $F(1) = 0.2$ is too small and $F(2) = 0.7$ is enough, so the value is 2. In general
+$$F^{-1}(u) = 1 \ (0 < u \le 0.2), \qquad 2 \ (0.2 < u \le 0.7), \qquad 3 \ (0.7 < u < 1).$$
+These intervals have lengths $0.2$, $0.5$, $0.3$, which is exactly why the method gives the right probabilities.</p>
+<p>(b) No. $F(X)$ takes only the values $0.2$, $0.7$ and $1$. For instance $P(F(X) \le 0.5) = P(X = 1) = 0.2$, not $0.5$. Part (2) of the theorem needs a continuous $F$.</p>
+</example>
+
+<example id="ex-3.6-pit" level="easy" title="the probability integral transform at work" check="0.3" origin="Standard calculation">
+<p>$X$ has density $2x$ on $(0, 1)$. Show directly that $F(X)$ is uniform, and find $P(X^2 \le 0.3)$ without integrating.</p>
+<p><strong>Solution.</strong> $F(x) = x^2$ on $(0, 1)$, so $F(X) = X^2$. For $0 < u < 1$,
+$$P(X^2 \le u) = P(X \le \sqrt u) = F(\sqrt u) = (\sqrt u)^2 = u,$$
+which is the uniform CDF, as part (2) says. So $P(X^2 \le 0.3) = 0.3$ at once. When a question puts $X$ through its own CDF, the answer is a uniform variable and no integral is needed.</p>
+</example>
+
+<beyond title="every CDF belongs to some random variable">
+<p>Part (1) of the theorem also proves the converse promised in <tref t="3.3"></tref>: every function $F$ that is non-decreasing, right-continuous, and tends to 0 and 1 at $\mp\infty$ is the CDF of some random variable. Take the sample space $\Omega = (0, 1)$ with the Borel sets and length as the probability (Lebesgue measure, <tref t="3.1"></tref>), and let $U(\omega) = \omega$, which is uniform. The quantile function $F^{-1}$ is non-decreasing, hence Borel, so $X = F^{-1}(U)$ is a random variable on this space, and by part (1) its CDF is $F$. So the unit interval with length is rich enough to carry every distribution on the real line (Jagannathan, Lecture 11, Theorem 11.12; MIT 6.436J, Lecture 4, Theorem 4).</p>
+</beyond>
 
 <example id="ex-3.6-sim" level="gate" title="back to the bulbs: simulating lifetimes" check="2*ln(10)" origin="Adapted from Penn State STAT 414, Lesson 22, §22.4 Simulating Observations, Example 22.7, and Siegrist, Transformations, The Exponential Distribution (#exp1)" origin-url="https://online.stat.psu.edu/stat414/Lesson22.html#simulating-observations">
 <p>Turn the uniform numbers $u = 0.2$, $0.5$, $0.9$ into lifetimes with density $\tfrac12 e^{-t/2}$, $t > 0$. Then show that $T = -2\ln U$ also has this density.</p>

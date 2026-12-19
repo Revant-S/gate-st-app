@@ -69,6 +69,16 @@ $$G^{(k)}(s) = \sum_{n=k}^{\infty} n(n-1)\cdots(n-k+1)\, p(n)\, s^{n-k}.$$
 <p>(3) $k = 1$ gives $E(N) = G'(1)$. With $k = 2$, $E(N^2) = E[N(N-1)] + E(N) = G''(1) + G'(1)$, and $\Var(N) = E(N^2) - [E(N)]^2$.</p>
 </proof>
 
+<example id="ex-3.5-read" level="easy" title="from the PGF back to the probabilities" check="1/16" origin="Standard calculation">
+<p>$N$ has PGF $G(s) = \dfrac{1}{2 - s}$. Find $P(N = 3)$, $E(N)$ and $\Var(N)$.</p>
+<p><strong>Solution.</strong> <em>Is it a PGF?</em> $G(1) = 1$, as it must be. That alone is not enough: the coefficients must also be non-negative, and the expansion below shows that they are.</p>
+<p><em>The probabilities are the coefficients.</em> Expand as a geometric series, for $|s| < 2$:
+$$G(s) = \frac12\cdot\frac{1}{1 - s/2} = \frac12\sum_{n=0}^\infty\frac{s^n}{2^n} = \sum_{n=0}^\infty\frac{s^n}{2^{n+1}}.$$
+The coefficient of $s^n$ is $P(N = n) = \frac{1}{2^{n+1}}$, so $P(N = 3) = \frac1{16}$. Expanding is usually quicker than differentiating three times and dividing by $3!$, but that gives the same: $G'''(s) = \frac{6}{(2 - s)^4}$ and $\frac{G'''(0)}{3!} = \frac{1}{16}$.</p>
+<p><em>The moments are derivatives at 1.</em> The radius of convergence is $2 > 1$, so part (3) applies. $G'(s) = \frac{1}{(2 - s)^2}$ and $G''(s) = \frac{2}{(2 - s)^3}$, so $E(N) = G'(1) = 1$ and $\Var(N) = 2 + 1 - 1 = 2$.</p>
+<p>Evaluate at 0 for probabilities and at 1 for moments.</p>
+</example>
+
 <example id="ex-3.5-die" level="easy" title="the fair die again" check="35/12" origin="Standard calculation; the same die as in topic 3.4, redone with the PGF">
 <p>Let $X$ be the score of a fair die. Find $G_X$ and use it to find $E(X)$ and $\Var(X)$.</p>
 <p><strong>Solution.</strong> $G_X(s) = \frac16(s + s^2 + s^3 + s^4 + s^5 + s^6)$, a polynomial, so $r = \infty$. Differentiate:
@@ -143,9 +153,21 @@ using $E(S_n) = n\,E(X_1)$ by linearity (<tref t="3.4"></tref>).</p>
 
 <p>Siegrist states the same result for moment generating functions: if $X_i$ has MGF $M_X$, the MGF of $Y$ is $G_N(M_X(t))$. Putting $s = e^t$ turns one form into the other. Jagannathan's notes prove it by conditioning on $N$, using the conditional expectations of <tref t="5.2"></tref>. The proof above does the same conditioning by hand, splitting into the events $\{N = n\}$.</p>
 
+<example id="ex-3.5-dicecoins" level="gate" title="as many tosses as the die says" check="665/2187" origin="Standard calculation">
+<p>A fair die is rolled, and then a coin that lands heads with probability $\frac13$ is tossed as many times as the die shows. Let $Y$ be the number of heads. Find $E(Y)$ and $P(Y = 0)$.</p>
+<p><strong>Solution.</strong> $Y = X_1 + \cdots + X_N$, where $N$ is the score and $X_i$ is 1 for a head on toss $i$ and 0 for a tail. The ingredients are
+$$G_N(s) = \frac{s + s^2 + \cdots + s^6}{6}, \qquad G_X(s) = \frac23 + \frac13s = \frac{2 + s}{3}.$$</p>
+<p><em>Mean.</em> $E(Y) = E(N)E(X_1) = \frac72\cdot\frac13 = \frac76$.</p>
+<p><em>Substitute one PGF into the other.</em> $G_Y(s) = G_N\big(\frac{2 + s}{3}\big)$. The order matters: the PGF of the <em>number of terms</em> goes outside. Then
+$$\begin{aligned} P(Y = 0) = G_Y(0) = G_N\big(\tfrac23\big) &= \frac16\Big[\frac23 + \Big(\frac23\Big)^2 + \cdots + \Big(\frac23\Big)^6\Big] \\ &= \frac16\cdot 2\Big[1 - \Big(\frac23\Big)^6\Big] = \frac{665}{2187} \approx 0.304. \end{aligned}$$</p>
+<p><em>Check by total probability.</em> If the die shows $n$, all $n$ tosses are tails with probability $\big(\frac23\big)^n$, and averaging over the six scores gives the same sum.</p>
+</example>
+
 <example id="ex-3.5-thin" level="easy" title="a faulty counter, with PGFs" check="exp(-1.2)" origin="Adapted from Jagannathan, EE5110 Lecture 11 (Random Variables: Types and CDF), Exercise 5 (a faulty Geiger counter), solved here with the random-sum theorem of Lecture 24" origin-url="https://www.ee.iitm.ac.in/~krishnaj/ee5110notes.htm">
 <p>A source emits $N \sim$ Poisson(4) particles in an hour. A counter registers each one independently with probability $0.3$. Find the distribution of the number $Y$ registered, and $P(Y = 0)$.</p>
-<p><strong>Solution.</strong> $Y = X_1 + \dots + X_N$, where $X_i = 1$ if particle $i$ is registered and $0$ otherwise, so $G_X(s) = 0.7 + 0.3s$. The Poisson PGF is $G_N(s) = e^{4(s - 1)}$. By the theorem,
+<p><strong>Solution.</strong> $Y = X_1 + \dots + X_N$, where $X_i = 1$ if particle $i$ is registered and $0$ otherwise, so $G_X(s) = 0.7 + 0.3s$. The PGF of $N$ is
+$$G_N(s) = \sum_{n=0}^\infty e^{-4}\frac{4^n}{n!}s^n = e^{-4}e^{4s} = e^{4(s - 1)}.$$
+By the theorem,
 $$G_Y(s) = G_N(0.7 + 0.3s) = e^{4(0.7 + 0.3s - 1)} = e^{1.2(s - 1)},$$
 which is the PGF of Poisson(1.2). A PGF determines the distribution, so $Y \sim$ Poisson(1.2) and $P(Y = 0) = G_Y(0) = e^{-1.2} \approx 0.301$. In general, keeping each point of a Poisson($\lambda$) count with probability $p$ leaves a Poisson($\lambda p$) count.</p>
 </example>
@@ -180,8 +202,20 @@ Since $e^{tX} > 0$, $M_X(t)$ is always defined, as a positive number or $+\infty
 <p>(3) By (2), $M_X$ is a power series on $(-h, h)$. The coefficient of $t^n$ in a power series is its $n$-th derivative at 0 divided by $n!$ (<tref t="1.4"></tref>), so $M_X^{(n)}(0)/n! = E(X^n)/n!$. The variance formula is $\Var(X) = E(X^2) - [E(X)]^2$.</p>
 </proof>
 
-<p>Jagannathan's notes and MIT 6.436J take a second route to $M_X'(0) = E(X)$: differentiate inside the expectation. The derivative at 0 is the limit of $E\big[\frac{e^{hX} - 1}{h}\big]$ as $h \to 0$, and $\frac{e^{hX} - 1}{h} \to X$ for every outcome. By the mean value theorem $|e^{y} - 1| \le |y|\,e^{|y|}$, so for $|h| \le u/2$ the quotient is at most $|X|\,e^{u|X|/2}$, which is at most $\frac{2}{u} e^{u|X|}$ and so integrable. Dominated convergence lets the limit pass inside: $M_X'(0) = E(X)$. Exchanging a limit and an expectation is the whole difficulty, and the dominated convergence theorem is the tool for it.</p>
+<beyond title="a second route to the mean, by dominated convergence">
+<p>Jagannathan's notes and MIT 6.436J take a second route to $M_X'(0) = E(X)$: differentiate inside the expectation. The derivative at 0 is the limit of $E\big[\frac{e^{\delta X} - 1}{\delta}\big]$ as $\delta \to 0$, and $\frac{e^{\delta X} - 1}{\delta} \to X$ for every outcome. Fix $0 < u < h$ as in the proof above, so that $E(e^{u|X|}) < \infty$. By the mean value theorem $|e^{y} - 1| \le |y|\,e^{|y|}$, so for $0 < |\delta| \le u/2$ the quotient is at most $|X|\,e^{u|X|/2}$, which is at most $\frac{2}{u} e^{u|X|}$ and so integrable. Dominated convergence lets the limit pass inside: $M_X'(0) = E(X)$. Exchanging a limit and an expectation is the whole difficulty, and the dominated convergence theorem is the tool for it.</p>
+</beyond>
+
 <p>So the moments are the Taylor coefficients of the MGF, up to the factor $n!$. That gives two ways to read them off: differentiate at 0, or expand $M_X(t)$ as a series and match coefficients. The second is often quicker.</p>
+
+<example id="ex-3.5-mgf-read" level="easy" title="an MGF that shows its PMF" check="5/6" origin="Standard calculation">
+<p>$X$ has MGF $M_X(t) = \frac16e^{-t} + \frac13 + \frac12e^{2t}$. Find the distribution of $X$, and $E(X)$ and $\Var(X)$ in two ways.</p>
+<p><strong>Solution.</strong> <em>Read it.</em> For a discrete variable $M_X(t) = \sum_x p(x)e^{tx}$: each exponent shows a value, and the number in front is its probability. The constant $\frac13$ is $\frac13e^{0t}$. So the PMF
+$$P(X = -1) = \tfrac16, \qquad P(X = 0) = \tfrac13, \qquad P(X = 2) = \tfrac12$$
+has this MGF. By the uniqueness property in the next theorem, no other distribution does.</p>
+<p><em>Moments by differentiating.</em> $M_X'(t) = -\frac16e^{-t} + e^{2t}$ and $M_X''(t) = \frac16e^{-t} + 2e^{2t}$. At $t = 0$: $E(X) = \frac56$, $E(X^2) = \frac{13}{6}$, so $\Var(X) = \frac{13}{6} - \frac{25}{36} = \frac{53}{36}$.</p>
+<p><em>Moments from the PMF.</em> $E(X) = -\frac16 + 0 + 1 = \frac56$ and $E(X^2) = \frac16 + 0 + 2 = \frac{13}{6}$, the same.</p>
+</example>
 
 <example id="ex-3.5-normal" level="gate" title="the moments of a standard normal variable" check="3" origin="Adapted from Siegrist, Generating Functions, The Normal Distribution (#nor1)" origin-url="https://www.randomservices.org/random/expect/Generating.html#nor">
 <p>$Z$ has density $\phi(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$ for all real $z$ (the standard normal density of <tref t="4.5"></tref>, where it is shown that $\int \phi = 1$). Find $M_Z(t)$, and from it $E(Z^3)$ and $E(Z^4)$.</p>
@@ -206,6 +240,26 @@ $$M_Z(t) = \sum_{k=0}^{\infty} \frac{t^{2k}}{2^k\, k!} = 1 + \frac{t^2}{2} + \fr
 <p>(2) For discrete $X$ and $Y$, the computation in the proof of the PGF-of-a-sum theorem works with $e^{tx}$ in place of $s^x$; since all terms are positive, rearranging the double sum is allowed even when it is infinite. The general case uses $E(UV) = E(U)E(V)$ for independent $U, V$, proved in <tref t="5.3"></tref>.</p>
 <p>(3) Both Jagannathan (Lecture 25, Theorem 25.5) and MIT 6.436J (Lecture 13, Theorem 1) state this without proof. We prove only the case of values in $\{0, 1, 2, \dots\}$. There $M_X(t) = G_X(e^t)$, so $G_X(s) = G_Y(s)$ for $s$ in the interval $(e^{-h}, e^{h})$ around 1. Two power series that agree on an interval of positive length have the same coefficients (they are analytic functions; <tref t="1.4"></tref>), so $p_X = p_Y$. The general case needs the inversion theory of Laplace or Fourier transforms, which we do not cover.</p>
 </proof>
+
+<example id="ex-3.5-mgf-exp" level="gate" title="finding a distribution by recognising its MGF" check="3/4" origin="Standard calculation">
+<p>$X$ has density $\lambda e^{-\lambda x}$, $x > 0$. (a) Find $M_X(t)$ and where it is finite. (b) Read off $E(X^n)$, and evaluate $E(X^3)$ for $\lambda = 2$. (c) Find the distribution of $Y = 3X$.</p>
+<p><strong>Solution.</strong> (a) Combine the exponents:
+$$M_X(t) = \int_0^\infty e^{tx}\lambda e^{-\lambda x}\,dx = \lambda\int_0^\infty e^{-(\lambda - t)x}\,dx = \frac{\lambda}{\lambda - t} \qquad\text{for } t < \lambda.$$
+For $t \ge \lambda$ the exponent no longer decays and the integral is $+\infty$. Always state the range: the formula $\frac{\lambda}{\lambda - t}$ would give a negative "expectation" for $t > \lambda$.</p>
+<p>(b) Expand rather than differentiate. For $|t| < \lambda$,
+$$\frac{\lambda}{\lambda - t} = \frac{1}{1 - t/\lambda} = \sum_{n=0}^\infty\frac{t^n}{\lambda^n}.$$
+The coefficient of $t^n$ is $\frac{E(X^n)}{n!}$, so $E(X^n) = \frac{n!}{\lambda^n}$. For $\lambda = 2$, $E(X^3) = \frac68 = \frac34$.</p>
+<p>(c) By part (1) with $a = 0$, $b = 3$: $M_Y(t) = M_X(3t) = \frac{\lambda}{\lambda - 3t} = \frac{\lambda/3}{\lambda/3 - t}$ for $t < \frac\lambda3$. This is the formula in (a) with $\lambda/3$ in place of $\lambda$. By uniqueness, $Y$ has density $\frac\lambda3e^{-\lambda y/3}$, $y > 0$: again exponential, with three times the mean.</p>
+</example>
+
+<example id="ex-3.5-mgf-sum" level="gate" title="shifting, scaling and adding" check="5" origin="Standard calculation">
+<p>$Z_1$ and $Z_2$ are independent standard normal variables and $W = 3 + Z_1 - 2Z_2$. Find the MGF of $W$. Use it to find $\Var(W)$ and $P(W > 3)$.</p>
+<p><strong>Solution.</strong> <em>One factor for each piece.</em> From the normal example above, $M_Z(t) = e^{t^2/2}$. By part (1) with $a = 0$, $b = -2$, the MGF of $-2Z_2$ is $M_Z(-2t) = e^{(-2t)^2/2} = e^{2t^2}$. By part (2) the MGF of the independent sum $Z_1 + (-2Z_2)$ is the product, and by part (1) the shift 3 contributes $e^{3t}$:
+$$M_W(t) = e^{3t}\cdot e^{t^2/2}\cdot e^{2t^2} = e^{3t + 5t^2/2} \qquad\text{for all } t.$$</p>
+<p><em>Recognise it.</em> By part (1) again, $3 + \sqrt5\,Z$ with $Z$ standard normal has MGF $e^{3t}e^{(\sqrt5t)^2/2} = e^{3t + 5t^2/2}$, the same function. By uniqueness $W$ has the same distribution as $3 + \sqrt5\,Z$.</p>
+<p><em>Read off.</em> $E(W) = 3$ and $\Var(W) = 5\Var(Z) = 5$. Also $P(W > 3) = P(Z > 0) = \frac12$, by the symmetry of the normal density.</p>
+<p>The 5 is $1^2 + (-2)^2$. The minus sign disappears because it is squared, so $3 + Z_1 + 2Z_2$ has the same distribution as $W$.</p>
+</example>
 
 <p>Uniqueness is how MGFs identify distributions: compute the MGF of a new variable, recognise it as the MGF of a known family, and conclude that the variable belongs to that family. In <tref t="4.5"></tref> this shows that a sum of independent normal variables is normal; in <tref t="4.4"></tref> that a sum of independent exponential variables with the same rate has a gamma distribution.</p>
 
@@ -266,6 +320,15 @@ The left side is a limit of the double sums in (c), with $z_j = e^{-i t_j x}\,\D
 </ol>
 <p>Why it matters: to show that a proposed function is a characteristic function, you need not find the distribution; checking (a)–(c) is enough. In practice (c) is hard to check by hand, which is why the theorem is mostly used in theory. For example, $\varphi(t) = \cos t$ is non-negative definite, because it is the characteristic function of $X = \pm 1$ with probability $\frac12$ each.</p>
 </beyond>
+
+<example id="ex-3.5-chf-coin" level="easy" title="a random sign, and the sum of two" check="1/2" origin="Standard calculation">
+<p>$X$ and $Y$ are independent, each equal to $1$ or $-1$ with probability $\frac12$. Find $\varphi_X$, check $E(X)$ and $E(X^2)$ from it, and find the distribution of $X + Y$.</p>
+<p><strong>Solution.</strong> <em>The characteristic function.</em> $\varphi_X(t) = \frac12e^{it} + \frac12e^{-it}$. By Euler's formula the sines cancel, leaving $\varphi_X(t) = \cos t$.</p>
+<p><em>Moments, part (6).</em> $\varphi_X'(0) = -\sin 0 = 0 = i\,E(X)$, so $E(X) = 0$. And $\varphi_X''(0) = -\cos 0 = -1 = i^2E(X^2) = -E(X^2)$, so $E(X^2) = 1$. Each differentiation brings out a factor $i$, which must be divided out.</p>
+<p><em>The sum.</em> By part (4), $\varphi_{X+Y}(t) = \cos^2 t$. To read a distribution off it, write it in exponentials again:
+$$\cos^2 t = \Big(\frac{e^{it} + e^{-it}}{2}\Big)^2 = \frac14e^{2it} + \frac12 + \frac14e^{-2it}.$$
+This is the characteristic function of the PMF $P(2) = \frac14$, $P(0) = \frac12$, $P(-2) = \frac14$. By uniqueness that is the distribution of $X + Y$, so $P(X + Y = 0) = \frac12$, as counting the four sign patterns confirms.</p>
+</example>
 
 <example id="ex-3.5-chf-unif" level="easy" title="characteristic function of a uniform variable" check="2/pi" origin="Adapted from Siegrist, Generating Functions, Uniform Distributions (the moment generating function of a uniform variable), done here for the characteristic function" origin-url="https://www.randomservices.org/random/expect/Generating.html#uni">
 <p>$X$ is uniform on $(-1, 1)$. Find $\varphi_X(t)$ and evaluate it at $t = \pi/2$.</p>

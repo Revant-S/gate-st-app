@@ -79,13 +79,13 @@ $$P = \sum_{k=1}^\infty \left(\tfrac{26}{36}\right)^{k-1} \tfrac{4}{36} = \frac{
       id: '3.2-q6', type: 'msq',
       origin: 'Adapted from MIT 6.436J (Fall 2018), Homework 2, Exercise 3',
       originUrl: 'https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/resources/mit6_436jf18_hw2/',
-      stem: String.raw`<p>A number $\omega$ is chosen uniformly from $\Omega = (0, 1]$, so probability is length (Lebesgue measure). Write $\omega = 0.d_1 d_2 d_3 \dots$ in decimal, never ending in an infinite string of 9s, so that the expansion is unique. The digits $d_1, d_2, \dots$ are then independent, each uniform on $\{0, 1, \dots, 9\}$. Which of the following statements are true?</p>`,
+      stem: String.raw`<p>A number $\omega$ is chosen uniformly from $\Omega = [0, 1)$, so probability is length (Lebesgue measure). Write $\omega = 0.d_1 d_2 d_3 \dots$ in decimal, never ending in an infinite string of 9s, so that the expansion is unique. The digits $d_1, d_2, \dots$ are then independent, each uniform on $\{0, 1, \dots, 9\}$. Which of the following statements are true?</p>`,
       options: [
         { t: String.raw`The probability that at least one digit is 9 equals 1`, ok: true,
           why: String.raw`$P(\text{no 9 among } d_1, \dots, d_n) = (0.9)^n$. The event "no 9 at all" lies inside each of these events, so its probability is at most $(0.9)^n$ for every $n$, hence 0.` },
         { t: String.raw`The probability that infinitely many digits are 9 equals 1`, ok: true,
           why: String.raw`The events $A_k = \{d_k = 9\}$ are independent with $P(A_k) = \tfrac1{10}$, so $\sum_k P(A_k) = \infty$ and the second Borel–Cantelli lemma gives $P(A_k \text{ i.o.}) = 1$.` },
-        { t: String.raw`Every $\omega \in (0, 1]$ has at least one digit equal to 9`,
+        { t: String.raw`Every $\omega \in [0, 1)$ has at least one digit equal to 9`,
           why: String.raw`$\omega = 0.1$ has no 9 at all. The numbers without a 9 form a non-empty set; it just has probability 0.` },
         { t: String.raw`By the first Borel–Cantelli lemma, the probability that infinitely many digits are 9 is 0`,
           why: String.raw`The first lemma needs $\sum_k P(A_k) < \infty$, but every term is $\tfrac1{10}$ and the sum is infinite. The first lemma says nothing here; the second one applies.` }
@@ -96,7 +96,7 @@ $$P = \sum_{k=1}^\infty \left(\tfrac{26}{36}\right)^{k-1} \tfrac{4}{36} = \frac{
 <p>Probability 0 is not the same as impossible: $0.1$, $0.5$ and $0.1212\ldots$ contain no 9. The numbers with no 9 form a null set.</p>`
     },
     {
-      id: '3.2-q7', type: 'mcq',
+      id: '3.2-q7', type: 'mcq', scope: 'beyond',
       origin: 'Adapted from MIT 6.436J (Fall 2018), Homework 2, Exercise 5(b) (an event independent of each of two events need not be independent of their intersection)',
       originUrl: 'https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/resources/mit6_436jf18_hw2/',
       stem: String.raw`<p>A fair coin is tossed twice. Let $\F_1 = \sigma(H_1)$, the information in the first toss, where $H_1$ is "the first toss is a head"; let $\F_2 = \sigma(H_2)$ for the second toss; and let $\F_3 = \sigma(S)$, where $S$ is "both tosses show the same face". Which statement is true?</p>`,

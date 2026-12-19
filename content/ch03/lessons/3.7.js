@@ -54,6 +54,15 @@ $$P(|X| \ge a) = P\big(|X|^k \ge a^k\big) \le \frac{E\big(|X|^k\big)}{a^k}.$$</p
 <p>The bound is correct but nearly seven times too large. Markov uses only the mean, so it must also cover distributions far more spread out than this one.</p>
 </example>
 
+<example id="ex-3.7-power" level="gate" title="choosing the power" check="2/9" origin="Standard calculation">
+<p>For the bulb of the previous example, $E(T^k) = 2^k\,k!$ (the moments of an exponential variable with rate $\frac12$, <tref t="3.5"></tref>). Bound $P(T \ge 6)$ using $k = 1, 2, 3, 4$. Which power is best?</p>
+<p><strong>Solution.</strong> The bound is $\frac{E(T^k)}{6^k} = \frac{2^k\,k!}{6^k} = \frac{k!}{3^k}$:
+$$k = 1:\ \tfrac13 \approx 0.333, \qquad k = 2:\ \tfrac29 \approx 0.222,$$
+$$k = 3:\ \tfrac{6}{27} = \tfrac29, \qquad k = 4:\ \tfrac{24}{81} \approx 0.296.$$
+The best are $k = 2$ and $k = 3$, both $\frac29$; the exact value is $e^{-3} \approx 0.050$.</p>
+<p>Each step from $k - 1$ to $k$ multiplies the bound by $\frac k3$, so it improves while $k < 3$ and gets worse after that. A higher moment uses more information about the tail, but the moments themselves grow quickly. So the best power is neither the smallest nor the largest.</p>
+</example>
+
 <h2>Chebyshev's inequality</h2>
 
 <p>Markov's inequality applied to the squared distance from the mean brings in the variance.</p>
@@ -89,6 +98,15 @@ $$P(N \ge 3) = \left(\tfrac14\right)^2 = \frac{1}{16} = 0.0625.$$</p>
 <p><em>Bound.</em> Chebyshev gives $P(|N - \mu| \ge 2\sigma) \le \frac14$, four times the true value.</p>
 </example>
 
+<example id="ex-3.7-sample" level="gate" title="how many tosses are enough?" check="1000" origin="Standard calculation">
+<p>A fair coin is tossed $n$ times and $\hat p$ is the fraction of heads. How large must $n$ be for Chebyshev's inequality to guarantee $P\big(|\hat p - \tfrac12| \ge 0.05\big) \le 0.1$?</p>
+<p><strong>Solution.</strong> <em>Mean and variance.</em> The number of heads $Y$ has PGF $G(s) = \big(\frac{1 + s}{2}\big)^n$ (<tref t="3.5"></tref>). Its derivatives give $E(Y) = G^{\prime}(1) = \frac n2$ and $\Var(Y) = G^{\prime\prime}(1) + \frac n2 - \frac{n^2}{4} = \frac{n(n-1)}{4} + \frac n2 - \frac{n^2}{4} = \frac n4$. So $\hat p = \frac Yn$ has mean $\frac12$ and variance $\frac{1}{n^2}\cdot\frac n4 = \frac{1}{4n}$. The factor $\frac1n$ is squared.</p>
+<p><em>Chebyshev with $t = 0.05$.</em>
+$$P\big(|\hat p - \tfrac12| \ge 0.05\big) \le \frac{1/(4n)}{0.05^2} = \frac{100}{n}.$$</p>
+<p><em>Solve.</em> $\frac{100}{n} \le 0.1$ gives $n \ge 1000$.</p>
+<p>This is a guarantee, not the smallest $n$ that works. Chebyshev's inequality is crude: the exact binomial probability is below $0.1$ for every $n \ge 281$.</p>
+</example>
+
 <figure data-fig="chebyshev-tail" data-caption="The true probability $P(|X - \mu| \ge k\sigma)$ for three distributions, computed from their CDFs, against Chebyshev's bound $\min(1, 1/k^2)$. The bound lies above every curve, as it must, but for these familiar distributions it is far from tight."></figure>
 
 <h2>Chernoff bounds</h2>
@@ -105,7 +123,7 @@ $$P(X \ge a) = P\big(e^{sX} \ge e^{sa}\big) \le \frac{E(e^{sX})}{e^{sa}} = e^{-s
 If $M_X(s) = \infty$ the bound is true but useless. Since it holds for every $s > 0$, it holds for the infimum.</p>
 </proof>
 
-<p>The free parameter $s$ is the point of the theorem: each $s$ gives a valid bound, and we choose the best one, usually by setting the derivative of $-sa + \ln M_X(s)$ to zero. For a standard normal $Z$, $M_Z(s) = e^{s^2/2}$ (<tref t="3.5"></tref>), so $e^{-sa + s^2/2}$ is smallest at $s = a$, giving $P(Z \ge a) \le e^{-a^2/2}$. Chebyshev's bound for the same tail is $1/a^2$. A bound for the lower tail $P(X \le a)$ comes in the same way from $s < 0$. Chernoff bounds matter most for sums of independent variables, where the MGF is a product.</p>
+<p>The free parameter $s$ is the point of the theorem: each $s$ gives a valid bound, and we choose the best one, usually by setting the derivative of $-sa + \ln M_X(s)$ to zero. For a standard normal $Z$ and $a > 0$, $M_Z(s) = e^{s^2/2}$ (<tref t="3.5"></tref>), so $e^{-sa + s^2/2}$ is smallest at $s = a$, giving $P(Z \ge a) \le e^{-a^2/2}$. Chebyshev's bound for the same tail is $1/a^2$. A bound for the lower tail $P(X \le a)$ comes in the same way from $s < 0$. Chernoff bounds matter most for sums of independent variables, where the MGF is a product.</p>
 
 <example id="ex-3.7-chernoff" level="gate" title="a sum of exponential times" check="exp(10*ln(2) - 10)" origin="Adapted from MIT 6.436J (Fall 2018), Homework 9, Exercise 5 (the Chernoff bound for a sum of exponential variables), with n = 10 and a = 2" origin-url="https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/resources/mit6_436jf18_hw9/">
 <p>$X_1, \dots, X_{10}$ are independent, each exponential with rate 1, and $S = X_1 + \cdots + X_{10}$, so $E(S) = 10$ and $\Var(S) = 10$. Bound $P(S \ge 20)$ by Chebyshev's inequality and by the best Chernoff bound, and compare with the exact value $P(S \ge 20) \approx 0.0050$.</p>
@@ -114,6 +132,18 @@ If $M_X(s) = \infty$ the bound is true but useless. Since it holds for every $s 
 <p><em>Optimise.</em> For $0 < s < 1$ the bound is $e^{-20 s}(1 - s)^{-10}$. Its logarithm, $h(s) = -20 s - 10 \ln(1 - s)$, has derivative $h'(s) = -20 + \dfrac{10}{1 - s}$, which is zero at $1 - s = \tfrac12$, that is $s = \tfrac12$. The derivative is negative before $\tfrac12$ and positive after it, so this is the minimum. There
 $$P(S \ge 20) \le e^{-10} \Big(\frac{1}{1/2}\Big)^{10} = \Big(\frac{2}{e}\Big)^{10} \approx 0.0465.$$</p>
 <p><em>Compare.</em> Chebyshev gives 0.1 and Chernoff 0.0465, against the truth 0.0050. The difference grows with the number of terms: with 100 terms and $P(S \ge 200)$, Chebyshev gives $\frac{100}{100^2} = 0.01$, while the same calculation gives the Chernoff bound $(2/e)^{100} \approx 4.7 \times 10^{-14}$; the exact value is about $1.8 \times 10^{-15}$. In general the method gives $P(S_n \ge na) \le \big(a e^{1 - a}\big)^n$ for $a > 1$, which is the answer to the source exercise.</p>
+</example>
+
+<example id="ex-3.7-lower" level="gate" title="a lower tail: few heads in 20 tosses" check="(2**20)/(3**15)" origin="Standard calculation">
+<p>$S$ is the number of heads in 20 independent tosses of a fair coin. Find the best Chernoff bound for $P(S \le 5)$.</p>
+<p><strong>Solution.</strong> <em>Use a negative $s$.</em> For $s < 0$ the function $e^{sx}$ is decreasing, so $S \le 5$ exactly when $e^{sS} \ge e^{5s}$. Markov's inequality then gives
+$$P(S \le 5) \le \frac{E(e^{sS})}{e^{5s}} = e^{-5s}M_S(s) \qquad\text{for every } s < 0.$$
+The formula is the same as for an upper tail. Only the sign of $s$ has changed.</p>
+<p><em>The MGF.</em> One toss has MGF $\frac{1 + e^s}{2}$, so $M_S(s) = \Big(\frac{1 + e^s}{2}\Big)^{20}$.</p>
+<p><em>Optimise.</em> The logarithm of the bound is $h(s) = -5s + 20\ln\frac{1 + e^s}{2}$. Its derivative is $-5 + \frac{20e^s}{1 + e^s}$, which is increasing in $s$ and zero when $4e^s = 1 + e^s$, that is $e^s = \frac13$. So $s = -\ln 3$, which is negative as required, and it gives the minimum. Substituting $e^{-5s} = 3^5$ and $\frac{1 + e^s}{2} = \frac23$,
+$$P(S \le 5) \le 3^5\Big(\frac23\Big)^{20} = \frac{2^{20}}{3^{15}} \approx 0.073.$$</p>
+<p><em>Compare.</em> The exact probability is about $0.021$. For Chebyshev, $E(S) = 10$ and $\Var(S) = \frac{20}{4} = 5$. Since $S \le 5$ implies $|S - 10| \ge 5$, it gives $P(S \le 5) \le \frac{5}{25} = 0.2$.</p>
+<p>The sign of the solution is a useful check: for a lower tail below the mean the best $s$ is negative, and for an upper tail above the mean it is positive.</p>
 </example>
 
 <h2>Jensen's inequality</h2>
@@ -150,6 +180,20 @@ $$E\big[g(X)\big] \ge g(t) + g'(t) \cdot 0 = g\big(E(X)\big).$$</p>
 <li>$g(x) = 1/x$ on $(0, \infty)$: if $X > 0$, $E(1/X) \ge 1/E(X)$.</li>
 <li>$g(x) = \ln x$ (concave): if $X > 0$, $E(\ln X) \le \ln E(X)$. Taking $X$ uniform on positive numbers $x_1, \dots, x_n$ and exponentiating gives the <strong>arithmetic–geometric mean inequality</strong> $(x_1 x_2 \cdots x_n)^{1/n} \le \frac{1}{n}(x_1 + \cdots + x_n)$.</li>
 </ul>
+
+<example id="ex-3.7-which" level="easy" title="which way does it go? four functions" check="5/8" origin="Standard calculation">
+<p>$X$ is 1 or 4 with probability $\frac12$ each, so $E(X) = 2.5$. For $g(x) = x^2$, $\frac1x$, $\sqrt x$ and $\ln x$, predict the direction of Jensen's inequality from $g''$, then check it.</p>
+<p><strong>Solution.</strong></p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col">$g(x)$</th><th scope="col">$g''(x)$ on $(0, \infty)$</th><th scope="col">shape</th><th scope="col">$E[g(X)]$</th><th scope="col">$g(E X)$</th></tr></thead>
+<tbody>
+<tr><td>$x^2$</td><td>$2 > 0$</td><td>convex</td><td>$\frac{1 + 16}{2} = 8.5$</td><td>$6.25$</td></tr>
+<tr><td>$\frac1x$</td><td>$\frac{2}{x^3} > 0$</td><td>convex</td><td>$\frac{1 + 1/4}{2} = \frac58 = 0.625$</td><td>$0.4$</td></tr>
+<tr><td>$\sqrt x$</td><td>$-\frac14x^{-3/2} < 0$</td><td>concave</td><td>$\frac{1 + 2}{2} = 1.5$</td><td>$\sqrt{2.5} \approx 1.581$</td></tr>
+<tr><td>$\ln x$</td><td>$-\frac{1}{x^2} < 0$</td><td>concave</td><td>$\frac{0 + \ln 4}{2} = \ln 2 \approx 0.693$</td><td>$\ln 2.5 \approx 0.916$</td></tr>
+</tbody></table></div>
+<p>For the two convex functions the average of $g$ is the larger, for the two concave ones the smaller. In a picture: $E[g(X)]$ is the height at $x = 2.5$ of the chord joining $(1, g(1))$ and $(4, g(4))$, and $g(E X)$ is the height of the curve there.</p>
+</example>
 
 <example id="ex-3.7-pareto" level="gate" title="Jensen's inequality for a heavy tail" check="3/4" origin="Adapted from Siegrist, Additional Properties, Examples: The Pareto Distribution" origin-url="https://www.randomservices.org/random/expect/Properties2.html#jen">
 <p>$X$ has density $f(x) = 3x^{-4}$ for $x \ge 1$. Compute $E(X)$, $E(1/X)$ and $1/E(X)$, and check Jensen's inequality.</p>

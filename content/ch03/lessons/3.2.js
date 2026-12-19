@@ -50,6 +50,14 @@ If $P(B) = 0$, this formula does not define $P(A \mid B)$.</p>
 $$P\Big(\bigcup_i A_i \,\Big|\, B\Big) = \frac{P\big(\bigcup_i (A_i \cap B)\big)}{P(B)} = \sum_i \frac{P(A_i \cap B)}{P(B)} = \sum_i P(A_i \mid B).$$</p>
 </proof>
 
+<example id="ex-3.2-measure" level="easy" title="the new probability, outcome by outcome" check="2/3" origin="Standard calculation">
+<p>A fair die is rolled and you are told that the score is at least 4, so $B = \{4, 5, 6\}$. Write down the conditional probability of each score, and find $P(\text{even} \mid B)$, $P(\text{odd} \mid B)$ and $P(\text{even} \mid B^c)$.</p>
+<p><strong>Solution.</strong> $P(B) = \frac12$. Scores 1, 2, 3 are impossible now: $P(\{1\} \mid B) = 0$, and the same for 2 and 3. Scores 4, 5, 6 go from $\frac16$ to $\frac{1/6}{1/2} = \frac13$ each. The six new numbers add to 1, as the theorem says they must. So
+$$P(\text{even} \mid B) = P(\{4\} \mid B) + P(\{6\} \mid B) = \tfrac23, \qquad P(\text{odd} \mid B) = 1 - \tfrac23 = \tfrac13.$$
+Given $B^c = \{1, 2, 3\}$, only the score 2 is even, so $P(\text{even} \mid B^c) = \frac13$.</p>
+<p>The complement rule works on the <em>left</em> of the bar, where the condition stays fixed. It does not work on the right: $P(\text{even} \mid B) + P(\text{even} \mid B^c)$ need not be 1. Here it happens to be $\frac23 + \frac13 = 1$, but for the event "score at least 1" it is $1 + 1 = 2$.</p>
+</example>
+
 <p>In the language of <tref t="3.1"></tref>: conditioning keeps the same outcomes and the same events, and only redistributes probability. Everything outside $B$ gets probability 0, and what is inside $B$ is scaled up by the factor $1/P(B)$ so that the total is again 1.</p>
 <p><strong>A caution.</strong> The definition needs $P(B) > 0$. If $X$ is uniform on $[0,1]$, the event "$X$ is rational" has probability 0, so "the probability that $X < \tfrac12$ given that $X$ is rational" is not defined by this formula, even though the event is perfectly possible. Conditioning on null events such as $\{X = x\}$ for a continuous $X$ needs a different construction, taken up with joint distributions in Chapter 5.</p>
 
@@ -62,6 +70,16 @@ $$P(A_1 \cap A_2 \cap \cdots \cap A_n) = P(A_1)\, P(A_2 \mid A_1)\, P(A_3 \mid A
 <proof>
 <p>The condition makes every conditioning event have positive probability, because each of $A_1$, $A_1 \cap A_2$, … contains $A_1 \cap \cdots \cap A_{n-1}$. By the definition, each factor is a ratio, and the product telescopes: $P(A_1) \cdot \frac{P(A_1 \cap A_2)}{P(A_1)} \cdot \frac{P(A_1 \cap A_2 \cap A_3)}{P(A_1 \cap A_2)} \cdots = P(A_1 \cap \cdots \cap A_n)$.</p>
 </proof>
+
+<example id="ex-3.2-draws" level="easy" title="drawing one after another" check="7/40" origin="Standard calculation">
+<p>A box holds 7 good bulbs and 3 defective ones. Bulbs are drawn one at a time without replacement. Find the probability that (a) the first three are all good; (b) the first defective bulb appears on the third draw.</p>
+<p><strong>Solution.</strong> Let $G_i$ be "draw $i$ is good". After each draw, update what is left in the box.</p>
+<p>(a) $P(G_1) = \frac{7}{10}$. Given $G_1$, 6 good bulbs remain among 9; given $G_1 \cap G_2$, 5 among 8:
+$$P(G_1 \cap G_2 \cap G_3) = \frac{7}{10}\cdot\frac69\cdot\frac58 = \frac{210}{720} = \frac{7}{24}.$$</p>
+<p>(b) This is good, good, defective. Only the last factor changes: after two good draws, 3 of the 8 bulbs left are defective, so
+$$P(G_1 \cap G_2 \cap G_3^c) = \frac{7}{10}\cdot\frac69\cdot\frac38 = \frac{126}{720} = \frac{7}{40}.$$</p>
+<p>Check: the two answers add to $\frac{7}{24} + \frac{7}{40} = \frac{7}{15} = \frac{7}{10}\cdot\frac69 = P(G_1 \cap G_2)$, as they should, since after two good draws the third is either good or defective.</p>
+</example>
 
 <h2>Total probability and Bayes' theorem</h2>
 <p>Often the easiest way to find $P(B)$ is to split the world into cases, find the probability of $B$ in each case, and average with weights equal to the probabilities of the cases.</p>
@@ -117,7 +135,7 @@ Think of 10&#8239;000 people: 100 are ill and 99 of them test positive; 9900 are
 <mistake title="confusing P(A | B) with P(B | A)">
 <p>The test above has $P(T \mid D) = 0.99$, but $P(D \mid T) \approx 0.17$. These answer different questions: the first asks how often ill people test positive, the second how often positive people are ill. In general
 $$P(D \mid T) = P(T \mid D)\,\frac{P(D)}{P(T)},$$
-so the two are equal only when $P(D) = P(T)$. In court this mistake is called the <em>prosecutor's fallacy</em>: "the chance of this evidence if he were innocent is tiny" is not the same as "the chance he is innocent given this evidence is tiny".</p>
+so, unless both are 0, the two are equal only when $P(D) = P(T)$. In court this mistake is called the <em>prosecutor's fallacy</em>: "the chance of this evidence if he were innocent is tiny" is not the same as "the chance he is innocent given this evidence is tiny".</p>
 </mistake>
 
 <h2>Independence</h2>
@@ -134,6 +152,17 @@ so the two are equal only when $P(D) = P(T)$. In court this mistake is called th
 <p>By the difference rule, $P(A \cap B^c) = P(A) - P(A \cap B) = P(A) - P(A)P(B) = P(A)\,[1 - P(B)] = P(A)\,P(B^c)$. This proves the first claim; the second is the same with the roles swapped, and the third follows by applying the first two in turn.</p>
 </proof>
 
+<example id="ex-3.2-one-die" level="easy" title="test it, do not guess it" check="1/6" origin="Standard calculation">
+<p>One fair die is rolled. Let $A = \{2, 4, 6\}$ ("even"), $B = \{1, 2\}$ ("at most 2") and $C = \{1, 2, 3\}$ ("at most 3"). Is $A$ independent of $B$? Of $C$?</p>
+<p><strong>Solution.</strong> Compare the two sides of the definition.</p>
+<ul>
+<li>$A$ and $B$: $P(A \cap B) = P(\{2\}) = \frac16$ and $P(A)P(B) = \frac12\cdot\frac13 = \frac16$. Equal, so they are <strong>independent</strong>, even though both are about the same roll.</li>
+<li>$A$ and $C$: $P(A \cap C) = P(\{2\}) = \frac16$, but $P(A)P(C) = \frac12\cdot\frac12 = \frac14$. Not equal, so they are <strong>dependent</strong>.</li>
+</ul>
+<p>In words: half of all scores are even, and half of $\{1, 2\}$ is even, so learning $B$ changes nothing. Only a third of $\{1, 2, 3\}$ is even, so learning $C$ lowers the chance of "even".</p>
+<p>By the theorem on complements, $A$ is also independent of $B^c = \{3, 4, 5, 6\}$: two of those four scores are even, again half.</p>
+</example>
+
 <p>For more than two events, independence must hold for every sub-collection, not just for pairs.</p>
 
 <defn id="def-mutual" title="mutual independence">
@@ -141,6 +170,26 @@ so the two are equal only when $P(D) = P(T)$. In court this mistake is called th
 $$P(A_{i_1} \cap A_{i_2} \cap \cdots \cap A_{i_k}) = P(A_{i_1})\, P(A_{i_2}) \cdots P(A_{i_k}).$$
 That is $2^n - n - 1$ conditions. For three events: the three pairwise products <em>and</em> $P(A \cap B \cap C) = P(A)P(B)P(C)$. An infinite collection of events is independent if every finite sub-collection is.</p>
 </defn>
+
+<example id="ex-3.2-system" level="easy" title="a system with a backup" check="0.846" origin="Standard calculation">
+<p>A system works if component $A$ works and at least one of $B$ and $C$ works. The components work independently with probabilities $0.9$, $0.8$ and $0.7$. Find the probability that the system works.</p>
+<p><strong>Solution.</strong> <em>"At least one" means: use the complement.</em> Both $B$ and $C$ fail with probability $0.2 \times 0.3 = 0.06$, using independence of the complements. So at least one of them works with probability $1 - 0.06 = 0.94$.</p>
+<p><em>"And" means: multiply.</em> $A$ is also independent of the event $B \cup C$. This follows from mutual independence and the addition rule:
+$$\begin{aligned} P(A \cap (B \cup C)) &= P(A \cap B) + P(A \cap C) - P(A \cap B \cap C) \\ &= P(A)\big[P(B) + P(C) - P(B)P(C)\big] = P(A)P(B \cup C). \end{aligned}$$
+So
+$$P(\text{system works}) = 0.9 \times 0.94 = 0.846.$$</p>
+<p>Without $C$ the system would work with probability $0.9 \times 0.8 = 0.72$. Two slips to avoid: adding $0.8 + 0.7$ for "at least one", which is more than 1, and multiplying $0.9 \times 0.8 \times 0.7 = 0.504$, which is the probability that <em>all three</em> work.</p>
+</example>
+
+<example id="ex-3.2-first" level="gate" title="repeated rounds: who wins first?" check="0.6" origin="Standard calculation">
+<p>Two teams play independent rounds. In each round, team 1 wins with probability $0.3$, team 2 wins with probability $0.2$, and the round is drawn with probability $0.5$. They play until some round is won. Find the probability that team 1 wins (a) in round 3, (b) at all.</p>
+<p><strong>Solution.</strong> (a) Rounds 1 and 2 must be drawn and round 3 won by team 1. By independence, multiply: $0.5 \times 0.5 \times 0.3 = 0.075$.</p>
+<p>(b) <em>Way 1: add over the round.</em> "Team 1 wins in round $k$" needs $k - 1$ draws first. For different $k$ these events are disjoint, so
+$$P(\text{team 1 wins}) = \sum_{k=1}^\infty (0.5)^{k-1}(0.3) = \frac{0.3}{1 - 0.5} = 0.6.$$</p>
+<p><em>Way 2: condition on the first round.</em> Let $w$ be the answer. After a draw the contest starts again, with the same probability $w$. By the law of total probability,
+$$w = 0.3\cdot 1 + 0.2\cdot 0 + 0.5\cdot w, \qquad\text{so}\qquad 0.5w = 0.3, \quad w = 0.6.$$</p>
+<p>The draws only delay the result: $0.6 = \frac{0.3}{0.3 + 0.2}$ is the conditional probability that team 1 wins a round, given that the round is not drawn. In the same way team 2 wins with probability $0.4$. The two add to 1, so a contest that is drawn for ever has probability 0.</p>
+</example>
 
 <example id="ex-3.2-pairwise" level="easy" title="pairwise independent but not independent" check="5/216" origin="Adapted from Siegrist, Independence, Dice" origin-url="https://www.randomservices.org/random/prob/Independence.html#die1">
 <p>Two fair dice are thrown. Let $A$ = "first die is 3", $B$ = "second die is 4", $C$ = "sum is 7". Show that each pair is independent but the three events are not. Compute $P(A \cap B \cap C) - P(A)P(B)P(C)$.</p>
@@ -154,10 +203,13 @@ Indeed $A \cap B$ forces $C$: once you know both dice, the sum is determined.</p
 </mistake>
 
 <remark>
-<p>In practice independence is usually an <em>assumption</em> built into a model, such as separate tosses of a coin or separate units on a production line, rather than something checked from data. When we say that a die is thrown $n$ times independently, we mean that every event determined by one throw is independent of the events determined by the others. Equivalently, all $6^n$ sequences are equally likely, which is the model used in <tref t="3.1"></tref>.</p>
+<p>In practice independence is usually an <em>assumption</em> built into a model, such as separate tosses of a coin or separate units on a production line, rather than something checked from data. When we say that a fair die is thrown $n$ times independently, we mean that every event determined by one throw is independent of the events determined by the others. Equivalently, all $6^n$ sequences are equally likely, which is the model used in <tref t="3.1"></tref>.</p>
 </remark>
 
 <h2>Independent information: independent σ-algebras</h2>
+<beyond title="independent σ-algebras">
+<p>This whole section. The exam asks about the independence of events and of random variables.</p>
+</beyond>
 <p>In <tref t="3.1"></tref> a σ-algebra was read as a body of information: the collection of yes/no questions whose answers we know. Independence extends naturally from single events to whole bodies of information.</p>
 
 <defn id="def-indep-sigma" title="independent σ-algebras">

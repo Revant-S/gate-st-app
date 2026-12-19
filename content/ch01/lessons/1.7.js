@@ -182,7 +182,7 @@ $$\Big[x - \tfrac3x + 4\ln(x + 2)\Big]_1^2 = \big(2 - \tfrac32 + 4\ln 4\big) - \
 <p>Most exam integrals are designed to collapse. Before computing, look for one of these.</p>
 
 <thm id="thm-even-odd" title="symmetric intervals">
-<p>If $f$ is continuous on $[-a, a]$: when $f$ is even, $\int_{-a}^a f = 2\int_0^a f$; when $f$ is odd, $\int_{-a}^a f = 0$. More generally, the substitution $x \mapsto a + b - x$ gives
+<p>If $f$ is continuous on $[-a, a]$: when $f$ is even, $\int_{-a}^a f = 2\int_0^a f$; when $f$ is odd, $\int_{-a}^a f = 0$. More generally, if $f$ is continuous on $[a, b]$, the substitution $x \mapsto a + b - x$ gives
 $$\int_a^b f(x)\,dx = \int_a^b f(a + b - x)\,dx.$$</p>
 </thm>
 <proof>
@@ -224,7 +224,7 @@ $$\int_a^b f(x)\,dx = \int_a^b f(a + b - x)\,dx.$$</p>
 </defn>
 
 <mistake title="two tails, two separate limits">
-<p>$\int_{-\infty}^\infty x\,dx$ diverges, even though $\int_{-M}^M x\,dx = 0$ for every $M$: each tail must converge on its own. The symmetric limit is a different thing, called the principal value, and probability never uses it. This is why the Cauchy distribution has no mean (<tref t="4.5"></tref>). The other trap is a trouble point inside the interval. $\int_{-2}^2 \frac{dx}{(1 + x)^2}$ is <em>not</em> $\big[-\frac{1}{1 + x}\big]_{-2}^2 = -\frac43$, which is negative for a positive integrand; the integrand blows up at $x = -1$ and the integral diverges. Before using an antiderivative, check that the integrand is continuous on the whole closed interval.</p>
+<p>$\int_{-\infty}^\infty x\,dx$ diverges, even though $\int_{-M}^M x\,dx = 0$ for every $M$: each tail must converge on its own. The symmetric limit is a different thing, called the principal value, and expectations never use it. This is why the Cauchy distribution has no mean (<tref t="4.5"></tref>). The other trap is a trouble point inside the interval. $\int_{-2}^2 \frac{dx}{(1 + x)^2}$ is <em>not</em> $\big[-\frac{1}{1 + x}\big]_{-2}^2 = -\frac43$, which is negative for a positive integrand; the integrand blows up at $x = -1$ and the integral diverges. Before using an antiderivative, check that the integrand is continuous on the whole closed interval.</p>
 </mistake>
 
 <example id="ex-1.7-cauchy" level="easy" title="both tails converge" check="pi" origin="Adapted from MIT 18.01 (Fall 2006), Lecture 35, Example 2" origin-url="https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec35/">
@@ -260,7 +260,55 @@ $$\int_a^b f(x)\,dx = \int_a^b f(a + b - x)\,dx.$$</p>
 <p>(1) $M \mapsto \int_a^M f$ is increasing and bounded by $\int_a^\infty g$, so it has a finite limit. (2) For large $x$, $\frac L2 g \le f \le 2Lg$; apply (1) both ways. (3) $0 \le f + |f| \le 2|f|$, so $\int (f + |f|)$ converges by (1), and $f = (f + |f|) - |f|$.</p>
 </proof>
 
-<p><strong>The working method.</strong> List the trouble points: $\pm\infty$ and any place where $f$ blows up. Near each, find the power that $f$ behaves like, and apply the p-test. At infinity you need decay at least as fast as $1/x^p$ for some $p > 1$; at a finite point $c$ you need growth no faster than $1/|x - c|^p$ for some $p < 1$. Merely beating $1/x$ is not enough: $\frac{1}{x\ln x}$ decays faster than $\frac1x$, yet $\int_2^\infty \frac{dx}{x\ln x} = \big[\ln\ln x\big]_2^\infty = \infty$. Exponential decay beats every power, and $\ln x$ is slower than every power: $\int_0^1 \ln x\,dx$ and $\int_0^1 \frac{\ln x}{\sqrt x}\,dx$ converge.</p>
+<p><strong>The working method.</strong> List the trouble points: $\pm\infty$ and any place where $f$ blows up. Near each, find the power that $f$ behaves like, and apply the p-test. If $f$ behaves exactly like a power (their ratio has a finite, non-zero limit), the p-test decides both ways. Otherwise compare: for convergence at infinity, decay at least as fast as $1/x^p$ for some $p > 1$ is enough; at a finite point $c$, growth no faster than $1/|x - c|^p$ for some $p < 1$ is enough. These conditions are sufficient, not necessary, because logarithms can fall between the powers. Both $\frac{1}{x\ln x}$ and $\frac{1}{x(\ln x)^2}$ decay faster than $\frac1x$ but more slowly than $\frac{1}{x^p}$ for every $p > 1$. The first diverges, $\int_2^\infty \frac{dx}{x\ln x} = \big[\ln\ln x\big]_2^\infty = \infty$, and the second converges, $\int_2^\infty \frac{dx}{x(\ln x)^2} = \big[-\frac{1}{\ln x}\big]_2^\infty = \frac{1}{\ln 2}$. Exponential decay beats every power, and $\ln x$ is slower than every power: $\int_0^1 \ln x\,dx$ and $\int_0^1 \frac{\ln x}{\sqrt x}\,dx$ converge.</p>
+
+<p>The next four examples carry the method out, one kind of trouble at a time. In each, the main question is "which power of $x$ (or of the distance to the trouble point) does $f$ behave like?"</p>
+
+<example id="ex-1.7-inf" level="easy" title="trouble at infinity: keep the strongest terms" check="2" origin="Standard calculation">
+<p>Which of these converge?
+$$\text{(a)}\int_1^\infty \frac{3x + 2}{x^3 + 5x}\,dx \qquad \text{(b)}\int_1^\infty \frac{x + 1}{\sqrt{x^4 + 1}}\,dx$$
+$$\text{(c)}\int_2^\infty \frac{dx}{\sqrt x\,\ln x} \qquad \text{(d)}\int_1^\infty x^5e^{-x}\,dx$$</p>
+<p><strong>Solution.</strong> Each integrand is continuous and positive on its interval, so $\infty$ is the only trouble point.</p>
+<ul>
+<li>(a) For large $x$ the top is about $3x$ and the bottom about $x^3$, so $f$ behaves like $3/x^2$. To confirm, divide by $\frac{1}{x^2}$: $\frac{x^2(3x + 2)}{x^3 + 5x} = \frac{3 + 2/x}{1 + 5/x^2} \to 3$, which is finite and not 0. By part (2) of the comparison tests the integral does what $\int_1^\infty \frac{dx}{x^2}$ does ($p = 2 > 1$): it <strong>converges</strong>.</li>
+<li>(b) The top is about $x$ and the bottom about $x^2$, so $f$ behaves like $1/x$. Dividing by $\frac1x$ gives $\frac{x(x + 1)}{\sqrt{x^4 + 1}} \to 1$. Here $p = 1$, so the integral <strong>diverges</strong>.</li>
+<li>(c) The logarithm helps, but not enough. For $x > 1$, $0 < \ln x < \sqrt x$ (the largest value of $\frac{\ln x}{\sqrt x}$ is $\frac2e < 1$, at $x = e^2$). So $\frac{1}{\sqrt x\,\ln x} > \frac{1}{\sqrt x\cdot\sqrt x} = \frac1x$, and the integral <strong>diverges</strong> by part (1).</li>
+<li>(d) Exponential decay beats every power. Since $x^7e^{-x} \to 0$, it stays below some constant $C$ on $[1, \infty)$, so $x^5e^{-x} = \frac{x^7e^{-x}}{x^2} \le \frac{C}{x^2}$. The integral <strong>converges</strong>.</li>
+</ul>
+<p>Two of the four converge, (a) and (d).</p>
+</example>
+
+<example id="ex-1.7-finite" level="easy" title="trouble at a finite point" check="-9/4" origin="Standard calculation">
+<p>Which of these converge? Find the value of (d).
+$$\text{(a)}\int_0^1 \frac{\sin x}{x^{3/2}}\,dx \qquad \text{(b)}\int_0^1 \frac{dx}{e^x - 1}$$
+$$\text{(c)}\int_0^1 \frac{dx}{\sqrt{x(1 - x)}} \qquad \text{(d)}\int_0^1 \frac{\ln x}{\sqrt[3]{x}}\,dx$$</p>
+<p><strong>Solution.</strong> Now small powers are the good ones: $\int_0^1 x^{-p}\,dx$ converges exactly when $p < 1$.</p>
+<ul>
+<li>(a) Near 0, $\sin x \approx x$, so $f$ behaves like $\frac{x}{x^{3/2}} = \frac{1}{x^{1/2}}$. Here $p = \frac12 < 1$: it <strong>converges</strong>. Reading off $\frac{1}{x^{3/2}}$ and forgetting that the top also goes to 0 would give the wrong answer.</li>
+<li>(b) Near 0, $e^x - 1 \approx x$, so $f$ behaves like $\frac1x$. Here $p = 1$: it <strong>diverges</strong>.</li>
+<li>(c) There are two trouble points, so split at $\frac12$. Near 0, $1 - x \approx 1$ and $f$ behaves like $x^{-1/2}$. Near 1, $x \approx 1$ and $f$ behaves like $(1 - x)^{-1/2}$, where $1 - x$ is the distance to the trouble point. Both have $p = \frac12 < 1$, so both pieces, and hence the integral, <strong>converge</strong>.</li>
+<li>(d) Here $f \le 0$, so work with $|f|$. The logarithm is slower than any power: $x^{1/6}|\ln x| \to 0$ as $x \downarrow 0$, so it is at most some constant $C$ on $(0, 1]$, and $|f| = \frac{x^{1/6}|\ln x|}{x^{1/2}} \le \frac{C}{x^{1/2}}$. With $p = \frac12 < 1$ it <strong>converges</strong>. For the value, integrate by parts:
+$$\begin{aligned} \int_0^1 x^{-1/3}\ln x\,dx &= \Big[\frac32x^{2/3}\ln x\Big]_0^1 - \int_0^1 \frac32x^{2/3}\cdot\frac1x\,dx \\ &= 0 - \frac32\int_0^1 x^{-1/3}\,dx = -\frac32\cdot\frac32 = -\frac94. \end{aligned}$$
+The bracket is 0 at $x = 1$, and it tends to 0 as $x \downarrow 0$, because any positive power of $x$ beats the logarithm.</li>
+</ul>
+</example>
+
+<example id="ex-1.7-ends" level="gate" title="trouble at both ends: which exponents work?" check="pi" origin="Standard calculation">
+<p>For which real $a$ does $\displaystyle\int_0^\infty \frac{x^{a - 1}}{1 + x}\,dx$ converge? Evaluate it for $a = \frac12$.</p>
+<p><strong>Solution.</strong> <em>List the trouble points.</em> The integrand can blow up at 0 (when $a < 1$), and the interval is infinite. Split at 1 and treat the ends separately.</p>
+<p><em>Near 0.</em> $1 + x \approx 1$, so $f$ behaves like $x^{a-1} = \frac{1}{x^{1-a}}$. This needs $1 - a < 1$, that is $a > 0$.</p>
+<p><em>Near $\infty$.</em> $1 + x \approx x$, so $f$ behaves like $x^{a-2} = \frac{1}{x^{2-a}}$. This needs $2 - a > 1$, that is $a < 1$.</p>
+<p><em>Combine.</em> Both pieces must converge, so the condition is $0 < a < 1$.</p>
+<p><em>The value at $a = \frac12$.</em> Substitute $x = u^2$, $dx = 2u\,du$:
+$$\int_0^\infty \frac{dx}{\sqrt x\,(1 + x)} = \int_0^\infty \frac{2u\,du}{u(1 + u^2)} = 2\int_0^\infty \frac{du}{1 + u^2} = 2\cdot\frac\pi2 = \pi.$$</p>
+</example>
+
+<example id="ex-1.7-sign" level="easy" title="an integrand that changes sign" check="1" origin="Standard calculation">
+<p>Show that $\displaystyle\int_1^\infty \frac{\sin x}{x^2}\,dx$ converges and find a bound for its size. What about $\displaystyle\int_1^\infty \frac{2 + \cos x}{x}\,dx$?</p>
+<p><strong>Solution.</strong> Parts (1) and (2) of the comparison tests need positive functions, so for the first integral take absolute values: $\Big|\frac{\sin x}{x^2}\Big| \le \frac{1}{x^2}$, and $\int_1^\infty \frac{dx}{x^2} = 1$. So $\int_1^\infty \Big|\frac{\sin x}{x^2}\Big|\,dx$ converges by part (1), the integral itself converges by part (3), and its absolute value is at most 1.</p>
+<p>In the second, the numerator never falls below $2 - 1 = 1$, so the integrand is at least $\frac1x$, and the integral diverges by part (1).</p>
+<p><em>A limit of the method.</em> Part (3) goes one way only. If $\int |f|$ diverges, $\int f$ may still converge: $\int_1^\infty \frac{\sin x}{x}\,dx$ does, although $\int_1^\infty \frac{|\sin x|}{x}\,dx = \infty$. Integrating by parts shows the convergence, $\int_1^M \frac{\sin x}{x}\,dx = \cos 1 - \frac{\cos M}{M} - \int_1^M \frac{\cos x}{x^2}\,dx$, because the last integral converges absolutely.</p>
+</example>
 
 <example id="ex-1.7-compare" level="gate" title="split, then compare" check="2" origin="Adapted from MIT 18.01 (Fall 2006), Lecture 35, Example 7" origin-url="https://ocw.mit.edu/courses/18-01-single-variable-calculus-fall-2006/resources/lec35/">
 <p>Show that $\displaystyle\int_0^\infty \frac{dx}{\sqrt{x^3 + 1}}$ converges, and bound the part from 1 to $\infty$.</p>

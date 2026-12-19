@@ -76,7 +76,7 @@ $$E(Y) = \int_0^1 1\,dy + \int_1^\infty e^{-y}\,dy = 1 + e^{-1} \approx 1.3679.$
 <p><em>Check by splitting.</em> $E(Y) = 1 \cdot P(X \le 1) + \int_1^\infty x e^{-x}\,dx = (1 - e^{-1}) + 2e^{-1} = 1 + e^{-1}$.</p>`
     },
     {
-      id: '3.4-q7', type: 'msq',
+      id: '3.4-q7', type: 'msq', scope: 'beyond',
       origin: 'Adapted from Jagannathan, EE5110 Lecture 19, Example 19.2, and MIT 6.436J (Fall 2018), Homework 5, Exercise 2 (limits and expectations need not commute)',
       originUrl: 'https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/resources/mit6_436jf18_hw5/',
       stem: String.raw`<p>Let $U$ be uniform on $(0, 1)$. For which of the following sequences is $\lim_{n\to\infty} E(X_n) = E\big(\lim_{n\to\infty} X_n\big)$?</p>`,

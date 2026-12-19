@@ -45,6 +45,10 @@ $$\{X \le x\} = \{\omega \in \Omega : X(\omega) \le x\} \in \F \quad\text{for ev
 </defn>
 
 <p>For two dice, $\Omega$ is the set of 36 ordered pairs, $\F$ is all subsets, and the minimum score $U(\omega_1, \omega_2) = \min(\omega_1, \omega_2)$ is a random variable. The event $\{U = 2\}$ is the set of pairs whose smaller entry is 2. When $\F$ is the power set, as on every countable sample space, <em>every</em> function is a random variable, because every set is an event. Capital letters denote random variables, and the matching small letters denote the values they take.</p>
+<beyond title="which functions are measurable">
+<p>From here up to the definition of the law of $X$. In exam questions every function of the outcome is a random variable, so there is nothing to check.</p>
+</beyond>
+
 <p>The condition has real content only when $\F$ is smaller. Recall that a σ-algebra describes information. Then "$X$ is $\F$-measurable" says: <em>the information in $\F$ is enough to determine $X$</em>, in the sense that every question "is $X \le x$?" can be answered from it.</p>
 
 <example id="ex-3.3-meas" level="easy" title="which functions are random variables?" check="2" origin="Adapted from Jagannathan, EE5110 Lecture 11 (indicator random variables) and MIT 6.436J Lecture 4, Example 2" origin-url="https://ocw.mit.edu/courses/6-436j-fundamentals-of-probability-fall-2018/resources/mit6_436jf18_lec04/">
@@ -85,6 +89,18 @@ $$P_X(B) = P(X \in B) = P\big(\{\omega : X(\omega) \in B\}\big), \qquad B \in \B
 <p>$P_X(B) \ge 0$ because it is a probability. $P_X(\R) = P(\Omega) = 1$. If $B_1, B_2, \dots$ are disjoint Borel sets, the events $\{X \in B_i\}$ are disjoint (no $\omega$ can have $X(\omega)$ in two disjoint sets) and their union is $\{X \in \bigcup_i B_i\}$. Countable additivity of $P$ gives $P_X(\bigcup_i B_i) = \sum_i P(X \in B_i) = \sum_i P_X(B_i)$.</p>
 </proof>
 
+<example id="ex-3.3-law" level="easy" title="the law of a small count" check="3/4" origin="Standard calculation">
+<p>A fair coin is tossed twice and $X$ is the number of heads. Find $P_X(\{1\})$, $P_X\big((-\infty, \tfrac12]\big)$, $P_X\big([1, 5]\big)$ and $P_X\big((0, 1)\big)$.</p>
+<p><strong>Solution.</strong> $X$ sends the outcome $TT$ to 0, $HT$ and $TH$ to 1, and $HH$ to 2. So the real line receives mass $\frac14$ at 0, $\frac12$ at 1 and $\frac14$ at 2, and nothing anywhere else. To find $P_X(B)$, add the masses that lie in $B$:</p>
+<ul>
+<li>$P_X(\{1\}) = \frac12$;</li>
+<li>$P_X\big((-\infty, \frac12]\big) = \frac14$, since only the mass at 0 lies in this ray;</li>
+<li>$P_X\big([1, 5]\big) = \frac12 + \frac14 = \frac34$;</li>
+<li>$P_X\big((0, 1)\big) = 0$: the interval is not empty, but it contains no mass.</li>
+</ul>
+<p>A different experiment can have the same law: the number of even scores in two rolls of a fair die puts the same masses at 0, 1 and 2.</p>
+</example>
+
 <p>Picture it this way: $X$ carries the probability on $\Omega$ over to the real line, and each Borel set $B$ receives the probability of the outcomes that $X$ sends into it. From now on, for questions about $X$ alone we can forget $\Omega$ and work on the real line with $P_X$. This is why most problems in the syllabus never mention a sample space: "let $X$ be exponential with rate 2" specifies a law, and any probability space carrying such an $X$ will do.</p>
 
 <h2>The cumulative distribution function</h2>
@@ -113,6 +129,19 @@ $$F_X(x) = P(X \le x), \qquad x \in \R.$$</p>
 <p>The converse is proved in <tref t="3.6"></tref>: if $U$ is uniform on $(0,1)$, the quantile function of $F$ applied to $U$ is a random variable whose CDF is $F$.</p>
 </proof>
 
+<example id="ex-3.3-iscdf" level="easy" title="is it a CDF?" check="2" origin="Standard calculation">
+<p>Which of these functions are CDFs?
+(a) $F(x) = \dfrac{1}{1 + e^{-x}}$; (b) $F(x) = \dfrac{x^2}{1 + x^2}$; (c) $F(x) = 0$ for $x < 1$, $F(x) = \frac12$ for $1 \le x \le 2$, and $F(x) = 1$ for $x > 2$; (d) $F(x) = 0$ for $x < 0$, $F(x) = \frac x2$ for $0 \le x < 1$, and $F(x) = 1$ for $x \ge 1$.</p>
+<p><strong>Solution.</strong> Test properties 1–3: non-decreasing, right-continuous, limits 0 and 1.</p>
+<ul>
+<li>(a) <strong>Yes.</strong> $e^{-x}$ decreases, so $F$ increases; $F$ is continuous; $F \to 0$ as $x \to -\infty$ because $e^{-x} \to \infty$, and $F \to 1$ as $x \to \infty$.</li>
+<li>(b) <strong>No.</strong> As $x \to -\infty$, $F(x) \to 1$, not 0. It also decreases on $(-\infty, 0)$.</li>
+<li>(c) <strong>No.</strong> At 2 the limit from the right is 1 but $F(2) = \frac12$, so $F$ is not right-continuous. Moving the value at one point repairs it: with $F(2) = 1$ it is the CDF of a variable that is 1 or 2 with probability $\frac12$ each.</li>
+<li>(d) <strong>Yes.</strong> It rises from 0 to $\frac12$ and jumps to 1 at $x = 1$, where $F(1) = 1$ is the upper value, as right-continuity requires. A jump is allowed; taking the lower value at a jump is not.</li>
+</ul>
+<p>Two of the four are CDFs.</p>
+</example>
+
 <p>A CDF need not be continuous from the left. The difference between $F(x)$ and $F(x^-)$ is exactly the probability that $X$ equals $x$, and every interval probability can be read off $F$:</p>
 
 <thm id="thm-intervals" title="probabilities from the CDF">
@@ -127,12 +156,30 @@ P(X > a) &= 1 - F(a), & P(a \le X < b) &= F(b^-) - F(a^-).
 <p>Each set on the left is a difference of two nested events of the form $\{X \le c\}$ or $\{X < c\}$. For example $\{a < X \le b\} = \{X \le b\} \setminus \{X \le a\}$ with $\{X \le a\} \subseteq \{X \le b\}$, so by the difference rule its probability is $F(b) - F(a)$. Likewise $\{X = a\} = \{X \le a\} \setminus \{X < a\}$ gives $F(a) - F(a^-)$ by property 4. The others are the same.</p>
 </proof>
 
+<example id="ex-3.3-jumps" level="gate" title="reading every probability off a CDF with jumps" check="1/4" origin="Standard calculation">
+<p>$X$ has CDF
+$$F(x) = \begin{cases} 0, & x < 0, \\ \frac{1 + x}{4}, & 0 \le x < 1, \\ \frac34, & 1 \le x < 2, \\ 1, & x \ge 2. \end{cases}$$
+Find $P(X = 0)$, $P(X = 1)$, $P(X = \frac12)$, $P(0 < X < 1)$, $P(0 \le X \le 1)$ and $P(1 \le X < 2)$.</p>
+<p><strong>Solution.</strong> <em>First list the left limits</em> at the points where the formula changes: $F(0^-) = 0$, $F(1^-) = \frac{1 + 1}{4} = \frac12$, $F(2^-) = \frac34$.</p>
+<ul>
+<li>$P(X = 0) = F(0) - F(0^-) = \frac14 - 0 = \frac14$.</li>
+<li>$P(X = 1) = F(1) - F(1^-) = \frac34 - \frac12 = \frac14$.</li>
+<li>$P(X = \frac12) = 0$, because $F$ is continuous at $\frac12$.</li>
+<li>$P(0 < X < 1) = F(1^-) - F(0) = \frac12 - \frac14 = \frac14$.</li>
+<li>$P(0 \le X \le 1) = F(1) - F(0^-) = \frac34 - 0 = \frac34$.</li>
+<li>$P(1 \le X < 2) = F(2^-) - F(1^-) = \frac34 - \frac12 = \frac14$.</li>
+</ul>
+<p>The rule behind all of them: an endpoint that is <em>included</em> on the left uses $F(a^-)$, and an endpoint that is <em>excluded</em> on the right uses $F(b^-)$. Using $F(b) - F(a)$ for everything would give $P(0 \le X \le 1) = \frac12$, which misses the mass at 0.</p>
+<p>Check: $P(X = 0) + P(0 < X < 1) + P(X = 1) + P(X = 2) = \frac14 + \frac14 + \frac14 + \frac14 = 1$.</p>
+</example>
+
 <p>The CDF records only the probabilities of the rays $(-\infty, x]$, while the law $P_X$ gives a probability to every Borel set. Remarkably, nothing is lost.</p>
 
 <thm id="thm-cdf-law" title="the CDF determines the law">
 <p>If two random variables have the same CDF, they have the same law: $P(X \in B) = P(Y \in B)$ for every Borel set $B$. Combined with the converse part of the properties theorem, this gives a one-to-one correspondence between functions $F$ with properties 1–3 and probability measures on $(\R, \B(\R))$.</p>
 </thm>
 <proof sketch>
+<p><span class="scope-tag scope-beyond">Not in the GATE ST syllabus</span> This is true of the proof only; the theorem itself is used all the time.</p>
 <p>The two laws agree on every ray $(-\infty, x]$. The rays have a special feature: the intersection of two rays is again a ray, $(-\infty, x] \cap (-\infty, y] = (-\infty, \min(x,y)]$. A collection closed under intersections in this way is called a <strong>π-system</strong>. A uniqueness theorem of measure theory (Dynkin's π–λ theorem) says that two probability measures that agree on a π-system also agree on the σ-algebra it generates. The rays generate $\B(\R)$, so the laws agree on every Borel set. The intersection property matters: two measures can agree on a collection that is not closed under intersections and still differ on the σ-algebra it generates.</p>
 </proof>
 
@@ -152,7 +199,7 @@ $$F(u) = 1 - \frac{(6-u)^2}{36}, \qquad p(u) = P(U > u-1) - P(U > u) = \frac{(7-
 So $p(1), \dots, p(6) = \tfrac{11}{36}, \tfrac{9}{36}, \tfrac{7}{36}, \tfrac{5}{36}, \tfrac{3}{36}, \tfrac{1}{36}$, which add to $\tfrac{36}{36}$. Between integers $F$ is constant. Finally $P(U \le 3) = F(3) = 1 - \tfrac{9}{36} = \tfrac34$.</p>
 </example>
 
-<figure data-fig="cdf-dice-min" data-caption="The CDF of the minimum of two dice, computed from $F(u) = 1 - (6 - \lfloor u \rfloor)^2/36$. Filled dots show the value at each jump (right-continuity); open dots show the left limits. The height of each jump is $p(u)$."></figure>
+<figure data-fig="cdf-dice-min" data-caption="The CDF of the minimum of two dice, computed from $F(u) = 1 - (6 - \lfloor u \rfloor)^2/36$ for $0 \le u < 7$, with $F = 0$ below 0 and $F = 1$ from 7 on. Filled dots show the value at each jump (right-continuity); open dots show the left limits. The height of each jump is $p(u)$."></figure>
 
 <h2>Continuous random variables</h2>
 <p>For a continuous quantity we spread probability along the line with a density, much as mass is spread along a rod: the density at a point is not itself a probability, but integrating it over an interval gives one.</p>
@@ -163,7 +210,9 @@ $$F_X(x) = \int_{-\infty}^{x} f_X(t)\,dt \quad \text{for every } x \in \R.$$
 A function $f$ is a PDF exactly when $f(x) \ge 0$ for all $x$ and $\int_{-\infty}^{\infty} f(x)\,dx = 1$.</p>
 </defn>
 
-<p><strong>The measure-theoretic view.</strong> A density can be checked against null sets. If $X$ has a density and $N$ is a Borel set of length 0 (Lebesgue measure 0, <tref t="3.1"></tref>), then $P(X \in N) = \int_N f = 0$. So a continuous random variable puts no probability on any set of length zero: not on single points, not on the rational numbers, not on the Cantor set. In measure language, $P_X$ is <strong>absolutely continuous</strong> with respect to Lebesgue measure. The converse also holds (the Radon–Nikodym theorem, stated here without proof): if $P_X(N) = 0$ for every Borel set $N$ of length 0, then $X$ has a density. So "has a PDF" and "gives zero probability to every set of length zero" mean the same thing. It is <em>not</em> enough for $X$ to take uncountably many values, as the next section shows.</p>
+<beyond title="densities and sets of length zero">
+<p>A density can be checked against null sets. If $X$ has a density and $N$ is a Borel set of length 0 (Lebesgue measure 0, <tref t="3.1"></tref>), then $P(X \in N) = \int_N f = 0$. So a continuous random variable puts no probability on any set of length zero: not on single points, not on the rational numbers, not on the Cantor set. In measure language, $P_X$ is <strong>absolutely continuous</strong> with respect to Lebesgue measure. The converse also holds (the Radon–Nikodym theorem, stated here without proof): if $P_X(N) = 0$ for every Borel set $N$ of length 0, then $X$ has a density. So "has a PDF" and "gives zero probability to every set of length zero" mean the same thing. It is <em>not</em> enough for $X$ to take uncountably many values, as the next section shows.</p>
+</beyond>
 
 <thm id="thm-pdf" title="working with a density">
 <p>If $X$ has PDF $f$ and CDF $F$, then</p>
@@ -181,6 +230,17 @@ A function $f$ is a PDF exactly when $f(x) \ge 0$ for all $x$ and $\int_{-\infty
 
 <figure data-fig="pdf-cdf-area" data-caption="Top: the exponential density $f(t) = \lambda e^{-\lambda t}$, $t > 0$, with the area up to $x$ shaded. Bottom: its CDF $F(x) = 1 - e^{-\lambda x}$. The shaded area always equals the height of the CDF at $x$. Increasing $\lambda$ makes the density taller than 1 near zero, yet the total area stays 1."></figure>
 
+<example id="ex-3.3-density" level="easy" title="constant, CDF, probability, and back" check="11/32" origin="Standard calculation">
+<p>$X$ has density $f(x) = c\,x(2 - x)$ for $0 < x < 2$, and 0 elsewhere. Find $c$, the CDF, and $P(\frac12 < X < 1)$. Then recover $f$ from $F$.</p>
+<p><strong>Solution.</strong> <em>The constant.</em> $f \ge 0$ on $(0, 2)$ when $c > 0$, and the total area must be 1:
+$$1 = c\int_0^2 (2x - x^2)\,dx = c\Big(4 - \frac83\Big) = \frac{4c}{3}, \qquad\text{so}\qquad c = \frac34.$$</p>
+<p><em>The CDF.</em> For $0 \le x \le 2$, collect the area up to $x$:
+$$F(x) = \int_0^x \frac34(2t - t^2)\,dt = \frac{3x^2 - x^3}{4}.$$
+Do not forget the other two pieces: $F(x) = 0$ for $x < 0$ and $F(x) = 1$ for $x > 2$. The pieces join up, since $F(0) = 0$ and $F(2) = \frac{12 - 8}{4} = 1$.</p>
+<p><em>The probability.</em> $F(1) = \frac12$ and $F(\frac12) = \frac{3/4 - 1/8}{4} = \frac{5}{32}$, so $P(\frac12 < X < 1) = \frac12 - \frac{5}{32} = \frac{11}{32}$. Whether the endpoints are included does not matter here.</p>
+<p><em>Back again.</em> $F'(x) = \frac{6x - 3x^2}{4} = \frac34x(2 - x)$ on $(0, 2)$, which is $f$.</p>
+</example>
+
 <example id="ex-3.3-urn" level="gate" title="an urn game with a heavy tail" check="0.25" origin="Adapted from Siegrist, Discrete Distributions, urn game" origin-url="https://www.randomservices.org/random/dist/Discrete.html#urn">
 <p>An urn starts with one red and one green ball. At each stage a ball is drawn at random. If it is green the game ends. If it is red, it is put back together with one more red ball, and play continues. Let $X$ be the number of draws. Find the PMF and CDF of $X$, check that the PMF sums to 1, and find $P(X > 3)$.</p>
 <p><strong>Solution.</strong> <em>PMF by the multiplication rule.</em> Before draw $k$ the urn holds $k$ red balls and one green ball, $k + 1$ in all. The game lasts exactly $x$ draws if draws $1, \dots, x-1$ are red and draw $x$ is green:
@@ -193,7 +253,21 @@ $$P(X = x) = \frac{1}{2}\cdot\frac{2}{3}\cdots\frac{x-1}{x}\cdot\frac{1}{x+1} = 
 </example>
 
 <h2>Neither discrete nor continuous</h2>
-<p>A CDF can have jumps <em>and</em> rise continuously in between. For example, a claim on an insurance policy might be exactly 0 with probability $0.7$ (no accident), and otherwise follow a continuous distribution. Then $F$ jumps by $0.7$ at 0 and rises smoothly afterwards; $X$ is neither discrete nor continuous. Such distributions are called <strong>mixed</strong>. The interval formulas above still apply, so with a mixed distribution always ask whether an endpoint carries probability.</p>
+<p>A CDF can have jumps <em>and</em> rise continuously in between. For example, a claim on an insurance policy might be exactly 0 with probability $0.7$ (no accident), and otherwise follow a continuous distribution. Then $F$ jumps by $0.7$ at 0 and rises smoothly afterwards; $X$ is neither discrete nor continuous. Such distributions are called <strong>mixed</strong>. A point $x$ with $P(X = x) > 0$ is called an <strong>atom</strong> of $X$; here 0 is an atom. (In <tref t="3.1"></tref> the same word was used for the smallest pieces of a σ-algebra.) The interval formulas above still apply, so with a mixed distribution always ask whether an endpoint carries probability.</p>
+<example id="ex-3.3-claim" level="easy" title="the insurance claim, with numbers" check="0.3*(1-exp(-1))" origin="Standard calculation">
+<p>A claim $X$ (in thousands of rupees) is 0 with probability $0.7$. With probability $0.3$ there is an accident, and then the claim has density $\frac{1}{10}e^{-x/10}$ for $x > 0$. Find the CDF of $X$, $P(X \le 10)$ and $P(0 < X \le 10)$.</p>
+<p><strong>Solution.</strong> Split by whether there is an accident (total probability, <tref t="3.2"></tref>). For $x \ge 0$, a claim without an accident is certainly at most $x$, and one with an accident is at most $x$ with probability $1 - e^{-x/10}$:
+$$F(x) = 0.7 + 0.3\big(1 - e^{-x/10}\big) = 1 - 0.3e^{-x/10} \ \ (x \ge 0), \quad F(x) = 0 \ \ (x < 0).$$
+$F$ jumps from 0 to $0.7$ at $x = 0$ and then rises smoothly to 1.</p>
+<p>So $P(X \le 10) = 1 - 0.3e^{-1} \approx 0.890$, while
+$$P(0 < X \le 10) = F(10) - F(0) = 0.3(1 - e^{-1}) \approx 0.190.$$
+The two differ by the $0.7$ sitting at 0. There is no density that gives this $F$, because a density would give the point 0 probability 0.</p>
+</example>
+
+<beyond title="singular distributions">
+<p>From here to the end of the remark on the three building blocks. One fact is worth keeping: a continuous CDF does not by itself mean that there is a density.</p>
+</beyond>
+
 <p>There is a third, stranger pure type. A discrete law sits on a countable set. A continuous law gives zero probability to every set of length zero. Could a law give zero probability to every single point and yet sit entirely on a set of length zero? It can.</p>
 
 <defn id="def-singular" title="singular distribution">
@@ -218,7 +292,7 @@ $$F(\tfrac13) = P(d_1 = 0) = \tfrac12, \qquad F(\tfrac23) = F(\tfrac13) + P(\tfr
 </example>
 
 <remark>
-<p>Discrete, continuous and singular are the only building blocks. A theorem of measure theory (the Lebesgue decomposition theorem) says that every CDF can be written uniquely as $F = \alpha F_d + \beta F_c + \gamma F_s$, with $\alpha, \beta, \gamma \ge 0$ adding to 1, where $F_d$ is discrete, $F_c$ has a density and $F_s$ is singular. The insurance claim above has $\alpha = 0.7$, $\beta = 0.3$, $\gamma = 0$. Singular parts never appear in GATE problems; they are here so that "continuous CDF" and "has a PDF" are not confused.</p>
+<p>Discrete, continuous and singular are the only building blocks. A theorem of measure theory (the Lebesgue decomposition theorem) says that every CDF can be written as $F = \alpha F_d + \beta F_c + \gamma F_s$, with $\alpha, \beta, \gamma \ge 0$ adding to 1, where $F_d$ is discrete, $F_c$ has a density and $F_s$ is singular. The three parts $\alpha F_d$, $\beta F_c$ and $\gamma F_s$ are unique. The insurance claim above has $\alpha = 0.7$, $\beta = 0.3$, $\gamma = 0$. Singular parts never appear in GATE problems; they are here so that "continuous CDF" and "has a PDF" are not confused.</p>
 </remark>
 
 <mistake title="treating a density value as a probability">
