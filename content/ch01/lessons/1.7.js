@@ -104,6 +104,16 @@ $$\frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt = f\big(v(x)\big)\,v'(x) - f\big(u(x)\
 <p>With $F$ an antiderivative of $f$, the integral is $F(v(x)) - F(u(x))$; apply the chain rule.</p>
 </proof>
 
+<example id="ex-1.7-moving" level="gate" title="both limits move" check="sqrt(ln(2)/3)" origin="Standard calculation">
+<p>For $x \ge 0$ let $F(x) = \displaystyle\int_x^{2x} e^{-t^2}\,dt$. Find $F'(x)$, the point where $F$ is largest, and $\displaystyle\lim_{x \downarrow 0}\frac{F(x)}{x}$.</p>
+<p><strong>Solution.</strong> $e^{-t^2}$ has no elementary antiderivative, but none is needed.</p>
+<p><em>One term for each limit.</em> Put each limit in place of $t$ and multiply by the derivative of that limit. The upper limit is $v = 2x$ with $v' = 2$, and the lower is $u = x$ with $u' = 1$:
+$$F'(x) = e^{-(2x)^2}\cdot 2 - e^{-x^2}\cdot 1 = 2e^{-4x^2} - e^{-x^2}.$$</p>
+<p><em>The largest value.</em> $F'(x) = 0$ when $2e^{-4x^2} = e^{-x^2}$, that is $e^{3x^2} = 2$, so $x = \sqrt{\frac{\ln 2}{3}} \approx 0.481$. Before this point $e^{3x^2} < 2$ and $F' > 0$; after it $F' < 0$. So $F$ is largest there.</p>
+<p><em>The limit.</em> $F(0) = 0$, because the two limits coincide. So $\frac{F(x)}{x} = \frac{F(x) - F(0)}{x} \to F'(0) = 2 - 1 = 1$.</p>
+<p>Two common slips: forgetting the factor 2 gives $F'(0) = 0$, and forgetting the lower limit gives $F'(x) = 2e^{-4x^2}$, which is never 0.</p>
+</example>
+
 <remark>
 <p>If the variable $x$ also appears inside the integrand, take it outside first. For example, $\int_0^x (x - t)e^t\,dt = x\int_0^x e^t\,dt - \int_0^x te^t\,dt$, and now each piece has $x$ only in a limit (JAM MS 2016 in the practice set uses exactly this).</p>
 </remark>
@@ -177,6 +187,19 @@ Cover-up at $x = 0$ gives $B = 6/2 = 3$; at $x = -2$ gives $C = (16 - 6 + 6)/4 =
 $$\Big[x - \tfrac3x + 4\ln(x + 2)\Big]_1^2 = \big(2 - \tfrac32 + 4\ln 4\big) - \big(1 - 3 + 4\ln 3\big) = \tfrac52 + 4\ln\tfrac43 \approx 3.6507.$$</p>
 </example>
 
+<example id="ex-1.7-trigsub" level="gate" title="three square roots, three substitutions" check="pi/3-sqrt(3)/2" origin="Standard calculation">
+<p>Evaluate
+$$\text{(a)}\int_0^1\frac{x^2}{\sqrt{4 - x^2}}\,dx \qquad \text{(b)}\int_0^2\frac{dx}{(x^2 + 4)^{3/2}} \qquad \text{(c)}\int_2^4\frac{\sqrt{x^2 - 4}}{x}\,dx.$$</p>
+<p><strong>Solution.</strong> Here $a = 2$ each time. Each substitution is chosen so that an identity turns the expression under the root into a perfect square.</p>
+<p>(a) <em>$4 - x^2$: use $x = 2\sin\theta$</em>, because $4 - 4\sin^2\theta = 4\cos^2\theta$. Then $dx = 2\cos\theta\,d\theta$. The limits $x = 0, 1$ become $\sin\theta = 0, \frac12$, so $\theta = 0, \frac\pi6$. On this range $\cos\theta > 0$, so the root is $2\cos\theta$, and it cancels with $dx$:
+$$\begin{aligned} \int_0^{\pi/6}\frac{4\sin^2\theta}{2\cos\theta}\,2\cos\theta\,d\theta &= \int_0^{\pi/6}2(1 - \cos 2\theta)\,d\theta \\ &= \Big[2\theta - \sin 2\theta\Big]_0^{\pi/6} = \frac\pi3 - \frac{\sqrt3}{2} \approx 0.181. \end{aligned}$$</p>
+<p>(b) <em>$x^2 + 4$: use $x = 2\tan\theta$</em>, because $4\tan^2\theta + 4 = 4\sec^2\theta$. Then $dx = 2\sec^2\theta\,d\theta$, the limits become $0, \frac\pi4$, and $(4\sec^2\theta)^{3/2} = 8\sec^3\theta$ because $\sec\theta > 0$ on this range:
+$$\int_0^{\pi/4}\frac{2\sec^2\theta}{8\sec^3\theta}\,d\theta = \frac14\int_0^{\pi/4}\cos\theta\,d\theta = \frac14\cdot\frac{1}{\sqrt2} = \frac{\sqrt2}{8} \approx 0.177.$$</p>
+<p>(c) <em>$x^2 - 4$: use $x = 2\sec\theta$</em>, because $4\sec^2\theta - 4 = 4\tan^2\theta$. Then $dx = 2\sec\theta\tan\theta\,d\theta$. The limits $x = 2, 4$ become $\cos\theta = 1, \frac12$, so $\theta = 0, \frac\pi3$, where $\tan\theta \ge 0$ and the root is $2\tan\theta$:
+$$\begin{aligned} \int_0^{\pi/3}\frac{2\tan\theta}{2\sec\theta}\,2\sec\theta\tan\theta\,d\theta &= 2\int_0^{\pi/3}(\sec^2\theta - 1)\,d\theta \\ &= 2\Big[\tan\theta - \theta\Big]_0^{\pi/3} = 2\sqrt3 - \frac{2\pi}{3} \approx 1.370. \end{aligned}$$</p>
+<p>Look for an ordinary substitution first. With $x$ in place of $x^2$ on top, (a) would need only $u = 4 - x^2$.</p>
+</example>
+
 <h2>Shortcuts that replace a long calculation</h2>
 
 <p>Most exam integrals are designed to collapse. Before computing, look for one of these.</p>
@@ -190,6 +213,20 @@ $$\int_a^b f(x)\,dx = \int_a^b f(a + b - x)\,dx.$$</p>
 </proof>
 
 <p>The reflection is useful when $f(x) + f(a + b - x)$ is simpler than $f$: adding the two forms gives $2I = \int_a^b [f(x) + f(a + b - x)]\,dx$. It also shows $\int_0^{\pi/2}\sin^n x\,dx = \int_0^{\pi/2}\cos^n x\,dx$.</p>
+
+<example id="ex-1.7-reflect" level="gate" title="add the integral to its reflection" check="1/3" origin="Standard calculation">
+<p>Evaluate
+$$\text{(a)}\int_0^2\frac{x^2}{x^2 + (2 - x)^2}\,dx \qquad \text{(b)}\int_0^\pi x\sin^2 x\,dx \qquad \text{(c)}\int_{-1}^1\frac{x^2}{1 + e^x}\,dx.$$</p>
+<p><strong>Solution.</strong> The steps are the same each time: call the integral $I$, replace $x$ by $a + b - x$ everywhere in the integrand, and add the two forms of $I$.</p>
+<p>(a) $a + b = 2$, so $x$ becomes $2 - x$, and $2 - x$ becomes $x$. The denominator does not change, so
+$$2I = \int_0^2\frac{x^2 + (2 - x)^2}{x^2 + (2 - x)^2}\,dx = \int_0^2 1\,dx = 2, \qquad I = 1.$$</p>
+<p>(b) $a + b = \pi$, and $\sin(\pi - x) = \sin x$. So $I = \int_0^\pi(\pi - x)\sin^2 x\,dx$, and adding removes the factor $x$:
+$$2I = \pi\int_0^\pi\sin^2 x\,dx = \pi\cdot\frac\pi2, \qquad I = \frac{\pi^2}{4} \approx 2.467.$$</p>
+<p>(c) $a + b = 0$, so $x$ becomes $-x$, and $x^2$ does not change. The two fractions that multiply it add up to 1:
+$$\frac{1}{1 + e^x} + \frac{1}{1 + e^{-x}} = \frac{1}{1 + e^x} + \frac{e^x}{e^x + 1} = 1.$$
+So $2I = \int_{-1}^1 x^2\,dx = \frac23$ and $I = \frac13$.</p>
+<p>Signs that this is worth trying: $x$ and $a + b - x$ appear together in a denominator that the reflection leaves alone, as in (a); a factor $x$ multiplies something that the reflection leaves alone, as in (b); or an even function is divided by $1 + e^x$ on a symmetric interval, as in (c). These are hints, not guarantees, so check that the sum really is simpler. With $x^3$ in place of $x^2$ in (c) it is not, because $x^3$ changes sign under the reflection.</p>
+</example>
 
 <thm id="thm-recognise" title="integrals to recognise on sight">
 <p>For $\alpha, \lambda, a, b, \sigma > 0$ and real $\mu$ (gamma and beta functions as in <tref t="4.4"></tref>):</p>
@@ -331,6 +368,19 @@ So the tail is at most 2 and the integral converges. (Numerically the tail is ab
 <p><strong>Solution.</strong> The curves meet where $2x^2 + 5x - 3 = 0$, that is $x = -3$ and $x = \frac12$, and between them the second curve is on top. The area is
 $$\int_{-3}^{1/2}\big(-2x^2 - 5x + 3\big)\,dx = \frac{343}{24} \approx 14.29.$$
 Shortcut: for a quadratic $q(x) = c(x - r_1)(x - r_2)$, $\int_{r_1}^{r_2}|q| = \frac{|c|(r_2 - r_1)^3}{6}$; here $\frac{2\cdot(7/2)^3}{6} = \frac{343}{24}$.</p>
+</example>
+
+<example id="ex-1.7-washers" level="easy" title="discs, washers, and a second axis" check="2*pi/15" origin="Standard calculation">
+<p>(a) The region under $y = \frac x2$, $0 \le x \le 4$, is revolved about the $x$-axis. Find the volume. (b) The region between $y = x$ and $y = x^2$ is revolved about the $x$-axis. Find the volume. (c) Find the volume if the region in (b) is revolved about the $y$-axis instead.</p>
+<p><strong>Solution.</strong> (a) <em>Discs.</em> The slice at $x$ is a full disc of radius $\frac x2$:
+$$V = \pi\int_0^4\Big(\frac x2\Big)^2\,dx = \frac\pi4\cdot\frac{64}{3} = \frac{16\pi}{3}.$$
+The solid is a cone of height 4 and base radius 2, and $\frac13\pi(2)^2(4)$ is the same number.</p>
+<p>(b) <em>Washers.</em> The curves meet at $x = 0$ and $x = 1$, with $y = x$ on top between them. The slice at $x$ is a disc of radius $x$ with a hole of radius $x^2$. Subtract the <em>areas</em>:
+$$V = \pi\int_0^1\big(x^2 - x^4\big)\,dx = \pi\Big(\frac13 - \frac15\Big) = \frac{2\pi}{15}.$$
+Squaring the difference of the radii instead, $\pi\int_0^1(x - x^2)^2\,dx = \frac{\pi}{30}$, is wrong: it is the volume of a different solid, one with no hole.</p>
+<p>(c) <em>Slices are perpendicular to the axis</em>, so now they are horizontal. At height $y$ the region runs from $x = y$ to $x = \sqrt y$:
+$$V = \pi\int_0^1\big((\sqrt y)^2 - y^2\big)\,dy = \pi\Big(\frac12 - \frac13\Big) = \frac\pi6.$$
+Shells give the same: $2\pi\int_0^1 x(x - x^2)\,dx = 2\pi\big(\frac13 - \frac14\big) = \frac\pi6$.</p>
 </example>
 
 <example id="ex-1.7-shells" level="easy" title="shells about the y-axis" check="3*pi/10" origin="From OpenStax, Calculus Volume 1, §6.3, Exercise 145" origin-url="https://openstax.org/books/calculus-volume-1/pages/6-3-volumes-of-revolution-cylindrical-shells">
